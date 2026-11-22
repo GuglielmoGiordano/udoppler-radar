@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# keep results/*.png committed (portfolio figures); ignore scratch
+results/*.wav
+results/scratch/
