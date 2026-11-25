@@ -126,7 +126,7 @@ class S11Result:
                 fh.write('%.6e %.9e %.9e\n' % (fi, si.real, si.imag))
 
     def plot(self, ax=None, label='$|S_{11}|$', title=None, **kw):
-        ax = _ax(ax, figsize=(7, 4.5), num='S11')
+        ax = _ax(ax, figsize=(7, 4.5), num='S11', clear=True)
         if not ax.get_legend_handles_labels()[1]:   # first curve: draw band & limit
             shade_band(ax)
             ax.axhline(-10, color='C3', ls='--', lw=1, label='−10 dB')
@@ -141,7 +141,7 @@ class S11Result:
         return ax
 
     def plot_zin(self, ax=None):
-        ax = _ax(ax, figsize=(7, 4.5), num='Zin')
+        ax = _ax(ax, figsize=(7, 4.5), num='Zin', clear=True)
         shade_band(ax)
         z = self.zin
         ax.plot(self.f / 1e9, z.real, 'k-', lw=2, label=r'$\Re\{Z_{in}\}$')
@@ -156,7 +156,7 @@ class S11Result:
         return ax
 
     def plot_smith(self, ax=None, band=ISM_BAND):
-        ax = _ax(ax, figsize=(5, 5), num='Smith')
+        ax = _ax(ax, figsize=(5, 5), num='Smith', clear=True)
         t = np.linspace(0, 2 * np.pi, 400)
         for r in [0, 0.2, 0.5, 1, 2, 5]:            # constant-resistance circles
             ax.plot(r / (1 + r) + np.cos(t) / (1 + r), np.sin(t) / (1 + r),
@@ -253,7 +253,7 @@ class AxialRatioResult:
                 'radiation_efficiency_at_F0': float(np.interp(f0, self.f, self.efficiency))}
 
     def plot(self, ax=None, label='AR', **kw):
-        ax = _ax(ax, figsize=(7, 4), num='Axial ratio')
+        ax = _ax(ax, figsize=(7, 4), num='Axial ratio', clear=True)
         if not ax.get_legend_handles_labels()[1]:
             shade_band(ax)
             ax.axhline(3, color='C3', ls='--', lw=1, label='3 dB')
@@ -268,7 +268,7 @@ class AxialRatioResult:
         return ax
 
     def plot_gain(self, ax=None):
-        ax = _ax(ax, figsize=(7, 4), num='CP gain')
+        ax = _ax(ax, figsize=(7, 4), num='CP gain', clear=True)
         shade_band(ax)
         ax.plot(self.f / 1e9, self.gain_rhcp_dbic, 'C0-', lw=2, label='RHCP gain (dBic)')
         ax.plot(self.f / 1e9, self.gain_lhcp_dbic, 'C1--', lw=2, label='LHCP gain (dBic)')
@@ -348,7 +348,7 @@ class PatternResult:
     def plot(self, axes=None):
         if axes is None:
             _, axes = plt.subplots(1, len(self.phi), figsize=(6 * len(self.phi), 4.5),
-                                   num='Pattern', sharey=True)
+                                   num='Pattern', clear=True, sharey=True)
         axes = np.atleast_1d(axes)
         top = np.ceil(db10(self.gain.max())) + 2
         for k, ax in enumerate(axes):

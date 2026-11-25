@@ -120,3 +120,21 @@ Typical loop: tune `L` for frequency, then `cut` for minimum AR, then
   The array recovers the full ISM band with **sequential rotation**.
 - 3-D geometry viewing needs AppCSXCAD (GUI build, not done yet); the model is exported as
   `~/openEMS_sims/cp_patch_24ghz/model.xml` for when it is available.
+
+## Step 2: edge-fed patch (real microstrip feed)
+
+[`edge_fed_patch_24ghz.py`](edge_fed_patch_24ghz.py) uses `EdgeFedPatchModel` and
+`MicrostripFeed` (Hammerstad-Jensen line synthesis) to feed the tuned patch with a
+microstrip line entering the +x edge. The line runs into the PML, and the MSL port's
+reference plane is de-embedded to the patch edge (or to the transformer input).
+
+```bash
+python antenna/openems/edge_fed_patch_24ghz.py                 # A: measure Z_edge
+python antenna/openems/edge_fed_patch_24ghz.py --zt 85         # B: λ/4 transformer
+python antenna/openems/edge_fed_patch_24ghz.py --zt 85 --lt 1.8 --L 3.12 --cut 0.30
+```
+
+Each run logs one row to `edge_feed_log.csv` and writes plots to
+`results/antenna/edge_fed_patch/<tag>/`. Microstrip widths on RO4350B 0.168 mm:
+50 Ω ≈ 0.37 mm, 70.7 Ω ≈ 0.20 mm, 85 Ω ≈ 0.14 mm, 100 Ω ≈ 0.09 mm (below the
+0.10 mm fab limit, so it is flagged).

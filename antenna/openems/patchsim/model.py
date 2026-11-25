@@ -153,7 +153,7 @@ class PatchModel:
         p, s = self.patch, self.sub
         a = p.L / 2
         px, py = p.outline()
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 5), num='Geometry & mesh')
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 5), num='Geometry & mesh', clear=True)
         if self.mesh is not None:
             for x in self.mesh.GetLines('x'):
                 ax1.axvline(x, color='0.85', lw=0.4, zorder=0)
@@ -163,13 +163,14 @@ class PatchModel:
             ax2.plot(zl[:-1], np.diff(zl), '.-')
             ax2.set_title('z-mesh grading: %d lines' % len(zl), fontsize=9)
         ax1.fill(px, py, color='#c8a24a', alpha=0.8, label='patch (Cu)')
-        ax1.plot(*p.feed_xy, 'o', color='C3', label='feed (lumped port)')
+        if getattr(self, 'feed', None) is None:      # probe-fed model only
+            ax1.plot(*p.feed_xy, 'o', color='C3', label='feed (lumped port)')
         ax1.set_xlim(-1.6 * a, 1.6 * a)
         ax1.set_ylim(-1.6 * a, 1.6 * a)
         ax1.set_aspect('equal')
         ax1.set_xlabel('x (mm)')
         ax1.set_ylabel('y (mm)')
-        ax1.set_title('L = %.2f mm, cut = %.2f mm, feed @ x = %.2f mm'
+        ax1.set_title('L = %.3f mm, cut = %.2f mm, feed @ x = %.2f mm'
                       % (p.L, p.cut, p.feed_offset), fontsize=9)
         ax1.legend(loc='upper left', fontsize=8)
         ax2.axvspan(0, s.h, color='C2', alpha=0.2, label=s.name)
