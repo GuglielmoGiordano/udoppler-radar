@@ -9,6 +9,36 @@ reproduced by anyone with free tools.
 |--------|----------------|-------------------------------|
 | [`cp_patch_24ghz.py`](cp_patch_24ghz.py) | single corner-truncated CP patch, RO4350B 0.168 mm, 50 Ω lumped feed | S11, Zin + Smith, axial ratio vs f, RHCP/LHCP gain, pattern cuts, `.s1p`, `summary.json` |
 
+## Code structure (`patchsim/` package)
+
+The runner script only sets the design and calls the classes, so the same building
+blocks are reused for the array, the feed and the Tx/Rx isolation models.
+
+| Module | Class | Role |
+|--------|-------|------|
+| `geometry.py` | `Substrate`, `CPPatch` | what to build (pure geometry, no solver needed) |
+| `model.py` | `SimSettings`, `PatchModel` | how to simulate: build, mesh, run openEMS, return results |
+| `results.py` | `S11Result` | \|S11\|, Zin, Smith chart, −10 dB band, Touchstone export |
+| `results.py` | `AxialRatioResult` | AR, RHCP/LHCP and realized gain vs frequency in one direction |
+| `results.py` | `PatternResult` | gain cuts (total/RHCP/LHCP), HPBW, cross-pol discrimination |
+
+Result classes hold plain numpy arrays, so a CST export or a measurement can be loaded
+into the same class and over-plotted (`s11_a.plot(ax); s11_b.plot(ax)`).
+
+Interactive use (e.g. a parameter sweep in the Spyder console):
+
+```python
+import os
+from patchsim import CPPatch, PatchModel
+
+ax = None
+for cut in (0.30, 0.35, 0.40):
+    path = os.path.expanduser(f'~/openEMS_sims/cut_{cut}')
+    m = PatchModel(CPPatch(cut=cut), sim_path=path).build()
+    m.run()
+    ax = m.s11().plot(ax, label=f'cut = {cut} mm')
+```
+
 ## How an openEMS script works (the 6 steps)
 
 Every openEMS script, including the official tutorials, follows the same recipe:
@@ -71,14 +101,14 @@ plots and the summary go to `results/antenna/cp_patch/`.
 
 | Symptom | Knob in the script |
 |---------|--------------------|
-| AR minimum and S11 dip both shifted in frequency | `PATCH_L` (≈ −1 % length → +1 % frequency) |
-| AR minimum is high (> 3 dB) or S11 shows two separate dips | `CORNER_CUT` (bigger cut → more mode split) |
-| S11 dip at right frequency but shallow (Zin ≠ 50 Ω) | `FEED_OFFSET` (closer to the edge → higher R) |
-| Wrong sense of rotation (LHCP instead of RHCP) | `CUT_DIAGONAL = -1` |
-| Want realistic efficiency/gain | `USE_COPPER_LOSS = True` |
+| AR minimum and S11 dip both shifted in frequency | `CPPatch(L=…)` (≈ −1 % length → +1 % frequency) |
+| AR minimum is high (> 3 dB) or S11 shows two separate dips | `CPPatch(cut=…)` (bigger cut → more mode split) |
+| S11 dip at right frequency but shallow (Zin ≠ 50 Ω) | `CPPatch(feed_offset=…)` (closer to the edge → higher R) |
+| Wrong sense of rotation (LHCP instead of RHCP) | `diagonal=-1` |
+| Want realistic efficiency/gain | `SimSettings(copper_loss=True)` |
 
-Typical loop: tune `PATCH_L` for frequency, then `CORNER_CUT` for minimum AR, then
-`FEED_OFFSET` for match, then repeat once. Each run takes a few minutes.
+Typical loop: tune `L` for frequency, then `cut` for minimum AR, then
+`feed_offset` for match, then repeat once. Each run takes a few minutes.
 
 ## Assumptions and limits
 
@@ -89,4 +119,4 @@ Typical loop: tune `PATCH_L` for frequency, then `CORNER_CUT` for minimum AR, th
 - A single element on 0.168 mm RO4350B is narrowband by physics (~1 % S11, ~0.4 % AR).
   The array recovers the full ISM band with **sequential rotation**.
 - 3-D geometry viewing needs AppCSXCAD (GUI build, not done yet); the model is exported as
-  `~/openEMS_sims/cp_patch_24ghz/cp_patch.xml` for when it is available.
+  `~/openEMS_sims/cp_patch_24ghz/model.xml` for when it is available.
