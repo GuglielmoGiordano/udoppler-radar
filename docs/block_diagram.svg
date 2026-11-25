@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>µDoppler radar: system block diagram</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f1f1f"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#257de0"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="580" fill="#ffffff"/>
+
+  <!-- zones -->
+  <rect x="20" y="40" width="520" height="315" rx="10" fill="#eef5fd" stroke="#257de0" stroke-dasharray="6 4"/>
+  <text x="34" y="62" font-weight="bold" fill="#1a5aa6">RF zone · Rogers RO4350B 0.168 mm (antennas + transceiver)</text>
+  <path d="M560,40 H990 V545 H20 V375 H560 Z" fill="#f5f5f5" stroke="#9a9a9a" stroke-dasharray="6 4"/>
+  <text x="574" y="62" font-weight="bold" fill="#5c5c5c">FR4 zone (hybrid stack-up)</text>
+
+  <!-- Tx antenna -->
+  <rect x="40" y="78" width="150" height="120" rx="6" fill="#fff" stroke="#1f1f1f"/>
+  <text x="115" y="97" text-anchor="middle" font-weight="bold">Tx antenna</text>
+  <g fill="#c8a24a">
+    <rect x="96" y="106" width="14" height="14"/><rect x="118" y="106" width="14" height="14"/>
+    <rect x="96" y="128" width="14" height="14"/><rect x="118" y="128" width="14" height="14"/>
+  </g>
+  <text x="115" y="162" text-anchor="middle">4×4 patch · 17.1 dBi</text>
+  <text x="115" y="178" text-anchor="middle">−3.5 dB pad · EIRP 19.6 dBm</text>
+  <text x="115" y="193" text-anchor="middle" fill="#5c5c5c" font-size="11">CP hand A · D-3, D-13</text>
+
+  <!-- Rx antenna -->
+  <rect x="40" y="212" width="150" height="132" rx="6" fill="#fff" stroke="#1f1f1f"/>
+  <text x="115" y="231" text-anchor="middle" font-weight="bold">Rx antenna</text>
+  <g fill="#c8a24a" id="rxgrid">
+    <rect x="83" y="238" width="6" height="6"/><rect x="91" y="238" width="6" height="6"/><rect x="99" y="238" width="6" height="6"/><rect x="107" y="238" width="6" height="6"/><rect x="115" y="238" width="6" height="6"/><rect x="123" y="238" width="6" height="6"/><rect x="131" y="238" width="6" height="6"/><rect x="139" y="238" width="6" height="6"/>
+    <rect x="83" y="246" width="6" height="6"/><rect x="91" y="246" width="6" height="6"/><rect x="99" y="246" width="6" height="6"/><rect x="107" y="246" width="6" height="6"/><rect x="115" y="246" width="6" height="6"/><rect x="123" y="246" width="6" height="6"/><rect x="131" y="246" width="6" height="6"/><rect x="139" y="246" width="6" height="6"/>
+    <rect x="83" y="254" width="6" height="6"/><rect x="91" y="254" width="6" height="6"/><rect x="99" y="254" width="6" height="6"/><rect x="107" y="254" width="6" height="6"/><rect x="115" y="254" width="6" height="6"/><rect x="123" y="254" width="6" height="6"/><rect x="131" y="254" width="6" height="6"/><rect x="139" y="254" width="6" height="6"/>
+    <rect x="83" y="262" width="6" height="6"/><rect x="91" y="262" width="6" height="6"/><rect x="99" y="262" width="6" height="6"/><rect x="107" y="262" width="6" height="6"/><rect x="115" y="262" width="6" height="6"/><rect x="123" y="262" width="6" height="6"/><rect x="131" y="262" width="6" height="6"/><rect x="139" y="262" width="6" height="6"/>
+    <rect x="83" y="270" width="6" height="6"/><rect x="91" y="270" width="6" height="6"/><rect x="99" y="270" width="6" height="6"/><rect x="107" y="270" width="6" height="6"/><rect x="115" y="270" width="6" height="6"/><rect x="123" y="270" width="6" height="6"/><rect x="131" y="270" width="6" height="6"/><rect x="139" y="270" width="6" height="6"/>
+    <rect x="83" y="278" width="6" height="6"/><rect x="91" y="278" width="6" height="6"/><rect x="99" y="278" width="6" height="6"/><rect x="107" y="278" width="6" height="6"/><rect x="115" y="278" width="6" height="6"/><rect x="123" y="278" width="6" height="6"/><rect x="131" y="278" width="6" height="6"/><rect x="139" y="278" width="6" height="6"/>
+    <rect x="83" y="286" width="6" height="6"/><rect x="91" y="286" width="6" height="6"/><rect x="99" y="286" width="6" height="6"/><rect x="107" y="286" width="6" height="6"/><rect x="115" y="286" width="6" height="6"/><rect x="123" y="286" width="6" height="6"/><rect x="131" y="286" width="6" height="6"/><rect x="139" y="286" width="6" height="6"/>
+    <rect x="83" y="294" width="6" height="6"/><rect x="91" y="294" width="6" height="6"/><rect x="99" y="294" width="6" height="6"/><rect x="107" y="294" width="6" height="6"/><rect x="115" y="294" width="6" height="6"/><rect x="123" y="294" width="6" height="6"/><rect x="131" y="294" width="6" height="6"/><rect x="139" y="294" width="6" height="6"/>
+  </g>
+  <text x="115" y="318" text-anchor="middle">4×4 patch · 17.1 dBi</text>
+  <text x="115" y="335" text-anchor="middle" fill="#5c5c5c" font-size="11">8×8 upgrade · hand B · D-4</text>
+
+  <!-- BGT24LTR11 -->
+  <rect x="225" y="78" width="300" height="266" rx="6" fill="#fff" stroke="#1f1f1f" stroke-width="1.5"/>
+  <text x="375" y="97" text-anchor="middle" font-weight="bold">Infineon BGT24LTR11</text>
+  <text x="375" y="113" text-anchor="middle" fill="#5c5c5c" font-size="11">VCO 24.05–24.25 GHz · PA +6 dBm</text>
+  <text x="375" y="127" text-anchor="middle" fill="#5c5c5c" font-size="11">NF 10 dB · conv. gain 20 dB · IP1dB −28 dBm</text>
+  <!-- VCO -->
+  <circle cx="320" cy="160" r="22" fill="#fff" stroke="#1f1f1f"/>
+  <path d="M306,160 q7,-12 14,0 t14,0" fill="none" stroke="#1f1f1f"/>
+  <text x="346" y="190" font-size="11">VCO</text>
+  <!-- PA -->
+  <path d="M275,145 L245,160 L275,175 Z" fill="#fff" stroke="#1f1f1f"/>
+  <text x="262" y="192" text-anchor="middle" font-size="11">PA</text>
+  <line x1="298" y1="160" x2="276" y2="160" stroke="#1f1f1f"/>
+  <!-- divider -->
+  <rect x="420" y="147" width="50" height="26" fill="#fff" stroke="#1f1f1f"/>
+  <text x="445" y="165" text-anchor="middle">÷16</text>
+  <line x1="342" y1="160" x2="420" y2="160" stroke="#1f1f1f"/>
+  <!-- LO split -->
+  <rect x="345" y="212" width="58" height="24" fill="#fff" stroke="#1f1f1f"/>
+  <text x="374" y="229" text-anchor="middle" font-size="11">0°/90°</text>
+  <polyline points="380,160 380,212" fill="none" stroke="#1f1f1f"/>
+  <!-- LNA -->
+  <path d="M245,265 L275,280 L245,295 Z" fill="#fff" stroke="#1f1f1f"/>
+  <text x="260" y="313" text-anchor="middle" font-size="11">LNA</text>
+  <!-- mixers -->
+  <circle cx="400" cy="262" r="13" fill="#fff" stroke="#1f1f1f"/>
+  <path d="M391,253 L409,271 M409,253 L391,271" stroke="#1f1f1f"/>
+  <circle cx="400" cy="310" r="13" fill="#fff" stroke="#1f1f1f"/>
+  <path d="M391,301 L409,319 M409,301 L391,319" stroke="#1f1f1f"/>
+  <polyline points="275,280 330,280 330,262 387,262" fill="none" stroke="#1f1f1f"/>
+  <polyline points="330,280 330,310 387,310" fill="none" stroke="#1f1f1f"/>
+  <line x1="360" y1="236" x2="394" y2="251" stroke="#1f1f1f"/>
+  <polyline points="390,236 425,236 425,300 412,303" fill="none" stroke="#1f1f1f"/>
+  <text x="438" y="253" font-size="11">I</text>
+  <text x="438" y="303" font-size="11">Q</text>
+
+  <!-- RF connections to antennas -->
+  <line x1="245" y1="160" x2="192" y2="140" stroke="#1f1f1f" marker-end="url(#arr)"/>
+  <text x="194" y="172" font-size="11" fill="#5c5c5c">50 Ω</text>
+  <line x1="192" y1="280" x2="243" y2="280" stroke="#1f1f1f" marker-end="url(#arr)"/>
+  <text x="196" y="273" font-size="11" fill="#5c5c5c">50 Ω</text>
+
+  <!-- IF out -->
+  <polyline points="413,262 600,262" fill="none" stroke="#1f1f1f" marker-end="url(#arr)"/>
+  <polyline points="413,310 600,310" fill="none" stroke="#1f1f1f" marker-end="url(#arr)"/>
+  <text x="545" y="255" font-size="11">IF_I</text>
+  <text x="545" y="303" font-size="11">IF_Q</text>
+
+  <!-- PLL + TCXO -->
+  <rect x="290" y="415" width="230" height="100" rx="6" fill="#fff" stroke="#1f1f1f" stroke-width="1.5"/>
+  <text x="405" y="436" text-anchor="middle" font-weight="bold">ADI ADF4159 ramp PLL</text>
+  <text x="405" y="456" text-anchor="middle">FMCW: 200 MHz in 400 µs</text>
+  <text x="405" y="474" text-anchor="middle">CW: carrier parked</text>
+  <text x="405" y="494" text-anchor="middle" fill="#5c5c5c" font-size="11">D-5, D-6 · loop filter: ADIsimPLL</text>
+  <rect x="60" y="435" width="140" height="60" rx="6" fill="#fff" stroke="#1f1f1f"/>
+  <text x="130" y="462" text-anchor="middle" font-weight="bold">TCXO</text>
+  <text x="130" y="480" text-anchor="middle">50 MHz ref.</text>
+  <line x1="200" y1="465" x2="288" y2="465" stroke="#1f1f1f" marker-end="url(#arr)"/>
+  <line x1="445" y1="173" x2="445" y2="413" stroke="#1f1f1f" marker-end="url(#arr)"/>
+  <text x="451" y="395" font-size="11">DIV_OUT ≈ 1.51 GHz</text>
+  <line x1="320" y1="413" x2="320" y2="184" stroke="#1f1f1f" marker-end="url(#arr)"/>
+  <text x="326" y="395" font-size="11">V_TUNE</text>
+
+  <!-- Baseband -->
+  <rect x="600" y="210" width="170" height="135" rx="6" fill="#fff" stroke="#1f1f1f" stroke-width="1.5"/>
+  <text x="685" y="230" text-anchor="middle" font-weight="bold">Baseband ×2 (I, Q)</text>
+  <text x="685" y="252" text-anchor="middle">switched HPF</text>
+  <text x="685" y="269" text-anchor="middle" font-size="12">33 kHz 2nd ord. / 20 Hz</text>
+  <text x="685" y="289" text-anchor="middle">gain 34 dB</text>
+  <text x="685" y="309" text-anchor="middle">LPF 900 kHz</text>
+  <text x="685" y="332" text-anchor="middle" fill="#5c5c5c" font-size="11">D-10, D-11</text>
+  <line x1="770" y1="262" x2="808" y2="262" stroke="#1f1f1f" marker-end="url(#arr)"/>
+  <line x1="770" y1="310" x2="808" y2="310" stroke="#1f1f1f" marker-end="url(#arr)"/>
+
+  <!-- MCU -->
+  <rect x="810" y="160" width="165" height="220" rx="6" fill="#fff" stroke="#1f1f1f" stroke-width="1.5"/>
+  <text x="892" y="181" text-anchor="middle" font-weight="bold">STM32F723</text>
+  <text x="892" y="205" text-anchor="middle">2 ADCs, simultaneous</text>
+  <text x="892" y="222" text-anchor="middle">I/Q · 2 MS/s · 12 bit</text>
+  <text x="892" y="246" text-anchor="middle">ramp + mode timing</text>
+  <text x="892" y="270" text-anchor="middle">CW: decimate ÷40</text>
+  <text x="892" y="287" text-anchor="middle">→ 50 kS/s</text>
+  <text x="892" y="311" text-anchor="middle">DMA → USB-HS</text>
+  <text x="892" y="328" text-anchor="middle">(on-chip HS PHY)</text>
+  <text x="892" y="366" text-anchor="middle" fill="#5c5c5c" font-size="11">D-8, D-9</text>
+
+  <!-- control bus -->
+  <polyline points="892,380 892,480 522,480" fill="none" stroke="#257de0" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <text x="560" y="472" font-size="11" fill="#1a5aa6">SPI ramp setup · TX_ON · CW/FMCW</text>
+  <polyline points="700,480 700,347" fill="none" stroke="#257de0" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <text x="706" y="372" font-size="11" fill="#1a5aa6">filter select</text>
+
+  <!-- USB + host -->
+  <line x1="975" y1="270" x2="1010" y2="270" stroke="#1f1f1f" stroke-width="4" marker-end="url(#arr)"/>
+  <text x="1003" y="140" font-size="11" text-anchor="middle">USB 2.0 HS</text>
+  <text x="1003" y="155" font-size="11" text-anchor="middle">51 Mbit/s peak</text>
+  <rect x="1015" y="185" width="170" height="175" rx="6" fill="#fff" stroke="#1f1f1f" stroke-width="1.5"/>
+  <text x="1100" y="206" text-anchor="middle" font-weight="bold">Host PC · Python</text>
+  <text x="1100" y="230" text-anchor="middle">range FFT</text>
+  <text x="1100" y="248" text-anchor="middle">Doppler FFT + CFAR</text>
+  <text x="1100" y="272" text-anchor="middle">STFT micro-Doppler</text>
+  <text x="1100" y="296" text-anchor="middle">tracker</text>
+  <text x="1100" y="314" text-anchor="middle">drone / bird classifier</text>
+  <text x="1100" y="345" text-anchor="middle" fill="#5c5c5c" font-size="11">dsp/</text>
+
+  <text x="20" y="570" font-size="11" fill="#5c5c5c">D-x = design decision in docs/requirements_flowdown.md · power ≈ 1.3 W from USB</text>
+</svg>

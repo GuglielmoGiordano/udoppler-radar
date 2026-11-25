@@ -6,7 +6,7 @@ point scatterers whose range modulates sinusoidally, producing the symmetric
 "blade-flash" sidebands (HERM lines) that distinguish a drone from a bird.
 
 Running this produces results/microdoppler_sim.png with no hardware required.
-In Phase 1 the same spectrogram pipeline is fed from a live sound-card capture.
+In Phase 1 the same spectrogram pipeline is fed from the board's CW-mode I/Q stream (50 kS/s complex, see docs/requirements_flowdown.md).
 
 Usage:
     python microdoppler_sim.py                 # default DJI-class quad

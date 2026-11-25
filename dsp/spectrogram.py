@@ -1,7 +1,7 @@
 """Short-time Fourier transform helpers for micro-Doppler analysis.
 
 Shared by the synthetic simulator (microdoppler_sim.py) and, in Phase 1,
-by live sound-card captures. Works on complex I/Q baseband (as produced by an
+by the CW-mode I/Q captures streamed from the board over USB. Works on complex I/Q baseband (as produced by an
 I/Q transceiver such as the Infineon BGT24LTR11), so the spectrogram spans the
 full +/- fs/2 Doppler band.
 """

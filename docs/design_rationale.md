@@ -22,20 +22,20 @@ the same physics (range + rotor micro-Doppler) at a fraction of the price.
 | Target | Value (goal) | How it is achieved |
 |--------|--------------|--------------------|
 | Target class | Group 1 (DJI Mavic/Phantom), FPV quads; σ ≈ 0.01 m² | design the link budget around a small RCS, not a large one |
-| Detection range | ~100 m, stretch ~250 m | FMCW link budget: antenna gain (self-designed array) × coherent integration; honest for a low-power node |
+| Detection range | 100 m threshold, 200 m objective | link budget at the EU EIRP limit: **Tx and Rx 4×4 (17 dBi)**, Tx pad 3.5 dB, 4 × 32 ms integration → **116 m** for σ = 0.01 m², 155 m for σ = 0.03 m² (8×8 Rx upgrade: 155 / 206 m) ([link_budget.md](link_budget.md)) |
 | **Range measurement** | yes | **FMCW** — frequency ramp turns round-trip delay into a beat frequency (a plain CW/Doppler module gives no range) |
-| Range resolution | ~0.6 m | **sweep bandwidth B = 250 MHz** (full 24.0–24.25 GHz ISM band): ΔR = c / 2B |
-| Velocity resolution | ~0.1 m/s | coherent dwell: Δv = λ / (2·T_CPI), e.g. T_CPI ≈ 50 ms |
-| **Rotor micro-Doppler** | sidebands to ±~10 kHz | **24 GHz carrier** (λ ≈ 12.4 mm): short wavelength opens the blade-flash band; captured at 48 kHz |
+| Range resolution | ≤ 1 m | **sweep bandwidth B = 200 MHz** (EU band 24.05–24.25 GHz = BGT24LTR11 VCO range): ΔR = c / 2B = 0.75 m |
+| Velocity resolution | ~0.2 m/s | coherent dwell: Δv = λ / (2·T_CPI) with T_CPI = 32 ms (capped by range migration) |
+| **Rotor micro-Doppler** | blade tips to 155 m/s → ±25 kHz | **24 GHz carrier** (λ ≈ 12.4 mm) widens the blade-flash band; captured in a dedicated **CW mode** at 50 kS/s complex, interleaved with FMCW |
 | Direction of motion | approaching vs receding | **I/Q down-conversion** (BGT24LTR11) — sign of the Doppler |
 | Classification | drone vs bird | micro-Doppler features (sideband spacing/bandwidth) from the STFT pipeline |
-| Field of view | fixed ~30–60° sector | the self-designed patch array's beamwidth (no scanning — see trade-off below) |
-| Update rate | ~10–30 Hz | short chirp trains, streamed over USB |
+| Field of view | fixed sector ≥ 10° | set by the 4×4 array beam: **21°** (11° with the 8×8 Rx upgrade); a wider sector costs range (see trade-off below) |
+| Update rate | ≥ 4 Hz | 250 ms frame = 4 FMCW CPIs + one CW dwell, streamed over USB 2.0 high-speed |
 | Cost (BOM) | ~€100–150 | BGT24LTR11 (~€8) + commodity MCU/PLL + FR4/Rogers-hybrid PCB; **antenna is designed, not bought** |
 | SWaP | small board, < 5 W, USB-powered | integrated 24 GHz transceiver + MCU, single PCB |
 
-*Range numbers are order-of-magnitude design goals; the full link budget
-(`docs/link_budget.md`) refines them.*
+*The numbers above are derived, not guessed: see the
+[requirements flow-down](requirements_flowdown.md) and the [link budget](link_budget.md).*
 
 ## Why these choices
 
@@ -45,11 +45,15 @@ the same physics (range + rotor micro-Doppler) at a fraction of the price.
 - **24 GHz over lower bands.** Shorter wavelength means stronger micro-Doppler (wider rotor
   sidebands, better separability) and a physically small, high-gain antenna — a few cm.
 - **Custom patch array over an off-the-shelf module.** The antenna is the engineering
-  contribution: it is co-designed with the chip's RF feed in CST, which is where the gain,
+  contribution: it is co-designed with the chip's RF feed in full-wave EM simulation, which is where the gain,
   beamwidth and Tx–Rx isolation (the CW/FMCW leakage bottleneck) are won or lost.
 - **BGT24LTR11 transceiver.** Sold as a bare chip with published reference design data, so
   the radiating element can be *mine* on my own PCB — unlike a sealed module (CDM324) that
   cannot be opened.
+- **One 4×4 array for Tx and Rx.** The EU limit caps EIRP at 20 dBm, so the 4×4 Tx runs
+  behind a 3.5 dB pad; using the same design on both sides means one array, feed and
+  chip transition to design and verify. More range comes from a bigger *Rx* array only
+  (D-3, D-4 in the flow-down).
 
 ## Honest positioning & limitations
 
@@ -63,9 +67,12 @@ This design picks **low cost + useful range in a sector**, and accepts a **fixed
 (no electronic scanning). Other honest caveats, kept visible rather than hidden:
 
 - **Short range** (~hundreds of metres), driven by the small drone RCS and low transmit power.
-- **FR4 is lossy at 24 GHz** — the feed loss is budgeted explicitly; a Rogers RF layer
-  mitigates it (hybrid stackup).
-- **No VNA** — the antenna and matching are validated by EM simulation (CST) and by *radar
+- **FR4 is lossy at 24 GHz** — so the antennas and feed sit on a Rogers RO4350B RF layer
+  (hybrid stackup); the remaining feed loss is budgeted explicitly.
+- **Rotor-based classification has shorter reach than detection**: 12–78 m depending on
+  the blade-flash level, which must be measured. Beyond that, classification relies on body
+  Doppler and track behaviour.
+- **No VNA** — the antenna and matching are validated by EM simulation (openEMS) and by *radar
   function* (does it detect / range a target?), not by measured S-parameters.
 
 The value of the project is the **complete, working chain built from scratch** — and
