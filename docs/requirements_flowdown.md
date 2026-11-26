@@ -206,6 +206,13 @@ openEMS patch model (PR #1) this is the `CUT_DIAGONAL` sign: +1 for one array, �
 other. Same-hand CP stays as an optional clutter-rejection experiment; linear
 polarisation stays the first-light fallback.
 
+**D-14 · Feed: corporate H-tree with 2×2 sequential rotation.** The single-feed patch is
+circular over only 150 MHz and fabrication tolerances move that window by up to ±310 MHz;
+rotating the four patches of each 2×2 cell by 0/90/180/270° and feeding them with the same
+phase offsets cancels the patch cross-pol, so AR < 3 dB holds over the whole band on every
+simulated board. The Rx array is the mirror image of the Tx array (opposite hand, D-13).
+Derivation and numbers: [feed network trade study](feed_network_tradestudy.md).
+
 ## 9 · Antenna requirements (handed to `antenna/`)
 
 | ID | Requirement | Value | From |
@@ -215,7 +222,7 @@ polarisation stays the first-light fallback.
 | A-3 | Rx gain | ≥ 17 dBi realized (4×4, same design as Tx); 8×8 ≥ 22 dBi as upgrade | D-4 |
 | A-4 | Tx–Rx isolation | ≥ 40 dB (goal 44 dB) | D-12 |
 | A-5 | Polarisation | CP, Tx and Rx opposite hand | D-13 |
-| A-6 | Feed loss | ≤ 1.5 dB for the 4×4 corporate feed (budget assumption) | link budget |
+| A-6 | Feed loss | ≤ 1.5 dB for the 4×4 corporate feed (budget assumption; trade study estimates 1.8 dB → 16.1 dBic realized, still 109 m, see [feed trade study](feed_network_tradestudy.md)) | link budget |
 | A-7 | Interface | 50 Ω GCPW launch at the chip pads | C-2 |
 
 ## 10 · Decision summary
@@ -235,6 +242,7 @@ polarisation stays the first-light fallback.
 | D-11 | LPF 900 kHz, gain 34 dB | D-8, C-2 | 60 dB (old BOM): clips on clutter |
 | D-12 | isolation ≥ 40 dB | C-2 IP1dB | — |
 | D-13 | CP, opposite hand | R-1 (body echo) | same hand: rejects the body |
+| D-14 | corporate H-tree feed with 2×2 sequential rotation, reactive Ts, Rx = mirror of Tx | A-1 (AR over 200 MHz with tolerances), D-13 | plain corporate / series feeds: AR < 3 dB only over 150 MHz, 0 % yield with Dk/etch tolerances ([trade study](feed_network_tradestudy.md)) |
 
 ## 11 · Open items and risks
 
@@ -244,5 +252,5 @@ polarisation stays the first-light fallback.
 | O-2 | Tx power spread (2–10 dBm) vs EIRP limit | relative check at bring-up, then choose the Tx pad value (3.5 dB at typ) |
 | O-3 | BGT24LTR11 DIV_OUT level (−20 … −5 dBm) vs ADF4159 RFIN sensitivity | check ADF4159 datasheet; buffer amp footprint |
 | O-4 | PLL loop filter: 400 µs ramp + 100 µs reset | ADIsimPLL design |
-| O-5 | Feed loss of the 4×4 corporate feed on 0.168 mm RO4350B | openEMS array model |
+| O-5 | Feed loss of the 4×4 corporate feed on 0.168 mm RO4350B (closed-form estimate 1.8 dB, [trade study](feed_network_tradestudy.md) §10) | openEMS array model |
 | O-6 | EIRP limit text | confirm against current ERC/REC 70-03 and BNetzA allocation |
