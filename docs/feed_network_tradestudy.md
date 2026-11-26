@@ -37,6 +37,11 @@ Why, in three numbers:
    feed (which needs λg/2 offsets of its own, see §4), the gain is the same (**16.1 dBic**
    realized), and there is no beam squint.
 
+**Lower-loss builds (§11).** The same feed can be built in thicker, lower-loss or
+multilayer technologies. The best, an air-suspended aperture-coupled patch with the feed
+behind the ground (T6a), adds **+0.8 dB** of realized gain (16.9 dBic). Thicker single-layer
+RO4350B loses gain, and no build gains more than about 1 dB.
+
 ![Topologies](../results/antenna/feed/topologies.png)
 
 ---
@@ -268,6 +273,66 @@ stack with FR4, minimum track/gap, etch tolerance) before the layout; the design
 4. Coupling of the cell meanders to the patches' radiating edges.
 5. Tx–Rx isolation of two mirrored arrays side by side (A-4, ≥ 40 dB).
 
+## 11 · Can a more complex feed cut the loss?
+
+The D-14 feed loses 1.8 dB between the chip pad and the patches. To see how much of that a
+more elaborate build can recover, the same topology (corporate H-tree with 2×2 sequential
+rotation, so the AR result of §5 holds in every case) was evaluated in ten other line
+technologies, laminates and stack-ups:
+[`antenna/feed/low_loss_options.py`](../antenna/feed/low_loss_options.py), table in
+[`results/antenna/feed/low_loss_table.md`](../results/antenna/feed/low_loss_table.md).
+The comparison is on **realized gain**, not on line loss. Moving to a thicker or
+lower-loss substrate moves the losses somewhere else (feed radiation, surface waves, slots),
+so line loss alone gives the wrong answer.
+
+![Low-loss options](../results/antenna/feed/low_loss_options.png)
+
+| | Build | feed loss (dB) | patch efficiency | realized gain (dBic) | vs D-14 baseline | board cost (×) | what it takes |
+|---|---|---:|---:|---:|---:|---:|---|
+| T0 | **baseline**: microstrip on 0.168 mm RO4350B, feed and patches on one layer | 1.81 | 82 % | **16.1** | — | 1 | any RF fab, 2-layer Rogers zone |
+| T1 | same, low-profile copper | 1.78 | 82 % | 16.1 | 0.0 | 1.1 | roughness is already saturated at 24 GHz |
+| T2 | one layer, 0.254 mm RO4350B | 1.85 | 82 % | 16.0 | 0.0 | 1 | line loss −0.3 dB, feed radiation +0.3 dB |
+| T3 | one layer, 0.508 mm RO4350B | 3.29 | 75 % | 14.2 | **−1.9** | 1 | the feed becomes an antenna; surface waves |
+| T4 | one layer, 0.254 mm RO3003 | 1.40 | 86 % | 16.7 | +0.6 | 1.6 | PTFE processing, fewer fabs |
+| T5a | probe-fed: the tuned 0.168 mm patch, feed on the back behind the ground | 1.55 | 82 % | 16.3 | +0.3 | 1.8 | 3–4 Cu layers, 16 blind vias, chip on the back |
+| T5 | aperture-coupled: patches 0.508 mm RO4350B, feed 0.168 mm on the back | 1.60 | 75 % | 15.9 | −0.2 | 2 | surface waves eat the gain |
+| T6 | aperture-coupled, all RO3003 (0.508 / 0.254 mm) | 1.40 | 79 % | 16.3 | +0.3 | 3 | multilayer PTFE |
+| **T6a** | **aperture-coupled: patches on a thin carrier 0.6 mm above the ground (air), feed 0.168 mm RO4350B on the back** | 1.60 | **95 %** | **16.9** | **+0.8** | 2.3 | second thin PCB on spacers; new element design |
+| T7 | aperture-coupled, SIW feed in 0.508 mm RO3003 | 1.30 | 79 % | 16.4 | +0.4 | 3.2 | ~600 vias; SIW is 4.8 mm wide, only fits behind the patches |
+| T8 | suspended (air) stripline in a machined housing | 0.85 | 75 % | 16.6 | +0.6 | 4 | CNC housing, not a PCB build |
+
+What the numbers say:
+
+* **Thicker RO4350B on one layer does not help.** Line loss falls (0.33 → 0.19 dB/cm), but
+  feed discontinuities radiate roughly as (k0·h)², and surface waves take 23 % of the patch
+  power at 0.508 mm. At 0.508 mm the array *loses* 1.9 dB.
+* **Low-profile copper does nothing.** The skin depth is 0.42 µm, so any foil with Rq above
+  ~0.5 µm already doubles the copper loss.
+* **Lower-loss lines (RO3003, SIW, air stripline) only move the loss.** Suspended stripline
+  cuts the line loss from 1.4 to 0.15 dB, but the transitions and slots take back half of
+  that. Also, the patch has to sit on a separate substrate, where surface waves cost what was
+  saved.
+* **What actually helps is the element.** The single biggest loss after the lines is the
+  patch itself (82 %: copper and dielectric loss on a thin substrate plus surface waves). An
+  **air-suspended, aperture-coupled patch (T6a)** removes both and moves the feed behind the
+  ground, where it no longer radiates into the beam and the trunk shrinks from 18 mm to 3 mm:
+  **+0.8 dB realized gain**. Its other gains count as much: no surface waves (better Tx–Rx
+  isolation, A-4), no Dk tolerance (the resonance is set by etched size and the gap), and a
+  ~6× wider patch bandwidth, so the −1.5 dB gain dip from tolerances (§5) goes away.
+* **The ceiling is about 1 dB.** Only the Rx side counts in the link (on Tx the pad absorbs
+  any extra gain under the EIRP limit), so the best build adds +0.8 dB of margin. That makes
+  the range 109 → 114 m. For comparison, the 8×8 Rx upgrade (D-4) adds about +5 dB.
+
+**Recommendation.** If the goal is the antenna showcase *and* the last dB, go to **T6a**:
+the same D-14 feed (corporate + sequential rotation) on 0.168 mm RO4350B, moved to the back
+of the ground plane, slot-coupled to air-suspended patches. It stays on RO4350B (standard
+process). It adds a second thin board on spacers, and the element has to be redesigned in
+openEMS (aperture-coupled, air-loaded, about 5.5 mm patches at the 7.45 mm pitch, so mutual
+coupling must be checked). If simplicity matters more, **T0** (the current D-14) is within
+1 dB and uses the patch already tuned. **T4** (RO3003 on one layer) is the middle way, +0.6 dB
+for a PTFE board. The models here are closed-form with stated allowances; the openEMS model
+of one SR cell in the chosen build is what confirms them.
+
 ## Assumptions
 
 | | Value | Tag |
@@ -280,3 +345,6 @@ stack with FR4, minimum track/gap, etch tolerance) before the layout; the design
 | Discontinuities | 0.03 dB per T, 0.02 dB per bend, 0.01 dB per step, 0.2 dB launch | [ASSUMP] |
 | Geometry | pitch 0.6 λ0 = 7.45 mm; trunk 2 pitches + 3 mm (A, B); 3 mm (C, D) | [CHOICE] |
 | Per-element scatter (Monte Carlo) | size and cut σ 5 µm, amplitude σ 0.25 dB, phase σ 3° | [ASSUMP] |
+| §11 transitions | slot 0.15 dB, via/layer 0.10 dB, probe 0.10 dB, SIW 0.20 dB, suspended stripline 0.30 dB | [ASSUMP] |
+| §11 patch losses | Q factors (conductor ∝ h, dielectric = Df, radiation ∝ h/√Dk) calibrated to the openEMS 82 %; Jackson surface-wave efficiency; air patch × 0.95 for carrier/spacers | [ASSUMP] |
+| §11 RO3003 | Dk 3.00, Df 0.0010, Rq 1 µm | [DS] / [ASSUMP] |
