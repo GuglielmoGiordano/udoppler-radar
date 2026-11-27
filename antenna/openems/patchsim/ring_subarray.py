@@ -58,14 +58,72 @@ def ring_impedances(z_seg=(40.0, 48.0, 62.0), z_patch=50.0, z0=50.0):
     return float(z_in), [float(t) for t in taps]
 
 
+def arc_tap(te, v, jog, R):
+    """Tap that meets a line end ``te`` (arriving along unit ``v``) through one arc.
+    The tap leg runs perpendicular to v, offset by ``jog`` from te, from the point
+    where it crosses the ring circle (radius R). Returns (P on ring, corner C, leg dir)."""
+    c = te - v * jog
+    a = np.array([-v[1], v[0]])
+    a = a if np.dot(a, c) > 0 else -a                    # leg points away from the ring
+    ac = np.dot(a, c)
+    s = ac - np.sqrt(ac ** 2 - np.dot(c, c) + R ** 2)
+    return c - a * s, c, a
+
+
+def ring_arc(R, a0, a1, n):
+    """Points of a circular arc from angle a0 to a1, with two very short end chords
+    so that the outline's end cuts are square to the true tangent."""
+    e = (a1 - a0) * 1e-3
+    t = np.r_[a0, a0 + e, np.linspace(a0, a1, n + 1)[1:-1], a1 - e, a1]
+    return np.c_[R * np.cos(t), R * np.sin(t)]
+
+
+def cw_tangent(p):
+    """Unit tangent of a circle centred at the origin, clockwise, at point p."""
+    ang = np.arctan2(p[1], p[0])
+    return np.array([np.sin(ang), -np.cos(ang)])
+
+
+def ring_end_route(p, te, v, a, r_end, s_end=0.05, margin=0.02):
+    """Corner polyline + radii for the line leaving the END of a clockwise ring at p:
+    it starts tangent to the ring, turns onto a leg parallel to ``a`` and then into
+    te along ``v`` (no 90° corner at the ring end)."""
+    tng = cw_tangent(p)
+    turn = np.arccos(np.clip(np.dot(tng, a), -1, 1))
+    u = -v                                                # from te back along the axis
+    t = r_end * np.tan(turn / 2)                          # arc start → corner → arc end
+    off = np.dot(p - te, u) + (t + margin) * np.dot(tng, u)
+    c = te + u * off
+    s1, _ = np.linalg.solve(np.array([tng, -a]).T, c - p)
+    return [p, p + tng * s1, c, te], [r_end, off - s_end]
+
+
+def tangent_entry(node, start, r_max, s_min):
+    """Corner polyline + radius for a line that runs straight from ``start`` (along
+    y) and enters the ring node tangent to the ring, in the clockwise direction."""
+    tin = -cw_tangent(node)                               # backwards along the ring
+    l_k = (start[0] - node[0]) / tin[0]
+    k = node + tin * l_k
+    h_in = (k - start) / np.linalg.norm(k - start)
+    turn = np.arccos(np.clip(np.dot(h_in, -tin), -1, 1))
+    r = min(r_max, (l_k - s_min) / np.tan(turn / 2))
+    return [np.asarray(start, float), k, node], r
+
+
 @dataclass
 class RingSRSubArray(SRSubArray):
     z_seg: tuple = (40.0, 48.0, 62.0)
-    x_in: float = 1.0               # x of the 50 Ω input line running down (−y)
+    x_in: float = None              # x of the 50 Ω input line (None → 1.0, or auto with arcs)
     n_arc: int = 24                 # points per ring arc
     ring_r: float = None            # None → arc length = mean λg/4 of the segments
     z_in: float = None              # input section impedance (None → ring_impedances() value)
     len_in: float = None            # its length, mm (None → λg/4)
+    arc_bends: bool = True          # curved routing (no 90° corners); False → old straight taps
+    r_bend: float = 0.5             # 50 Ω arc into each patch transformer, mm (≈1.4 W)
+    s_bend: float = 0.1             # straight 50 Ω run between that arc and the 94 Ω step
+    r_end: float = 0.3              # arc that turns the ring end into the BR line
+    r_in: float = 0.6               # arc of the input line (upper limit; set by the room)
+    s_in: float = 0.05              # straight input run into the first node
     sections: list = field(default_factory=list, repr=False)
 
     def __post_init__(self):
@@ -81,6 +139,22 @@ class RingSRSubArray(SRSubArray):
             self.ring_r = 2 * q / np.pi
         self.node_ext = {}
 
+    # ---- curved routing ---------------------------------------------------------
+    def arc_taps(self):
+        """Tap geometry for curved routing. Every tap leg runs perpendicular to its
+        patch transformer, offset by jog = r_bend + s_bend from the transformer end,
+        so that one 50 Ω arc turns it into the transformer axis and the 50 → 94 Ω
+        step sits on a straight run. The leg meets the ring where it crosses the
+        ring circle; the four legs are 90° rotated copies, so the ring arcs stay
+        exactly 90° (λg/4) apart. Returns {name: (P on ring, corner C, te, leg dir)}."""
+        out = {}
+        for n in RING_ORDER:
+            fp, te = self.feed_points(n)
+            v = (fp - te) / np.linalg.norm(fp - te)          # towards the patch
+            p, c, a = arc_tap(te, v, self.r_bend + self.s_bend, self.ring_r)
+            out[n] = (p, c, te, a)
+        return out
+
     # ---------------------------------------------------------------------------
     def tap_points(self):
         """Ring tap points, in ring order. Each sits on the axis line of its
@@ -91,6 +165,8 @@ class RingSRSubArray(SRSubArray):
                 'TR': np.array([ends['TR'][0], R]), 'BR': np.array([R, ends['BR'][1]])}, ends
 
     def build(self, verbose=False):
+        if self.arc_bends:
+            return self._build_arcs(verbose)
         tp, ends = self.tap_points()
         Rc = np.hypot(self.ring_r, tp['BL'][0])        # circle through all four taps
         ang = {n: np.arctan2(*tp[n][::-1]) for n in RING_ORDER}
@@ -118,7 +194,8 @@ class RingSRSubArray(SRSubArray):
         # input: from below at x_in, turn west into the first tap node (BL point)
         node = tp['BL']
         y_in0 = -(self.d / 2 + self.L / 2 + 1.0)
-        inp = np.array([(self.x_in, y_in0), (self.x_in, node[1]), node])
+        x_in = 1.0 if self.x_in is None else self.x_in
+        inp = np.array([(x_in, y_in0), (x_in, node[1]), node])
         L_in = Section(inp, 0, 0, '').length
         from .sr_subarray import split_polyline
         rest, t = split_polyline(inp, L_in - (self.len_in or self.qlen(self.w_in_t)))
@@ -137,6 +214,62 @@ class RingSRSubArray(SRSubArray):
         if verbose:
             print('ring radius %.3f mm, segments %s Ω, taps %s Ω, input λ/4 %.1f Ω'
                   % (Rc, self.z_seg, [round(z, 1) for z in self.z_taps], self.z_in_t))
+        return self
+
+    def _build_arcs(self, verbose=False):
+        from .mitre import fillet_polyline
+        from .sr_subarray import split_polyline
+        R = self.ring_r
+        taps = self.arc_taps()
+        ang = {n: np.arctan2(taps[n][0][1], taps[n][0][0]) for n in RING_ORDER}
+        seq = list(RING_ORDER)
+        S = []
+        n_arc = 10
+        for k in range(3):                                   # ring, clockwise
+            a0, a1 = ang[seq[k]], ang[seq[k + 1]]
+            if a1 >= a0:
+                a1 -= 2 * np.pi
+            S.append(Section(ring_arc(R, a0, a1, self.n_arc), self.z_seg[k], self.w_seg[k],
+                             'ring%d' % (k + 1)))
+        for k, n in enumerate(seq[:3]):                      # taps 1..3: P → C → te
+            p, c, te, a = taps[n]
+            q = self.qlen(self.w_taps[k])
+            pm = p + a * q
+            S.append(Section(np.array([p, pm]), self.z_taps[k], self.w_taps[k], n + '_tapq'))
+            S.append(Section(fillet_polyline([pm, c, te], self.r_bend, n_arc), 50.0, self.w50,
+                             n + '_50'))
+        # tap 4 = ring end: leave tangent to the ring, one arc onto a (slightly
+        # lowered) leg, one arc into the transformer
+        p, c, te, a = taps['BR']
+        fp, _ = self.feed_points('BR')
+        pts, radii = ring_end_route(p, te, (fp - te) / np.linalg.norm(fp - te), a, self.r_end,
+                                    0.5 * self.s_bend)
+        self.r_bend_end = radii[1]
+        S.append(Section(fillet_polyline(pts, radii, n_arc), 50.0, self.w50, 'BR_50'))
+        # input: up from the board edge, one arc, then tangent to the ring into node 1
+        node = taps['BL'][0]
+        # default x: as far from node 1 as the BR patch clearance allows
+        x_in = self.x_in if self.x_in is not None else \
+            self.d / 2 - self.L / 2 - self.clear - self.w50 / 2
+        y_in0 = -(self.d / 2 + self.L / 2 + 1.0)
+        pts, self.r_in_eff = tangent_entry(node, (x_in, y_in0), self.r_in, self.s_in)
+        inp = fillet_polyline(pts, self.r_in_eff, 16)
+        L_in = Section(inp, 0, 0, '').length
+        rest, t = split_polyline(inp, L_in - (self.len_in or self.qlen(self.w_in_t)))
+        S.append(Section(rest, 50.0, self.w50, 'input_50'))
+        S.append(Section(t, self.z_in_t, self.w_in_t, 'input_q'))
+        for n in ('BL', 'BR', 'TR', 'TL'):
+            fp, te = self.feed_points(n)
+            S.append(Section(np.array([fp, te]), self.z_t, self.wt, n + '_xfmr'))
+        self.sections = S
+        self.nodes = {'in': node, **{n: taps[n][0] for n in seq[1:]}}
+        self.input_point = inp[0]
+        self.node_ext = {'input_q': 0.0}        # the input arrives tangent: no overlap needed
+        self._x1, self._m = 0.0, 0.0
+        if verbose:
+            print('ring R %.3f mm, taps at %s deg, x_in %.3f (arc r %.2f), BR end arcs r %.2f / '
+                  '%.2f mm' % (R, [round(float(np.rad2deg(ang[n])), 1) for n in seq], x_in,
+                               self.r_in_eff, self.r_end, self.r_bend_end))
         return self
 
     # ---------------------------------------------------------------------------

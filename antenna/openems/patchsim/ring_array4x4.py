@@ -28,7 +28,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from .feed import msl_width
-from .ring_subarray import RingSRSubArray, ring_impedances
+from .mitre import fillet_polyline
+from .ring_subarray import (RingSRSubArray, ring_impedances, arc_tap, ring_end_route,
+                            tangent_entry, ring_arc)
 from .sr_subarray import Section, rot, split_polyline
 
 QUADS = (  # name, centre sign, sub-array rotation, central-ring order
@@ -54,6 +56,11 @@ class RingArray4x4:
     len_in: float = None
     x_main: float = None                          # x of the main input line (None → ring R)
     frame_rot: float = 180.0                      # rotate everything at the end
+    arc_bends: bool = True                        # curved routing (no 90° corners)
+    r_c: float = 0.6                              # 50 Ω arc where a tap enters a sub-array
+    s_c: float = 0.1                              # straight run after that arc
+    r_end: float = 0.4                            # arc at the central ring end
+    r_main: float = 0.8                           # arc of the main input (upper limit)
     clear: float = 0.5
     hand: str = 'LHCP'
     f0: float = 24.125e9
@@ -62,8 +69,9 @@ class RingArray4x4:
     sections: list = field(default_factory=list, repr=False)
 
     def __post_init__(self):
+        kw = dict(dict(arc_bends=self.arc_bends), **self.sub_kw)
         self.sub = RingSRSubArray(d=self.d, L=self.L, cut=self.cut, f0=self.f0, h=self.h,
-                                  eps_r=self.eps_r, hand=self.hand, **self.sub_kw).build()
+                                  eps_r=self.eps_r, hand=self.hand, **kw).build()
         s = self.sub
         self.w50, self.z_t, self.lt = s.w50, s.z_t, s.lt
         self.z_in_t, self.z_taps = ring_impedances(self.z_seg)
@@ -87,6 +95,11 @@ class RingArray4x4:
         c = np.array(sg) * self.d
         return _xf([self.sub.input_point], r, c)[0]
 
+    def _sub_input_dir(self, q):
+        """Unit direction of sub-array q's input line at that point."""
+        p = next(x for x in self.sub.sections if x.name == 'input_50').pts
+        return rot(q[2]) @ ((p[1] - p[0]) / np.linalg.norm(p[1] - p[0]))
+
     @property
     def elements(self):
         out = []
@@ -99,7 +112,7 @@ class RingArray4x4:
         return [(n, _xf([c], F, (0, 0))[0], (r + F) % 360, dl) for n, c, r, dl in out]
 
     # ---------------------------------------------------------------------------
-    def build(self, verbose=False):
+    def _central_straight(self):
         R = self.ring_r
         S = []
         # 1) the four sub-arrays (all their sections, renamed and moved)
@@ -143,11 +156,70 @@ class RingArray4x4:
         rest, tq = split_polyline(inp, Ltot - (self.len_in or self.qlen(self.w_in_t)))
         S.append(Section(rest, 50.0, self.w50, 'input_50'))
         S.append(Section(tq, self.z_in_t, self.w_in_t, 'input_q'))
+        self.node_ext = {'input_q': self.w_seg[0] / 2}
+        return S
+
+    def _central_arcs(self):
+        """Central level with curved routing, same scheme as inside each 2x2: each
+        tap leg is offset from its sub-array input so that one 50 Ω arc turns it
+        into that input; the four legs are rotated copies, so the ring arcs stay 90°
+        apart. The ring end leaves tangent, the main input enters node 1 tangent."""
+        R, n_arc = self.ring_r, 12
+        S = []
+        for q in QUADS:                    # 1) the four sub-arrays, renamed and moved
+            qn, sg, r, _ = q
+            c = np.array(sg) * self.d
+            for sec in self.sub.sections:
+                S.append(Section(_xf(sec.pts, r, c), sec.z, sec.width, '%s.%s' % (qn, sec.name)))
+        order = [q[0] for q in sorted(QUADS, key=lambda q: q[3])]
+        quad = {q[0]: q for q in QUADS}
+        tp = {}
+        for n in order:
+            pe, v = self._sub_input_point(quad[n]), self._sub_input_dir(quad[n])
+            tp[n] = arc_tap(pe, v, self.r_c + self.s_c, R) + (pe, v)
+        ang = {n: np.arctan2(tp[n][0][1], tp[n][0][0]) for n in order}
+        for k in range(3):                 # 2) central ring, clockwise
+            a0, a1 = ang[order[k]], ang[order[k + 1]]
+            while a1 >= a0:
+                a1 -= 2 * np.pi
+            S.append(Section(ring_arc(R, a0, a1, 24), self.z_seg[k], self.w_seg[k],
+                             'c.ring%d' % (k + 1)))
+        for k, n in enumerate(order):      # 3) taps → sub-array inputs
+            p, c, a, pe, v = tp[n]
+            if k < 3:
+                pm = p + a * self.qlen(self.w_taps[k])
+                S.append(Section(np.array([p, pm]), self.z_taps[k], self.w_taps[k],
+                                 'c.%s_tapq' % n))
+                S.append(Section(fillet_polyline([pm, c, pe], self.r_c, n_arc), 50.0, self.w50,
+                                 'c.%s_50' % n))
+            else:
+                pts, radii = ring_end_route(p, pe, v, a, self.r_end, 0.5 * self.s_c)
+                self.r_c_end = radii[1]
+                S.append(Section(fillet_polyline(pts, radii, n_arc), 50.0, self.w50,
+                                 'c.%s_50' % n))
+        # 4) main input: down the free sector of the ring, entering node 1 tangent
+        node = tp[order[0]][0]
+        top = self.d + self.d / 2 + self.L / 2 + 1.0
+        tin = -np.array([np.sin(ang[order[0]]), -np.cos(ang[order[0]])])
+        turn = np.arccos(np.clip(np.dot([0, -1], -tin), -1, 1))
+        xm = self.x_main if self.x_main is not None else \
+            node[0] + tin[0] * (self.r_main * np.tan(turn / 2) + 0.3)
+        pts, self.r_main_eff = tangent_entry(node, (xm, top), self.r_main, 0.1)
+        inp = fillet_polyline(pts, self.r_main_eff, 16)
+        Ltot = Section(inp, 0, 0, '').length
+        rest, tq = split_polyline(inp, Ltot - (self.len_in or self.qlen(self.w_in_t)))
+        S.append(Section(rest, 50.0, self.w50, 'input_50'))
+        S.append(Section(tq, self.z_in_t, self.w_in_t, 'input_q'))
+        self.node_ext = {'input_q': 0.0}
+        return S
+
+    def build(self, verbose=False):
+        R = self.ring_r
+        S = self._central_arcs() if self.arc_bends else self._central_straight()
         # 5) global frame rotation
         F = self.frame_rot
         self.sections = [Section(_xf(s.pts, F, (0, 0)), s.z, s.width, s.name) for s in S]
         self.input_point = self.sections[-2].pts[0]
-        self.node_ext = {'input_q': self.w_seg[0] / 2}
         for q in QUADS:   # inner node extensions of each sub-array
             for k, v in self.sub.node_ext.items():
                 self.node_ext['%s.%s' % (q[0], k)] = v

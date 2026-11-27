@@ -12,11 +12,16 @@
     62.0
   ],
   "z_input_transformer": 38.75,
-  "drc_violations": [],
+  "drc_violations": [
+    [
+      "BL_50 \u2194 input_50",
+      0.491
+    ]
+  ],
   "band": [
     {
       "f_GHz": 23.75,
-      "S11_dB": -46.4,
+      "S11_dB": -46.3,
       "power_split": [
         0.25,
         0.2503,
@@ -25,15 +30,15 @@
       ],
       "phase_error_deg": {
         "BL": 0.0,
-        "TL": -0.13,
-        "TR": 0.02,
-        "BR": -1.37
+        "TL": -0.21,
+        "TR": -0.13,
+        "BR": -4.16
       },
-      "array_AR_dB_with_3dB_elements": 0.02
+      "array_AR_dB_with_3dB_elements": 0.055
     },
     {
       "f_GHz": 24.0,
-      "S11_dB": -66.2,
+      "S11_dB": -64.9,
       "power_split": [
         0.25,
         0.2501,
@@ -42,15 +47,15 @@
       ],
       "phase_error_deg": {
         "BL": 0.0,
-        "TL": 0.81,
-        "TR": 1.92,
-        "BR": 1.46
+        "TL": 0.74,
+        "TR": 1.76,
+        "BR": -1.36
       },
-      "array_AR_dB_with_3dB_elements": 0.005
+      "array_AR_dB_with_3dB_elements": 0.031
     },
     {
       "f_GHz": 24.125,
-      "S11_dB": -55.7,
+      "S11_dB": -56.1,
       "power_split": [
         0.25,
         0.25,
@@ -59,15 +64,15 @@
       ],
       "phase_error_deg": {
         "BL": 0.0,
-        "TL": 1.29,
-        "TR": 2.87,
-        "BR": 2.87
+        "TL": 1.21,
+        "TR": 2.71,
+        "BR": 0.04
       },
-      "array_AR_dB_with_3dB_elements": 0.017
+      "array_AR_dB_with_3dB_elements": 0.019
     },
     {
       "f_GHz": 24.25,
-      "S11_dB": -48.5,
+      "S11_dB": -48.7,
       "power_split": [
         0.2501,
         0.25,
@@ -76,15 +81,15 @@
       ],
       "phase_error_deg": {
         "BL": 0.0,
-        "TL": 1.76,
-        "TR": 3.81,
-        "BR": 4.28
+        "TL": 1.68,
+        "TR": 3.66,
+        "BR": 1.44
       },
-      "array_AR_dB_with_3dB_elements": 0.029
+      "array_AR_dB_with_3dB_elements": 0.007
     },
     {
       "f_GHz": 24.5,
-      "S11_dB": -41.9,
+      "S11_dB": -42.0,
       "power_split": [
         0.2503,
         0.25,
@@ -93,11 +98,11 @@
       ],
       "phase_error_deg": {
         "BL": 0.0,
-        "TL": 2.71,
-        "TR": 5.71,
-        "BR": 7.11
+        "TL": 2.63,
+        "TR": 5.55,
+        "BR": 4.24
       },
-      "array_AR_dB_with_3dB_elements": 0.053
+      "array_AR_dB_with_3dB_elements": 0.017
     }
   ],
   "sections": [
@@ -105,19 +110,19 @@
       "name": "ring1",
       "Z_ohm": 40.0,
       "w_mm": 0.5183,
-      "len_mm": 1.8373
+      "len_mm": 1.8357
     },
     {
       "name": "ring2",
       "Z_ohm": 48.0,
       "w_mm": 0.393,
-      "len_mm": 1.8373
+      "len_mm": 1.8357
     },
     {
       "name": "ring3",
       "Z_ohm": 62.0,
       "w_mm": 0.2555,
-      "len_mm": 1.8373
+      "len_mm": 1.8357
     },
     {
       "name": "BL_tapq",
@@ -129,7 +134,7 @@
       "name": "BL_50",
       "Z_ohm": 50.0,
       "w_mm": 0.3682,
-      "len_mm": 0.6894
+      "len_mm": 1.2704
     },
     {
       "name": "TL_tapq",
@@ -141,7 +146,7 @@
       "name": "TL_50",
       "Z_ohm": 50.0,
       "w_mm": 0.3682,
-      "len_mm": 0.6896
+      "len_mm": 1.2706
     },
     {
       "name": "TR_tapq",
@@ -153,19 +158,19 @@
       "name": "TR_50",
       "Z_ohm": 50.0,
       "w_mm": 0.3682,
-      "len_mm": 0.7172
+      "len_mm": 1.2982
     },
     {
       "name": "BR_50",
       "Z_ohm": 50.0,
       "w_mm": 0.3682,
-      "len_mm": 2.5811
+      "len_mm": 3.1091
     },
     {
       "name": "input_50",
       "Z_ohm": 50.0,
       "w_mm": 0.3682,
-      "len_mm": 4.2832
+      "len_mm": 4.3038
     },
     {
       "name": "input_q",

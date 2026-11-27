@@ -79,12 +79,37 @@ def section_polygon(section, ext_start=0.0, ext_end=0.0):
     t1 = (p[-1] - p[-2]) / np.linalg.norm(p[-1] - p[-2])
     p[0] -= t0 * ext_start
     p[-1] += t1 * ext_end
-    tang = np.gradient(p, axis=0)
+    seg = np.diff(p, axis=0)
+    seg /= np.linalg.norm(seg, axis=1)[:, None]
+    tang = np.vstack([seg[:1], seg[:-1] + seg[1:], seg[-1:]])    # ends: end segment; else bisector
     tang /= np.linalg.norm(tang, axis=1)[:, None]
     nrm = np.c_[-tang[:, 1], tang[:, 0]]
     left, right = p + nrm * w / 2, p - nrm * w / 2
     outline = np.vstack([left, right[::-1]])
     return outline[:, 0], outline[:, 1]
+
+
+def curved_runs(section, min_turn_deg=0.5):
+    """Bounding boxes (x0, y0, x1, y1) of the bent stretches of a polyline section
+    (consecutive vertices that turn by more than min_turn_deg), widened by w/2."""
+    p = np.asarray(section.pts, float)
+    if len(p) < 3:
+        return []
+    seg = np.diff(p, axis=0)
+    ang = np.arctan2(seg[:, 1], seg[:, 0])
+    turn = np.abs((np.diff(ang) + np.pi) % (2 * np.pi) - np.pi) > np.deg2rad(min_turn_deg)
+    out, k, h = [], 0, section.width / 2
+    while k < len(turn):
+        if not turn[k]:
+            k += 1
+            continue
+        j = k
+        while j + 1 < len(turn) and turn[j + 1]:
+            j += 1
+        q = p[k:j + 3]                       # vertices of segments k .. j+1
+        out.append((q[:, 0].min() - h, q[:, 1].min() - h, q[:, 0].max() + h, q[:, 1].max() + h))
+        k = j + 1
+    return out
 
 
 class SRSubArrayModel(PatchModel):
@@ -108,6 +133,7 @@ class SRSubArrayModel(PatchModel):
         self.mitre_bends = mitre_bends      # chamfer every 90° bend (Douville-James)
         self.mitred = []
         self.curved = []
+        self.curved_boxes = []
 
     # ---- geometry ------------------------------------------------------------------
     def _layout(self):
@@ -122,7 +148,7 @@ class SRSubArrayModel(PatchModel):
         self.x_in, self.y_ref = x_in, y_in0
         node_ext = getattr(sr, 'node_ext', None) or \
             {'stemA': sr.w70 / 2, 'stemB': sr.w70 / 2, 'input_q35': sr.w50 / 2}
-        boxes, self.curved, self.mitred = [], [], []
+        boxes, self.curved, self.mitred, self.curved_boxes = [], [], [], []
         cuts = mitre.joint_chamfers(sr.sections, sr.h) if self.mitre_bends else {}
         for s in sr.sections:
             e1 = node_ext.get(s.name, 0.0)
@@ -133,6 +159,7 @@ class SRSubArrayModel(PatchModel):
                     boxes += segment_boxes(s, 0.0, e1)
             else:
                 self.curved.append(section_polygon(s, 0.0, e1))
+                self.curved_boxes += curved_runs(s)
         # 50 Ω input line extended from y_in0 down to the board edge (port section)
         w = sr.w50                  # (the port draws the first port_len itself)
         boxes.append((x_in - w / 2, self.board[1] + self.port_len, x_in + w / 2, y_in0))
@@ -178,9 +205,15 @@ class SRSubArrayModel(PatchModel):
         for px, py in self.mitred:          # mitred lines: their straight edges
             xb += list(px)
             yb += list(py)
-        for px, py in self.curved:          # curved metal: fine uniform cells over it
-            xb += list(np.arange(px.min(), px.max() + 1e-9, self.curve_res))
-            yb += list(np.arange(py.min(), py.max() + 1e-9, self.curve_res))
+        cb = np.array(self.curved_boxes).reshape(-1, 4)
+        for px, py in self.curved:          # curved lines: outline vertices off the bends ...
+            off = ~np.any((px[:, None] > cb[:, 0] + 1e-6) & (px[:, None] < cb[:, 2] - 1e-6) &
+                          (py[:, None] > cb[:, 1] + 1e-6) & (py[:, None] < cb[:, 3] - 1e-6), axis=1)
+            xb += list(px[off])
+            yb += list(py[off])
+        for x0, y0, x1, y1 in self.curved_boxes:     # ... and fine cells over the bends only
+            xb += list(np.arange(x0, x1 + 1e-9, self.curve_res))
+            yb += list(np.arange(y0, y1 + 1e-9, self.curve_res))
         for px, py in polys:
             xb += list(px)
             yb += list(py)

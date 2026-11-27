@@ -114,3 +114,47 @@ def manhattan_polygon(section, h, ext_start=0.0, ext_end=0.0, end_cuts=None):
 def needs_polygon(section, end_cuts=None):
     """True if the section has an internal bend or an end cut (else a box is enough)."""
     return len(section.pts) > 2 or bool(end_cuts)
+
+
+def fillet_path(pts, r, n_arc=12):
+    """Replace every corner of a polyline by a circular arc of radius r (tangent
+    to both legs; r may be a list with one radius per corner). Returns a list of
+    ('line'|'arc', points) pieces in order.
+    Curved bends of constant width have a much smaller discontinuity than square
+    corners; r ≳ 1.5 W is already close to a smooth line."""
+    p = [np.asarray(q, float) for q in pts]
+    radii = list(np.broadcast_to(np.asarray(r, float), (max(len(p) - 2, 0),)))
+    pieces, cur = [], p[0]
+    for k in range(1, len(p) - 1):
+        r = radii[k - 1]
+        a, b = _unit(p[k] - p[k - 1]), _unit(p[k + 1] - p[k])
+        cos_t = np.clip(np.dot(a, b), -1, 1)
+        theta = np.arccos(cos_t)                     # turning angle
+        if theta < 1e-6:
+            continue
+        t = r * np.tan(theta / 2)                    # tangent length from the corner
+        t = min(t, 0.95 * np.linalg.norm(p[k] - cur), 0.95 * np.linalg.norm(p[k + 1] - p[k]))
+        rr = t / np.tan(theta / 2)
+        s0, s1 = p[k] - a * t, p[k] + b * t
+        if np.linalg.norm(s0 - cur) > 1e-9:
+            pieces.append(('line', np.array([cur, s0])))
+        sgn = np.sign(_cross(a, b))
+        nrm = np.array([-a[1], a[0]]) * sgn          # towards the arc centre
+        c = s0 + nrm * rr
+        a0 = np.arctan2(*(s0 - c)[::-1])
+        a1 = np.arctan2(*(s1 - c)[::-1])
+        d = (a1 - a0 + np.pi) % (2 * np.pi) - np.pi
+        ang = a0 + np.linspace(0, d, n_arc + 1)
+        pieces.append(('arc', np.c_[c[0] + rr * np.cos(ang), c[1] + rr * np.sin(ang)]))
+        cur = s1
+    if np.linalg.norm(p[-1] - cur) > 1e-9:
+        pieces.append(('line', np.array([cur, p[-1]])))
+    return pieces
+
+
+def fillet_polyline(pts, r, n_arc=12):
+    """fillet_path joined into one centre-line polyline (arcs as short chords)."""
+    out = []
+    for _, q in fillet_path(pts, r, n_arc):
+        out += list(q if not out else q[1:])
+    return np.array(out)
