@@ -29,7 +29,7 @@ Terminal, from the repo root::
 
 Spyder 6: open this file, set RUN_MODE below, press F5.
 
-Assumptions (TUNE): patch side 3.22 mm, corner cut 0.35 mm, feed 0.40 mm off
+Assumptions: patch side 3.124 mm, corner cut 0.30 mm, feed 0.60 mm off
 centre, ideal lumped probe, PEC conductors. See patchsim/geometry.py and
 the README for where they come from and how to tune them.
 """
@@ -51,7 +51,7 @@ OUT_DIR = os.path.join(REPO_ROOT, 'results', 'antenna', 'cp_patch')
 SIM_PATH = os.path.join(os.path.expanduser('~'), 'openEMS_sims', 'cp_patch_24ghz')
 
 # ---- design (edit here) -------------------------------------------------------
-PATCH = CPPatch(L=3.22, cut=0.35, diagonal=+1, feed_offset=0.40, feed_R=50.0)
+PATCH = CPPatch(L=3.124, cut=0.30, diagonal=+1, feed_offset=0.60, feed_R=50.0)
 SUBSTRATE = Substrate(eps_r=3.66, tan_d=0.0037, h=0.168, size=12.0, name='RO4350B')
 SETTINGS = SimSettings(f0=24.125e9, fc=4e9, patch_res=0.05, copper_loss=False)
 
