@@ -64,11 +64,15 @@ class RingSRSubArray(SRSubArray):
     x_in: float = 1.0               # x of the 50 Ω input line running down (−y)
     n_arc: int = 24                 # points per ring arc
     ring_r: float = None            # None → arc length = mean λg/4 of the segments
+    z_in: float = None              # input section impedance (None → ring_impedances() value)
+    len_in: float = None            # its length, mm (None → λg/4)
     sections: list = field(default_factory=list, repr=False)
 
     def __post_init__(self):
         super().__post_init__()
         self.z_in_t, self.z_taps = ring_impedances(self.z_seg)
+        if self.z_in is not None:       # full-wave correction of the input match
+            self.z_in_t = self.z_in
         self.w_seg = [msl_width(z, self.h, self.eps_r) for z in self.z_seg]
         self.w_taps = [msl_width(z, self.h, self.eps_r) for z in self.z_taps]
         self.w_in_t = msl_width(self.z_in_t, self.h, self.eps_r)
@@ -117,7 +121,7 @@ class RingSRSubArray(SRSubArray):
         inp = np.array([(self.x_in, y_in0), (self.x_in, node[1]), node])
         L_in = Section(inp, 0, 0, '').length
         from .sr_subarray import split_polyline
-        rest, t = split_polyline(inp, L_in - self.qlen(self.w_in_t))
+        rest, t = split_polyline(inp, L_in - (self.len_in or self.qlen(self.w_in_t)))
         S.append(Section(rest, 50.0, self.w50, 'input_50'))
         S.append(Section(t, self.z_in_t, self.w_in_t, 'input_q'))
         for n in ('BL', 'BR', 'TR', 'TL'):

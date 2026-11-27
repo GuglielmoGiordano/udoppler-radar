@@ -42,14 +42,14 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FEEDS = {'corporate': SRSubArray, 'ring': RingSRSubArray}
 
 
-def main(mode='full', d=7.5, feed='corporate', show=True):
+def main(mode='full', d=7.5, feed='corporate', show=True, tag='', **geom):
     # the corporate run keeps its original folders so earlier results stay valid
-    sub = '' if feed == 'corporate' else '_' + feed
+    sub = ('' if feed == 'corporate' else '_' + feed) + ('_' + tag if tag else '')
     OUT_DIR = os.path.join(REPO_ROOT, 'results', 'antenna', 'subarray_2x2' + sub)
     SIM_PATH = os.path.join(os.path.expanduser('~'), 'openEMS_sims', 'sr_subarray_2x2' + sub)
     os.makedirs(OUT_DIR, exist_ok=True)
-    sr = FEEDS[feed](d=d).build(verbose=True)
-    model = SRSubArrayModel(sr, sim_path=SIM_PATH).build()
+    sr = FEEDS[feed](d=d, **{k: v for k, v in geom.items() if v is not None}).build(verbose=True)
+    model = SRSubArrayModel(sr, sim_path=SIM_PATH, min_cell=0.03 if feed == 'ring' else 0.02).build()
     model.plot_geometry(os.path.join(OUT_DIR, 'geometry_mesh.png'))
     if mode == 'preview':
         if show:
@@ -101,8 +101,17 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description='2x2 SR CP sub-array @ 24 GHz (openEMS)')
     ap.add_argument('--d', type=float, default=7.5, help='element spacing, mm')
     ap.add_argument('--feed', choices=sorted(FEEDS), default='corporate')
+    ap.add_argument('--L', type=float, default=None, help='patch side, mm (default 3.117)')
+    ap.add_argument('--zin', type=float, default=None,
+                    help='ring only: input section impedance, ohm (default from ring_impedances)')
+    ap.add_argument('--lin', type=float, default=None, help='ring only: input section length, mm')
+    ap.add_argument('--tag', default='', help='suffix for the output/sim folders of a variant')
     g = ap.add_mutually_exclusive_group()
     g.add_argument('--preview', action='store_true', help='geometry + mesh only')
     g.add_argument('--postproc', action='store_true', help='skip FDTD, re-plot')
     a = ap.parse_args()
-    main('preview' if a.preview else 'postproc' if a.postproc else 'full', a.d, a.feed)
+    geom = {'L': a.L}
+    if a.feed == 'ring':
+        geom.update(z_in=a.zin, len_in=a.lin)
+    main('preview' if a.preview else 'postproc' if a.postproc else 'full', a.d, a.feed,
+         tag=a.tag, **geom)
