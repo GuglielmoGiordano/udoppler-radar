@@ -1,0 +1,80 @@
+{
+  "tag": "L3.127_c0.33_zt94_lt2.45",
+  "S11": {
+    "f_min_S11_GHz": 24.205,
+    "S11_min_dB": -20.88601552153017,
+    "BW_S11_-10dB_GHz": [
+      23.775,
+      24.43
+    ],
+    "Zin_at_F0_ohm": [
+      56.07570986615036,
+      10.220012235215332
+    ],
+    "S11_dB_at_24.000GHz": -16.196468525747633,
+    "S11_dB_at_24.125GHz": -19.04909244231654,
+    "S11_dB_at_24.250GHz": -19.739978348131707
+  },
+  "axial_ratio": {
+    "polarization_sense": "LHCP",
+    "AR_min_dB": 2.8520621071747176,
+    "f_AR_min_GHz": 24.125,
+    "AR_at_F0_dB": 2.8520621071747176,
+    "BW_AR_3dB_GHz": [
+      24.1,
+      24.125
+    ],
+    "radiation_efficiency_at_F0": 1.5090312282976817
+  },
+  "pattern": {
+    "directivity_dBi": 4.412081684252761,
+    "gain_dBi": 6.199063957005549,
+    "co_pol_gain_broadside_dBic": 6.018510783780359,
+    "XPD_broadside_dB": 15.771260267520393,
+    "HPBW_phi0_deg": 89.0,
+    "HPBW_phi90_deg": 78.0
+  },
+  "Zin_at_AR_min_ohm": [
+    56.07570986615036,
+    10.220012235215332
+  ],
+  "parameters": {
+    "patch": {
+      "L": 3.127,
+      "cut": 0.33,
+      "diagonal": 1,
+      "feed_offset": 0.4,
+      "feed_R": 50.0
+    },
+    "substrate": {
+      "eps_r": 3.66,
+      "tan_d": 0.0037,
+      "h": 0.168,
+      "size": 14.0,
+      "name": "RO4350B"
+    },
+    "settings": {
+      "f0": 24125000000.0,
+      "fc": 4000000000.0,
+      "end_criteria": 0.0001,
+      "max_timesteps": 300000,
+      "patch_res": 0.05,
+      "sub_cells_z": 4,
+      "pml_cells": 8,
+      "growth": 1.4,
+      "copper_loss": false,
+      "cu_sigma": 58000000.0,
+      "cu_t": 3.5e-05,
+      "unit": 0.001
+    },
+    "feed": {
+      "z_line": 50.0,
+      "z_t": 94.0,
+      "len_t": 2.45,
+      "widths_mm": {
+        "line": 0.3682,
+        "transformer": 0.107
+      }
+    }
+  }
+}
