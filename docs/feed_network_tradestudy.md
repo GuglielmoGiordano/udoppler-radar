@@ -37,6 +37,12 @@ Why, in three numbers:
    feed (which needs λg/2 offsets of its own, see §4), the gain is the same (**16.1 dBic**
    realized), and there is no beam squint.
 
+**Build chosen (2026-11-27): single layer, 0.168 mm RO4350B (T0 in §11),** with the patch
+already tuned in openEMS. The patch match is the edge-feed λ/4 from the openEMS edge-fed
+model (94 Ω × 2.24 mm, 0.107 mm wide, close to the 0.10 mm limit; 85 Ω is used in the loss
+numbers below, a difference of under 0.01 dB). The air-suspended build is kept as the
+documented upgrade path.
+
 **Lower-loss builds (§11).** The same feed can be built in thicker, lower-loss or
 multilayer technologies. The best, an air-suspended aperture-coupled patch with the feed
 behind the ground (T6a), adds **+0.8 dB** of realized gain (16.9 dBic). Thicker single-layer
@@ -323,7 +329,11 @@ What the numbers say:
   any extra gain under the EIRP limit), so the best build adds +0.8 dB of margin. That makes
   the range 109 → 114 m. For comparison, the 8×8 Rx upgrade (D-4) adds about +5 dB.
 
-**Recommendation.** If the goal is the antenna showcase *and* the last dB, go to **T6a**:
+**Decision (2026-11-27): T0, the single-layer 0.168 mm RO4350B build.** It uses the patch
+already tuned in openEMS, the simplest board and the standard process. T6a stays the
+documented upgrade path if a later revision needs the last dB or more Tx–Rx isolation.
+
+The case for T6a, for reference: if the goal is the antenna showcase *and* the last dB, go to **T6a**:
 the same D-14 feed (corporate + sequential rotation) on 0.168 mm RO4350B, moved to the back
 of the ground plane, slot-coupled to air-suspended patches. It stays on RO4350B (standard
 process). It adds a second thin board on spacers, and the element has to be redesigned in

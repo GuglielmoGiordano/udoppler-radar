@@ -242,7 +242,7 @@ Derivation and numbers: [feed network trade study](feed_network_tradestudy.md).
 | D-11 | LPF 900 kHz, gain 34 dB | D-8, C-2 | 60 dB (old BOM): clips on clutter |
 | D-12 | isolation ≥ 40 dB | C-2 IP1dB | — |
 | D-13 | CP, opposite hand | R-1 (body echo) | same hand: rejects the body |
-| D-14 | corporate H-tree feed with 2×2 sequential rotation, reactive Ts, Rx = mirror of Tx | A-1 (AR over 200 MHz with tolerances), D-13 | plain corporate / series feeds: AR < 3 dB only over 150 MHz, 0 % yield with Dk/etch tolerances ([trade study](feed_network_tradestudy.md)) |
+| D-14 | corporate H-tree feed with 2×2 sequential rotation, reactive Ts, Rx = mirror of Tx; single layer 0.168 mm RO4350B (air-suspended aperture-coupled = +0.8 dB upgrade path) | A-1 (AR over 200 MHz with tolerances), D-13 | plain corporate / series feeds: AR < 3 dB only over 150 MHz, 0 % yield with Dk/etch tolerances ([trade study](feed_network_tradestudy.md)) |
 
 ## 11 · Open items and risks
 
