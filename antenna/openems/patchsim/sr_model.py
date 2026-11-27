@@ -29,6 +29,7 @@ from .geometry import CPPatch, Substrate, graded_lines
 from .model import PatchModel, SimSettings, EPS0
 from .results import S11Result
 from .sr_subarray import SRSubArray
+from . import mitre
 
 
 def merge_lines(lines, tol):
@@ -92,7 +93,7 @@ class SRSubArrayModel(PatchModel):
 
     def __init__(self, sr=None, substrate=None, settings=None, sim_path=None,
                  board_margin=1.5, line_res=0.1, min_cell=0.02, port_len=1.5,
-                 curve_res=0.05):
+                 curve_res=0.05, mitre_bends=True):
         self.sr = sr or SRSubArray()
         if not getattr(self.sr, 'sections', None):
             self.sr.build()
@@ -104,6 +105,8 @@ class SRSubArrayModel(PatchModel):
         self.board_margin, self.line_res, self.min_cell, self.port_len = \
             board_margin, line_res, min_cell, port_len
         self.curve_res = curve_res
+        self.mitre_bends = mitre_bends      # chamfer every 90° bend (Douville-James)
+        self.mitred = []
         self.curved = []
 
     # ---- geometry ------------------------------------------------------------------
@@ -119,11 +122,15 @@ class SRSubArrayModel(PatchModel):
         self.x_in, self.y_ref = x_in, y_in0
         node_ext = getattr(sr, 'node_ext', None) or \
             {'stemA': sr.w70 / 2, 'stemB': sr.w70 / 2, 'input_q35': sr.w50 / 2}
-        boxes, self.curved = [], []
+        boxes, self.curved, self.mitred = [], [], []
+        cuts = mitre.joint_chamfers(sr.sections, sr.h) if self.mitre_bends else {}
         for s in sr.sections:
             e1 = node_ext.get(s.name, 0.0)
             if is_manhattan(s):
-                boxes += segment_boxes(s, 0.0, e1)
+                if self.mitre_bends and mitre.needs_polygon(s, cuts.get(s.name)):
+                    self.mitred.append(mitre.manhattan_polygon(s, sr.h, 0.0, e1, cuts.get(s.name)))
+                else:
+                    boxes += segment_boxes(s, 0.0, e1)
             else:
                 self.curved.append(section_polygon(s, 0.0, e1))
         # 50 Ω input line extended from y_in0 down to the board edge (port section)
@@ -162,12 +169,15 @@ class SRSubArrayModel(PatchModel):
         port_y1 = by0 + self.port_len
         for x0, y0, x1, y1 in boxes:
             metal.AddBox([x0, y0, s.h], [x1, y1, s.h], priority=10)
-        for px, py in self.curved:
+        for px, py in self.curved + self.mitred:
             metal.AddPolygon([px, py], norm_dir='z', elevation=s.h, priority=10)
 
         # ---- mesh: every metal edge, graded fill, slivers merged -----------------
         xb = [b[0] for b in boxes] + [b[2] for b in boxes]
         yb = [b[1] for b in boxes] + [b[3] for b in boxes]
+        for px, py in self.mitred:          # mitred lines: their straight edges
+            xb += list(px)
+            yb += list(py)
         for px, py in self.curved:          # curved metal: fine uniform cells over it
             xb += list(np.arange(px.min(), px.max() + 1e-9, self.curve_res))
             yb += list(np.arange(py.min(), py.max() + 1e-9, self.curve_res))
@@ -244,7 +254,7 @@ class SRSubArrayModel(PatchModel):
             ax.fill(px, py, color='#c8a24a', ec='k', lw=0.5, zorder=2)
         for x0, y0, x1, y1 in boxes:
             ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, color='#9c7a1c', zorder=3))
-        for px, py in self.curved:
+        for px, py in self.curved + self.mitred:
             ax.fill(px, py, color='#9c7a1c', zorder=3)
         ax.add_patch(plt.Rectangle((self.x_in - self.sr.w50 / 2, by0), self.sr.w50, self.port_len,
                                    color='#9c7a1c', zorder=3))
