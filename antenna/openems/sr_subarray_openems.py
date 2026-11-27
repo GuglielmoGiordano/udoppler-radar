@@ -10,6 +10,12 @@ cut 0.27 with 94 Ω × 2.24 mm transformers, 70.7 Ω arm Ts at A/B, tuned
     python antenna/openems/sr_subarray_openems.py --preview    # geometry + mesh only
     python antenna/openems/sr_subarray_openems.py              # FDTD + post-processing
     python antenna/openems/sr_subarray_openems.py --postproc   # re-plot, no new FDTD
+    python antenna/openems/sr_subarray_openems.py --feed ring  # series-ring feed instead
+
+Two feeds, same patches and spacing, so they can be compared directly:
+  corporate : T at M + T at A/B, meander on one stem (patchsim/sr_subarray.py)
+  ring      : open series ring around the centre, λg/4 between taps
+              (patchsim/ring_subarray.py)
 
 What to look for: |S11| < -10 dB over 24.00–24.25 GHz, broadside AR < 3 dB over
 the band (wider than the single patch: that is the point of sequential
@@ -17,7 +23,7 @@ rotation), LHCP gain ≈ 6 + 6 − feed loss ≈ 11 dBic, XPD and the SR cross-p
 lobes in the diagonal cuts. Radiation efficiency is valid here (nothing
 crosses the NF2FF box).
 
-Outputs: results/antenna/subarray_2x2/ (geometry_mesh.png, s11.png, zin.png,
+Outputs: results/antenna/subarray_2x2/<feed>/ (geometry_mesh.png, s11.png, zin.png,
 axial_ratio.png, pattern.png, subarray_s11.s1p, summary.json)
 """
 import argparse
@@ -29,16 +35,20 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from patchsim.sr_subarray import SRSubArray  # noqa: E402
+from patchsim.ring_subarray import RingSRSubArray  # noqa: E402
 from patchsim.sr_model import SRSubArrayModel  # noqa: E402
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT_DIR = os.path.join(REPO_ROOT, 'results', 'antenna', 'subarray_2x2')
-SIM_PATH = os.path.join(os.path.expanduser('~'), 'openEMS_sims', 'sr_subarray_2x2')
+FEEDS = {'corporate': SRSubArray, 'ring': RingSRSubArray}
 
 
-def main(mode='full', d=7.5, show=True):
+def main(mode='full', d=7.5, feed='corporate', show=True):
+    # the corporate run keeps its original folders so earlier results stay valid
+    sub = '' if feed == 'corporate' else '_' + feed
+    OUT_DIR = os.path.join(REPO_ROOT, 'results', 'antenna', 'subarray_2x2' + sub)
+    SIM_PATH = os.path.join(os.path.expanduser('~'), 'openEMS_sims', 'sr_subarray_2x2' + sub)
     os.makedirs(OUT_DIR, exist_ok=True)
-    sr = SRSubArray(d=d).build(verbose=True)
+    sr = FEEDS[feed](d=d).build(verbose=True)
     model = SRSubArrayModel(sr, sim_path=SIM_PATH).build()
     model.plot_geometry(os.path.join(OUT_DIR, 'geometry_mesh.png'))
     if mode == 'preview':
@@ -49,7 +59,7 @@ def main(mode='full', d=7.5, show=True):
         model.run()
 
     f0 = model.cfg.f0
-    title = '2x2 SR sub-array, d = %.2f mm, RO4350B 0.168 mm' % d
+    title = '2x2 SR sub-array (%s feed), d = %.2f mm, RO4350B 0.168 mm' % (feed, d)
     s11 = model.s11()
     s11.to_touchstone(os.path.join(OUT_DIR, 'subarray_s11.s1p'), title)
     s11.plot(title=title).figure.savefig(os.path.join(OUT_DIR, 's11.png'), dpi=150)
@@ -90,8 +100,9 @@ def main(mode='full', d=7.5, show=True):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description='2x2 SR CP sub-array @ 24 GHz (openEMS)')
     ap.add_argument('--d', type=float, default=7.5, help='element spacing, mm')
+    ap.add_argument('--feed', choices=sorted(FEEDS), default='corporate')
     g = ap.add_mutually_exclusive_group()
     g.add_argument('--preview', action='store_true', help='geometry + mesh only')
     g.add_argument('--postproc', action='store_true', help='skip FDTD, re-plot')
     a = ap.parse_args()
-    main('preview' if a.preview else 'postproc' if a.postproc else 'full', a.d)
+    main('preview' if a.preview else 'postproc' if a.postproc else 'full', a.d, a.feed)

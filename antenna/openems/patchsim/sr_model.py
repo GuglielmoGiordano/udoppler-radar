@@ -64,10 +64,35 @@ def segment_boxes(section, ext_start=0.0, ext_end=0.0):
     return boxes
 
 
+def is_manhattan(section):
+    d = np.diff(np.asarray(section.pts, float), axis=0)
+    return bool(np.all((np.abs(d[:, 0]) < 1e-9) | (np.abs(d[:, 1]) < 1e-9)))
+
+
+def section_polygon(section, ext_start=0.0, ext_end=0.0):
+    """Outline polygon (x, y) of a curved section (e.g. a ring arc): the centre-line
+    offset by ±w/2 along the local normal, ends extended along the tangent."""
+    p = np.asarray(section.pts, float).copy()
+    w = section.width
+    t0 = (p[1] - p[0]) / np.linalg.norm(p[1] - p[0])
+    t1 = (p[-1] - p[-2]) / np.linalg.norm(p[-1] - p[-2])
+    p[0] -= t0 * ext_start
+    p[-1] += t1 * ext_end
+    tang = np.gradient(p, axis=0)
+    tang /= np.linalg.norm(tang, axis=1)[:, None]
+    nrm = np.c_[-tang[:, 1], tang[:, 0]]
+    left, right = p + nrm * w / 2, p - nrm * w / 2
+    outline = np.vstack([left, right[::-1]])
+    return outline[:, 0], outline[:, 1]
+
+
 class SRSubArrayModel(PatchModel):
+    """Works with any layout object that offers sections / elements / patch_outline
+    (SRSubArray = corporate T feed, RingSRSubArray = series ring feed)."""
 
     def __init__(self, sr=None, substrate=None, settings=None, sim_path=None,
-                 board_margin=1.5, line_res=0.1, min_cell=0.02, port_len=1.5):
+                 board_margin=1.5, line_res=0.1, min_cell=0.02, port_len=1.5,
+                 curve_res=0.05):
         self.sr = sr or SRSubArray()
         if not getattr(self.sr, 'sections', None):
             self.sr.build()
@@ -78,6 +103,8 @@ class SRSubArrayModel(PatchModel):
                                                   'sr_subarray'))
         self.board_margin, self.line_res, self.min_cell, self.port_len = \
             board_margin, line_res, min_cell, port_len
+        self.curve_res = curve_res
+        self.curved = []
 
     # ---- geometry ------------------------------------------------------------------
     def _layout(self):
@@ -89,11 +116,15 @@ class SRSubArrayModel(PatchModel):
         edge = hd + a + self.board_margin
         self.board = (-edge, y_in0 - self.port_len - 0.5, edge, edge)     # x0, y0, x1, y1
         self.x_in, self.y_ref = x_in, y_in0
-        node_ext = {'stemA': sr.w70 / 2, 'stemB': sr.w70 / 2, 'input_q35': sr.w50 / 2}
-        boxes = []
+        node_ext = getattr(sr, 'node_ext', None) or \
+            {'stemA': sr.w70 / 2, 'stemB': sr.w70 / 2, 'input_q35': sr.w50 / 2}
+        boxes, self.curved = [], []
         for s in sr.sections:
             e1 = node_ext.get(s.name, 0.0)
-            boxes += segment_boxes(s, 0.0, e1)
+            if is_manhattan(s):
+                boxes += segment_boxes(s, 0.0, e1)
+            else:
+                self.curved.append(section_polygon(s, 0.0, e1))
         # 50 Ω input line extended from y_in0 down to the board edge (port section)
         w = sr.w50                  # (the port draws the first port_len itself)
         boxes.append((x_in - w / 2, self.board[1] + self.port_len, x_in + w / 2, y_in0))
@@ -130,10 +161,15 @@ class SRSubArrayModel(PatchModel):
         port_y1 = by0 + self.port_len
         for x0, y0, x1, y1 in boxes:
             metal.AddBox([x0, y0, s.h], [x1, y1, s.h], priority=10)
+        for px, py in self.curved:
+            metal.AddPolygon([px, py], norm_dir='z', elevation=s.h, priority=10)
 
         # ---- mesh: every metal edge, graded fill, slivers merged -----------------
         xb = [b[0] for b in boxes] + [b[2] for b in boxes]
         yb = [b[1] for b in boxes] + [b[3] for b in boxes]
+        for px, py in self.curved:          # curved metal: fine uniform cells over it
+            xb += list(np.arange(px.min(), px.max() + 1e-9, self.curve_res))
+            yb += list(np.arange(py.min(), py.max() + 1e-9, self.curve_res))
         for px, py in polys:
             xb += list(px)
             yb += list(py)
@@ -184,10 +220,11 @@ class SRSubArrayModel(PatchModel):
     def parameters(self):
         d = super().parameters()
         sr = self.sr
-        d['subarray'] = {'d_mm': sr.d, 'x1_mm': round(float(sr._x1), 4),
-                         'meander_m_mm': round(float(sr._m), 4), 'z_m': sr.z_m,
-                         'len_m': sr.len_m, 'z_a': sr.z_a, 'z_t': sr.z_t, 'lt': sr.lt,
-                         'hand': sr.hand}
+        d['subarray'] = {'type': type(sr).__name__, 'd_mm': sr.d, 'z_t': sr.z_t, 'lt': sr.lt,
+                         'hand': sr.hand,
+                         'sections': [{'name': x.name, 'Z_ohm': round(float(x.z), 2),
+                                       'w_mm': round(float(x.width), 4),
+                                       'len_mm': round(float(x.length), 4)} for x in sr.sections]}
         d['board_mm'] = [round(float(v), 3) for v in self.board]
         return d
 
@@ -206,6 +243,8 @@ class SRSubArrayModel(PatchModel):
             ax.fill(px, py, color='#c8a24a', ec='k', lw=0.5, zorder=2)
         for x0, y0, x1, y1 in boxes:
             ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, color='#9c7a1c', zorder=3))
+        for px, py in self.curved:
+            ax.fill(px, py, color='#9c7a1c', zorder=3)
         ax.add_patch(plt.Rectangle((self.x_in - self.sr.w50 / 2, by0), self.sr.w50, self.port_len,
                                    color='#9c7a1c', zorder=3))
         ax.add_patch(plt.Rectangle((self.x_in - 0.4, by0), 0.8, self.port_len, fill=False,
@@ -216,7 +255,8 @@ class SRSubArrayModel(PatchModel):
         ax.set_aspect('equal')
         ax.set_xlabel('x (mm)')
         ax.set_ylabel('y (mm)')
-        ax.set_title('2×2 SR sub-array, d = %.2f mm: geometry and xy mesh' % self.sr.d, fontsize=10)
+        ax.set_title('2×2 SR sub-array (%s), d = %.2f mm: geometry and xy mesh'
+                     % ('ring feed' if self.curved else 'corporate T feed', self.sr.d), fontsize=10)
         ax.legend(loc='upper left', fontsize=8)
         if out_path:
             fig.savefig(out_path, dpi=150)
