@@ -23,6 +23,15 @@ is matched (``ring_impedances``). The last tap (BR) is the ring end itself.
 The ring arcs all have the same geometric length (π/2 · R) although their
 impedances differ, so the electrical lengths differ by ~±1°; ``phase_errors``
 reports what is left. Everything is single-layer, 0.168 mm RO4350B.
+
+Curved routing (``arc_bends=True``, default): no 90° corners in the feed.
+  * Each tap leg is offset from its patch-transformer end by jog = r_bend + s_bend,
+    so one 50 Ω arc (r_bend) turns it onto the transformer axis and the 50 → 94 Ω
+    step sits on a straight run (s_bend). The legs meet the ring where they cross
+    it (taps at −56/−146/124/34°): 90° rotated copies, so the arcs stay λg/4.
+  * The ring end (BR) leaves tangent to the ring and turns with two arcs.
+  * The input climbs from the board edge and enters node 1 tangent to the ring.
+``arc_bends=False`` gives the earlier straight layout (taps on the axes).
 """
 from dataclasses import dataclass, field
 
