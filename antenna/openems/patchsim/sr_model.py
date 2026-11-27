@@ -110,11 +110,12 @@ class SRSubArrayModel(PatchModel):
     def _layout(self):
         """Metal boxes, patch polygons, board extent and port position."""
         sr = self.sr
-        a, hd = sr.L / 2, sr.d / 2
         inp = next(s for s in sr.sections if s.name == 'input_50')
         x_in, y_in0 = inp.pts[0]
-        edge = hd + a + self.board_margin
-        self.board = (-edge, y_in0 - self.port_len - 0.5, edge, edge)     # x0, y0, x1, y1
+        # board = patch bounding box + margin (works for the 2x2 and the 4x4)
+        pc = np.vstack([np.c_[sr.patch_outline(c, r)] for _, c, r, _ in sr.elements])
+        edge = np.abs(pc).max() + self.board_margin
+        self.board = (-edge, min(-edge, y_in0 - self.port_len - 0.5), edge, edge)  # x0 y0 x1 y1
         self.x_in, self.y_ref = x_in, y_in0
         node_ext = getattr(sr, 'node_ext', None) or \
             {'stemA': sr.w70 / 2, 'stemB': sr.w70 / 2, 'input_q35': sr.w50 / 2}
@@ -255,8 +256,10 @@ class SRSubArrayModel(PatchModel):
         ax.set_aspect('equal')
         ax.set_xlabel('x (mm)')
         ax.set_ylabel('y (mm)')
-        ax.set_title('2×2 SR sub-array (%s), d = %.2f mm: geometry and xy mesh'
-                     % ('ring feed' if self.curved else 'corporate T feed', self.sr.d), fontsize=10)
+        kind = '4×4 array' if len(self.sr.elements) > 4 else '2×2 SR sub-array'
+        ax.set_title('%s (%s), d = %.2f mm: geometry and xy mesh'
+                     % (kind, 'ring feed' if self.curved else 'corporate T feed', self.sr.d),
+                     fontsize=10)
         ax.legend(loc='upper left', fontsize=8)
         if out_path:
             fig.savefig(out_path, dpi=150)

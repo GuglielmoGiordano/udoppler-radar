@@ -11,6 +11,7 @@ cut 0.27 with 94 Ω × 2.24 mm transformers, 70.7 Ω arm Ts at A/B, tuned
     python antenna/openems/sr_subarray_openems.py              # FDTD + post-processing
     python antenna/openems/sr_subarray_openems.py --postproc   # re-plot, no new FDTD
     python antenna/openems/sr_subarray_openems.py --feed ring  # series-ring feed instead
+    python antenna/openems/sr_subarray_openems.py --feed ring4x4   # full 4x4 (long run)
 
 Two feeds, same patches and spacing, so they can be compared directly:
   corporate : T at M + T at A/B, meander on one stem (patchsim/sr_subarray.py)
@@ -23,7 +24,7 @@ rotation), LHCP gain ≈ 6 + 6 − feed loss ≈ 11 dBic, XPD and the SR cross-p
 lobes in the diagonal cuts. Radiation efficiency is valid here (nothing
 crosses the NF2FF box).
 
-Outputs: results/antenna/subarray_2x2/<feed>/ (geometry_mesh.png, s11.png, zin.png,
+Outputs: results/antenna/subarray_2x2[_ring][_tag]/ or array_4x4_ring[_tag]/ (geometry_mesh.png, s11.png, zin.png,
 axial_ratio.png, pattern.png, subarray_s11.s1p, summary.json)
 """
 import argparse
@@ -36,20 +37,29 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from patchsim.sr_subarray import SRSubArray  # noqa: E402
 from patchsim.ring_subarray import RingSRSubArray  # noqa: E402
+from patchsim.ring_array4x4 import RingArray4x4  # noqa: E402
 from patchsim.sr_model import SRSubArrayModel  # noqa: E402
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-FEEDS = {'corporate': SRSubArray, 'ring': RingSRSubArray}
+FEEDS = {'corporate': SRSubArray, 'ring': RingSRSubArray, 'ring4x4': RingArray4x4}
 
 
 def main(mode='full', d=7.5, feed='corporate', show=True, tag='', **geom):
     # the corporate run keeps its original folders so earlier results stay valid
     sub = ('' if feed == 'corporate' else '_' + feed) + ('_' + tag if tag else '')
-    OUT_DIR = os.path.join(REPO_ROOT, 'results', 'antenna', 'subarray_2x2' + sub)
-    SIM_PATH = os.path.join(os.path.expanduser('~'), 'openEMS_sims', 'sr_subarray_2x2' + sub)
+    base = 'array_4x4' if feed == 'ring4x4' else 'subarray_2x2'
+    if feed == 'ring4x4':
+        sub = '_ring' + ('_' + tag if tag else '')
+    OUT_DIR = os.path.join(REPO_ROOT, 'results', 'antenna', base + sub)
+    SIM_PATH = os.path.join(os.path.expanduser('~'), 'openEMS_sims', base + sub)
     os.makedirs(OUT_DIR, exist_ok=True)
-    sr = FEEDS[feed](d=d, **{k: v for k, v in geom.items() if v is not None}).build(verbose=True)
-    model = SRSubArrayModel(sr, sim_path=SIM_PATH, min_cell=0.03 if feed == 'ring' else 0.02).build()
+    geom = {k: v for k, v in geom.items() if v is not None}
+    if feed == 'ring4x4':    # input-section knobs apply to the sub-arrays' inputs
+        geom = {'L': geom.get('L', 3.117),
+                'sub_kw': {k: geom[k] for k in ('z_in', 'len_in') if k in geom}}
+    sr = FEEDS[feed](d=d, **geom).build(verbose=True)
+    model = SRSubArrayModel(sr, sim_path=SIM_PATH,
+                            min_cell=0.02 if feed == 'corporate' else 0.03).build()
     model.plot_geometry(os.path.join(OUT_DIR, 'geometry_mesh.png'))
     if mode == 'preview':
         if show:
@@ -59,7 +69,8 @@ def main(mode='full', d=7.5, feed='corporate', show=True, tag='', **geom):
         model.run()
 
     f0 = model.cfg.f0
-    title = '2x2 SR sub-array (%s feed), d = %.2f mm, RO4350B 0.168 mm' % (feed, d)
+    title = '%s (%s feed), d = %.2f mm, RO4350B 0.168 mm' % (
+        '4x4 array' if feed == 'ring4x4' else '2x2 SR sub-array', feed, d)
     s11 = model.s11()
     s11.to_touchstone(os.path.join(OUT_DIR, 'subarray_s11.s1p'), title)
     s11.plot(title=title).figure.savefig(os.path.join(OUT_DIR, 's11.png'), dpi=150)
@@ -111,7 +122,7 @@ if __name__ == '__main__':
     g.add_argument('--postproc', action='store_true', help='skip FDTD, re-plot')
     a = ap.parse_args()
     geom = {'L': a.L}
-    if a.feed == 'ring':
+    if a.feed in ('ring', 'ring4x4'):
         geom.update(z_in=a.zin, len_in=a.lin)
     main('preview' if a.preview else 'postproc' if a.postproc else 'full', a.d, a.feed,
          tag=a.tag, **geom)
