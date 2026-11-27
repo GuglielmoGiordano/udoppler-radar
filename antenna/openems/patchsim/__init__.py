@@ -6,6 +6,7 @@ feed.py     : MicrostripFeed + microstrip synthesis (Hammerstad-Jensen)
 msl_model.py: EdgeFedPatchModel (patch fed by a real microstrip line)
 tjunction.py: TJunction, TJunctionModel (3-port corporate-feed T, S-parameters)
 sr_subarray.py: SRSubArray (2x2 sequential-rotation layout, phase solver, DRC)
+sr_model.py : SRSubArrayModel (full-wave openEMS model of that 2x2 layout)
 results.py  : S11Result, AxialRatioResult, PatternResult (plots + summaries)
 """
 from .geometry import Substrate, CPPatch, graded_lines
@@ -16,8 +17,9 @@ from .feed import MicrostripFeed, msl_width, msl_z0, msl_eps_eff, msl_quarter_wa
 from .msl_model import EdgeFedPatchModel
 from .tjunction import TJunction, TJunctionModel, TJunctionResult
 from .sr_subarray import SRSubArray, check_sr_phasing
+from .sr_model import SRSubArrayModel
 
-__all__ = ['SRSubArray', 'check_sr_phasing', 'TJunction', 'TJunctionModel', 'TJunctionResult', 'MicrostripFeed', 'EdgeFedPatchModel', 'msl_width', 'msl_z0',
+__all__ = ['SRSubArrayModel', 'SRSubArray', 'check_sr_phasing', 'TJunction', 'TJunctionModel', 'TJunctionResult', 'MicrostripFeed', 'EdgeFedPatchModel', 'msl_width', 'msl_z0',
            'msl_eps_eff', 'msl_quarter_wave', 'Substrate', 'CPPatch', 'graded_lines', 'SimSettings', 'PatchModel',
            'S11Result', 'AxialRatioResult', 'PatternResult',
            'axial_ratio_db', 'circular_components', 'band_edges']

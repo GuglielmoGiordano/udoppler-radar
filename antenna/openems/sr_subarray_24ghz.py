@@ -17,12 +17,12 @@ the array axial ratio across the band with 3 dB AR elements, and saves the
 layout to results/antenna/feed/sr_subarray/.
 
 Feed topology (circuit level):
-    input 50 Ω → 35.4 Ω λg/4 → T at M → two 50 Ω stems (A meandered, +λg/2)
+    input 50 Ω → 33 Ω × 1.95 mm (openEMS-tuned T) → T at M → two 50 Ω stems (A meandered, +λg/2)
     → T at A and B → 70.7 Ω λg/4 on each arm → 50 Ω line → 94 Ω × 2.24 mm
     transformer → patch edge.
 Assumptions: ideal T-junctions (no discontinuity), Hammerstad-Jensen lines,
-no coupling. The openEMS T-junction run tunes the junction; the full-wave 2x2
-run validates the rest.
+no coupling. The T at M uses the openEMS-tuned stem (tjunction_24ghz.py);
+sr_subarray_openems.py validates the whole sub-array full-wave.
 """
 import argparse
 import json

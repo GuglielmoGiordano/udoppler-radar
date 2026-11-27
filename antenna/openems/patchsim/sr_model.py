@@ -1,0 +1,223 @@
+# -*- coding: utf-8 -*-
+"""Full-wave openEMS model of the 2x2 sequentially rotated sub-array.
+
+The geometry comes straight from ``SRSubArray`` (same lines, same patches), so
+the layout that passed the circuit-level phase check and the DRC is the one that
+gets simulated:
+
+    sr = SRSubArray()                     # d = 7.5 mm, tuned 33 Ω × 1.95 mm T at M
+    m = SRSubArrayModel(sr).build()
+    m.run()
+    s11 = m.s11()                         # reference plane: input of the 33 Ω transformer line
+    ar = m.axial_ratio(s11); pat = m.pattern(s11)
+
+Differences from the single-patch EdgeFedPatchModel:
+  * the input MSL port sits at the board edge and is terminated in 50 Ω
+    (Feed_R), so the line does not need to run into the PML;
+  * the substrate stays finite and the NF2FF box is placed explicitly in the air
+    around the board. Nothing crosses the box, so radiation efficiency is valid
+    (this was the bug in the edge-fed single-patch model);
+  * mesh lines on every metal edge, merged when closer than ``min_cell`` so no
+    sliver cell drags the timestep down.
+"""
+import os
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+from .geometry import CPPatch, Substrate, graded_lines
+from .model import PatchModel, SimSettings, EPS0
+from .results import S11Result
+from .sr_subarray import SRSubArray
+
+
+def merge_lines(lines, tol):
+    """Sorted unique lines, dropping any line closer than ``tol`` to the previous one."""
+    xs = np.sort(np.round(np.asarray(lines, float), 6))
+    out = [xs[0]]
+    for x in xs[1:]:
+        if x - out[-1] >= tol:
+            out.append(x)
+    return np.array(out)
+
+
+def segment_boxes(section, ext_start=0.0, ext_end=0.0):
+    """Axis-aligned rectangles (x0, y0, x1, y1) covering a polyline section.
+    Internal corners are filled (each segment extends w/2 past an inner vertex);
+    the two section ends can be extended by ext_start / ext_end."""
+    pts, w = np.asarray(section.pts, float), section.width
+    n = len(pts) - 1
+    boxes = []
+    for i in range(n):
+        p0, p1 = pts[i].copy(), pts[i + 1].copy()
+        d = p1 - p0
+        L = np.hypot(*d)
+        if L < 1e-9:
+            continue
+        u = d / L
+        e0 = w / 2 if i > 0 else ext_start
+        e1 = w / 2 if i < n - 1 else ext_end
+        p0, p1 = p0 - u * e0, p1 + u * e1
+        nrm = np.array([-u[1], u[0]]) * w / 2
+        q = np.array([p0 + nrm, p0 - nrm, p1 + nrm, p1 - nrm])
+        boxes.append((q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()))
+    return boxes
+
+
+class SRSubArrayModel(PatchModel):
+
+    def __init__(self, sr=None, substrate=None, settings=None, sim_path=None,
+                 board_margin=1.5, line_res=0.1, min_cell=0.02, port_len=1.5):
+        self.sr = sr or SRSubArray()
+        if not getattr(self.sr, 'sections', None):
+            self.sr.build()
+        substrate = substrate or Substrate(eps_r=self.sr.eps_r, h=self.sr.h, name='RO4350B')
+        settings = settings or SimSettings(f0=self.sr.f0, end_criteria=1e-4)
+        super().__init__(CPPatch(L=self.sr.L, cut=self.sr.cut), substrate, settings,
+                         sim_path or os.path.join(os.path.expanduser('~'), 'openEMS_sims',
+                                                  'sr_subarray'))
+        self.board_margin, self.line_res, self.min_cell, self.port_len = \
+            board_margin, line_res, min_cell, port_len
+
+    # ---- geometry ------------------------------------------------------------------
+    def _layout(self):
+        """Metal boxes, patch polygons, board extent and port position."""
+        sr = self.sr
+        a, hd = sr.L / 2, sr.d / 2
+        inp = next(s for s in sr.sections if s.name == 'input_50')
+        x_in, y_in0 = inp.pts[0]
+        edge = hd + a + self.board_margin
+        self.board = (-edge, y_in0 - self.port_len - 0.5, edge, edge)     # x0, y0, x1, y1
+        self.x_in, self.y_ref = x_in, y_in0
+        node_ext = {'stemA': sr.w70 / 2, 'stemB': sr.w70 / 2, 'input_q35': sr.w50 / 2}
+        boxes = []
+        for s in sr.sections:
+            e1 = node_ext.get(s.name, 0.0)
+            boxes += segment_boxes(s, 0.0, e1)
+        # 50 Ω input line extended from y_in0 down to the board edge (port section)
+        w = sr.w50                  # (the port draws the first port_len itself)
+        boxes.append((x_in - w / 2, self.board[1] + self.port_len, x_in + w / 2, y_in0))
+        polys = [sr.patch_outline(c, r) for _, c, r, _ in sr.elements]
+        return boxes, polys
+
+    def build(self):
+        from CSXCAD import ContinuousStructure
+        from openEMS import openEMS
+
+        s, c, sr = self.sub, self.cfg, self.sr
+        boxes, polys = self._layout()
+        bx0, by0, bx1, by1 = self.board
+
+        self.fdtd = openEMS(NrTS=c.max_timesteps, EndCriteria=c.end_criteria)
+        self.fdtd.SetGaussExcite(c.f0, c.fc)
+        self.fdtd.SetBoundaryCond(['PML_%d' % c.pml_cells] * 6)
+        self.csx = ContinuousStructure()
+        self.fdtd.SetCSX(self.csx)
+        self.mesh = self.csx.GetGrid()
+        self.mesh.SetDeltaUnit(c.unit)
+
+        sub = self.csx.AddMaterial(s.name, epsilon=s.eps_r, kappa=s.kappa(c.f0, EPS0))
+        sub.AddBox([bx0, by0, 0], [bx1, by1, s.h], priority=0)
+        if c.copper_loss:
+            metal = self.csx.AddConductingSheet('copper', conductivity=c.cu_sigma, thickness=c.cu_t)
+            gnd = self.csx.AddConductingSheet('gnd', conductivity=c.cu_sigma, thickness=c.cu_t)
+        else:
+            metal = self.csx.AddMetal('copper')
+            gnd = self.csx.AddMetal('gnd')
+        gnd.AddBox([bx0, by0, 0], [bx1, by1, 0], priority=10)
+        for px, py in polys:
+            metal.AddPolygon([px, py], norm_dir='z', elevation=s.h, priority=10)
+        port_y1 = by0 + self.port_len
+        for x0, y0, x1, y1 in boxes:
+            metal.AddBox([x0, y0, s.h], [x1, y1, s.h], priority=10)
+
+        # ---- mesh: every metal edge, graded fill, slivers merged -----------------
+        xb = [b[0] for b in boxes] + [b[2] for b in boxes]
+        yb = [b[1] for b in boxes] + [b[3] for b in boxes]
+        for px, py in polys:
+            xb += list(px)
+            yb += list(py)
+        xb += [bx0, bx1, self.x_in]
+        yb += [by0, by1, self.y_ref]
+        xs = merge_lines(graded_lines(merge_lines(xb, self.min_cell), self.line_res), self.min_cell)
+        ys = merge_lines(graded_lines(merge_lines(yb, self.min_cell), self.line_res), self.min_cell)
+        # uniform lines along the port (MSL port needs >= 5 lines in its direction)
+        port_ys = np.linspace(by0, port_y1, 13)
+        ys = merge_lines(np.concatenate([ys[(ys < by0 - 1e-6) | (ys > port_y1 + 1e-6)], port_ys]),
+                         self.min_cell)
+        pad = c.margin + c.pml_cells * c.air_res
+        self.mesh.AddLine('x', np.concatenate([xs, [bx0 - pad, bx1 + pad]]))
+        self.mesh.AddLine('y', np.concatenate([ys, [by0 - pad, by1 + pad]]))
+        self.mesh.AddLine('z', np.linspace(0, s.h, c.sub_cells_z + 1))
+        self.mesh.AddLine('z', [-pad, s.h + pad])
+        self.mesh.SmoothMeshLines('x', c.sub_res(s.eps_r), c.growth)
+        self.mesh.SmoothMeshLines('y', c.sub_res(s.eps_r), c.growth)
+        self.mesh.SmoothMeshLines('z', c.air_res, c.growth)
+
+        # ---- input port at the board edge, wave travelling +y, matched (Feed_R) ---
+        w = sr.w50
+        self.port = self.fdtd.AddMSLPort(
+            1, metal, [self.x_in - w / 2, by0, s.h], [self.x_in + w / 2, port_y1, 0], 'y', 'z',
+            excite=1, Feed_R=50, FeedShift=self.port_len / 6, MeasPlaneShift=self.port_len / 2,
+            priority=10)
+
+        # ---- NF2FF box in the air, half-way between board and PML -------------------
+        g = c.margin / 2
+        self.nf2ff = self.fdtd.CreateNF2FFBox(start=[bx0 - g, by0 - g, -g],
+                                             stop=[bx1 + g, by1 + g, s.h + g])
+
+        n = [len(self.mesh.GetLines(d)) for d in 'xyz']
+        print('Mesh: %d x %d x %d = %.2f M cells' % (*n, np.prod(n) / 1e6))
+        os.makedirs(self.sim_path, exist_ok=True)
+        self.csx.Write2XML(os.path.join(self.sim_path, 'model.xml'))
+        return self
+
+    # ---- results ---------------------------------------------------------------------
+    def s11(self, span=1.5e9, n=1201, z_ref=50.0):
+        """S11 / Zin at the start of the sub-array input line (y = y_ref)."""
+        f = np.linspace(self.cfg.f0 - span, self.cfg.f0 + span, n)
+        self.port.CalcPort(self.sim_path, f, ref_impedance=z_ref,
+                           ref_plane_shift=self.y_ref - self.board[1])
+        return S11Result(f, self.port.uf_ref / self.port.uf_inc, z0=z_ref,
+                         p_inc=self.port.P_inc, p_acc=self.port.P_acc)
+
+    def parameters(self):
+        d = super().parameters()
+        sr = self.sr
+        d['subarray'] = {'d_mm': sr.d, 'x1_mm': round(float(sr._x1), 4),
+                         'meander_m_mm': round(float(sr._m), 4), 'z_m': sr.z_m,
+                         'len_m': sr.len_m, 'z_a': sr.z_a, 'z_t': sr.z_t, 'lt': sr.lt,
+                         'hand': sr.hand}
+        d['board_mm'] = [round(float(v), 3) for v in self.board]
+        return d
+
+    def plot_geometry(self, out_path=None):
+        boxes, polys = self._layout()
+        fig, ax = plt.subplots(figsize=(8, 8.5), num='SR geometry & mesh', clear=True)
+        if self.mesh is not None:
+            for x in self.mesh.GetLines('x'):
+                ax.axvline(x, color='0.85', lw=0.3, zorder=0)
+            for y in self.mesh.GetLines('y'):
+                ax.axhline(y, color='0.85', lw=0.3, zorder=0)
+        bx0, by0, bx1, by1 = self.board
+        ax.add_patch(plt.Rectangle((bx0, by0), bx1 - bx0, by1 - by0, fc='#e8f0e0', ec='g',
+                                   lw=0.8, zorder=1, label='RO4350B board'))
+        for px, py in polys:
+            ax.fill(px, py, color='#c8a24a', ec='k', lw=0.5, zorder=2)
+        for x0, y0, x1, y1 in boxes:
+            ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, color='#9c7a1c', zorder=3))
+        ax.add_patch(plt.Rectangle((self.x_in - self.sr.w50 / 2, by0), self.sr.w50, self.port_len,
+                                   color='#9c7a1c', zorder=3))
+        ax.add_patch(plt.Rectangle((self.x_in - 0.4, by0), 0.8, self.port_len, fill=False,
+                                   ec='C3', lw=1.2, zorder=4, label='MSL port (50 Ω, matched)'))
+        ax.axhline(self.y_ref, color='C3', ls=':', lw=1, label='S11 reference plane')
+        ax.set_xlim(bx0 - 0.5, bx1 + 0.5)
+        ax.set_ylim(by0 - 0.5, by1 + 0.5)
+        ax.set_aspect('equal')
+        ax.set_xlabel('x (mm)')
+        ax.set_ylabel('y (mm)')
+        ax.set_title('2×2 SR sub-array, d = %.2f mm: geometry and xy mesh' % self.sr.d, fontsize=10)
+        ax.legend(loc='upper left', fontsize=8)
+        if out_path:
+            fig.savefig(out_path, dpi=150)
+        return fig

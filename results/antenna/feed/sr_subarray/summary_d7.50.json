@@ -1,7 +1,7 @@
 {
   "d_mm": 7.5,
   "x1_mm": 0.5886,
-  "meander_m_mm": 1.2402,
+  "meander_m_mm": 1.2802,
   "drc_violations": [],
   "band": [
     {
@@ -88,25 +88,25 @@
       "name": "stemA",
       "Z_ohm": 50,
       "w_mm": 0.3682,
-      "len_mm": 4.5852
+      "len_mm": 4.6252
     },
     {
       "name": "stemB",
       "Z_ohm": 50,
       "w_mm": 0.3682,
-      "len_mm": 0.91
+      "len_mm": 0.95
     },
     {
       "name": "input_50",
       "Z_ohm": 50,
       "w_mm": 0.3682,
-      "len_mm": 5.4118
+      "len_mm": 5.2597
     },
     {
       "name": "input_q35",
-      "Z_ohm": 35.36,
-      "w_mm": 0.6184,
-      "len_mm": 1.7979
+      "Z_ohm": 33.0,
+      "w_mm": 0.6806,
+      "len_mm": 1.95
     },
     {
       "name": "BL_xfmr",

@@ -15,8 +15,8 @@ Topology (local coordinates, sub-array centre at the origin, input from -y):
 
   * pair A joins BR and TR, pair B joins TL and BL; M joins A and B.
   * every T has its two outputs collinear and the input perpendicular (symmetric T).
-  * A and B use 70.7 Ω λ/4 sections on both output arms; M uses a 35.4 Ω λ/4 on
-    its input. All other lines are 50 Ω.
+  * A and B use 70.7 Ω λ/4 sections on both output arms; M uses the openEMS-tuned
+    stem transformer on its input (33 Ω × 1.95 mm, see tjunction_24ghz.py). All other lines are 50 Ω.
 
 Sequential-rotation phasing for an LHCP element: rotating an LHCP element by α
 CCW multiplies its co-pol field by e^{-jα}, so its feed must *lead* by α, i.e.
@@ -74,16 +74,21 @@ class SRSubArray:
     h: float = 0.168
     eps_r: float = 3.66
     f0: float = 24.125e9
-    spacing: float = 0.91          # node pitch M-B; 0.87 = 0.5 mm gap between 50 Ω lines, +margin for the 35.4 Ω section
+    spacing: float = 0.95          # node pitch M-B (room for the 0.68 mm wide 33 Ω transformer)
     clear: float = 0.5             # min line edge to (foreign) patch edge
     hand: str = 'LHCP'
+    z_m: float = 33.0              # input transformer of the T at M (openEMS-tuned T: 33 Ω)
+    len_m: float = 1.95            # its length, mm (tuned; textbook λg/4 = 1.798 at 35.4 Ω)
+    z_a: float = 70.71             # arm transformers of the Ts at A and B
+    len_a: float = None            # their length (None → λg/4)
+    in_offset: float = 0.87        # x distance BL jog → input line (0.5 mm gap between 50 Ω lines)
     sections: list = field(default_factory=list, repr=False)
 
     # ---------------------------------------------------------------------------
     def __post_init__(self):
         self.w50 = msl_width(50, self.h, self.eps_r)
-        self.w70 = msl_width(70.71, self.h, self.eps_r)
-        self.w35 = msl_width(35.36, self.h, self.eps_r)
+        self.w70 = msl_width(self.z_a, self.h, self.eps_r)
+        self.w35 = msl_width(self.z_m, self.h, self.eps_r)
         self.wt = msl_width(self.z_t, self.h, self.eps_r)
 
     def beta(self, w):                       # rad / mm
@@ -123,7 +128,8 @@ class SRSubArray:
         _, eTR = self.feed_points('TR')
         _, eTL = self.feed_points('TL')
         B, A, M = np.array([0, yB]), np.array([0, yA]), np.array([0, yM])
-        q70, q35 = self.qlen(self.w70), self.qlen(self.w35)
+        q70 = self.len_a or self.qlen(self.w70)
+        q35 = self.len_m or self.qlen(self.w35)
 
         arms = {  # polylines from the node outward to the transformer end
             'TL': [B, (eTL[0], yB), eTL],
@@ -135,20 +141,20 @@ class SRSubArray:
         y_t = y_b1 + sp                                 # top leg
         stemA = [M, (0, y_b1), (-m, y_b1), (-m, y_t), (0, y_t), A] if m > 1e-3 else [M, A]
         stemB = [M, B]
-        x_in = x1 + sp
+        x_in = x1 + (self.in_offset or sp)
         y_in0 = -(h + a + 1.0)                           # input enters below the patches
         inp = [(x_in, y_in0), (x_in, yM), M]
 
         S = []
         for k, pl in arms.items():                       # 70.7 Ω λ/4 next to the node
             t, rest = split_polyline(pl, q70)
-            S += [Section(t, 70.71, self.w70, k + '_q70'), Section(rest, 50, self.w50, k + '_50')]
+            S += [Section(t, self.z_a, self.w70, k + '_q70'), Section(rest, 50, self.w50, k + '_50')]
         S += [Section(np.array(stemA, float), 50, self.w50, 'stemA'),
               Section(np.array(stemB, float), 50, self.w50, 'stemB')]
         inp = np.array(inp, float)
         L_in = Section(inp, 0, 0, '').length
-        rest, t = split_polyline(inp, L_in - q35)         # 35.4 Ω λ/4 next to M
-        S += [Section(rest, 50, self.w50, 'input_50'), Section(t, 35.36, self.w35, 'input_q35')]
+        rest, t = split_polyline(inp, L_in - q35)         # input transformer next to M
+        S += [Section(rest, 50, self.w50, 'input_50'), Section(t, self.z_m, self.w35, 'input_q35')]
         for n in ('BL', 'BR', 'TR', 'TL'):
             fp, te = self.feed_points(n)
             S.append(Section(np.array([fp, te]), self.z_t, self.wt, n + '_xfmr'))
@@ -234,7 +240,7 @@ class SRSubArray:
     def plot(self, ax=None, out_path=None, annotate=True):
         if ax is None:
             _, ax = plt.subplots(figsize=(8, 8), num='SR sub-array', clear=True)
-        colors = {50: '#7a5c12', 70.71: '#1f6fb2', 35.36: '#2e8b57', self.z_t: '#b03a2e'}
+        colors = {50: '#7a5c12', self.z_a: '#1f6fb2', self.z_m: '#2e8b57', self.z_t: '#b03a2e'}
         for n, c, r, dly in self.elements:
             px, py = self.patch_outline(c, r)
             ax.fill(px, py, color='#c8a24a', ec='k', lw=0.6, zorder=2)
@@ -249,7 +255,8 @@ class SRSubArray:
             ax.plot(*p, 'o', ms=4, color='k', zorder=6)
             if annotate:
                 ax.annotate(k, p, (p[0] + 0.25, p[1] + 0.2), fontsize=9, zorder=6)
-        for z, lab in [(50, '50 Ω'), (70.71, '70.7 Ω λ/4'), (35.36, '35.4 Ω λ/4'),
+        for z, lab in [(50, '50 Ω'), (self.z_a, '%.1f Ω arm transformer' % self.z_a),
+                       (self.z_m, '%.1f Ω × %.2f mm input transformer' % (self.z_m, self.len_m or 0)),
                        (self.z_t, '%g Ω patch transformer' % self.z_t)]:
             ax.plot([], [], color=colors[z], lw=3, label=lab)
         h = self.d
