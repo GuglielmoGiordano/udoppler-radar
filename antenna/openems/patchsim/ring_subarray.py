@@ -320,8 +320,10 @@ class RingSRSubArray(SRSubArray):
 
     # ---------------------------------------------------------------------------
     def circuit(self, f, z_patch=50.0):
-        """ABCD model of the ring with matched patch lines. Returns (S11, V) with V
-        the complex voltages at the four patch edges (ring order)."""
+        """ABCD model of the ring. Returns (S11, V) with V the complex voltages at the
+        four transformer ends (ring order). z_patch: load at each transformer end,
+        one value for all or one per tap (e.g. full-wave active impedances)."""
+        zl = np.broadcast_to(np.asarray(z_patch, complex), (4,))
         by = {s.name: s for s in self.sections}
 
         def abcd(sec):
@@ -340,7 +342,7 @@ class RingSRSubArray(SRSubArray):
         taps = []
         for k, n in enumerate(RING_ORDER):
             secs = ([by[n + '_tapq']] if k < 3 else []) + [by[n + '_50']]
-            taps.append(through(secs, z_patch))
+            taps.append(through(secs, zl[k]))
         zn = [None] * 4
         tr = [None] * 3
         zn[3] = taps[3][0]
