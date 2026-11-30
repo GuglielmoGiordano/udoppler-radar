@@ -41,8 +41,10 @@ def circuit_split(sr, f):
     return np.array(rows)
 
 
-def main(mode='full', L=None, z_in=None, len_in=None, straight=False, tag='', show=True):
-    kw = {k: v for k, v in dict(L=L, z_in=z_in, len_in=len_in).items() if v is not None}
+def main(mode='full', L=None, z_in=None, len_in=None, straight=False, tag='', show=True,
+         ring_r=None):
+    kw = {k: v for k, v in dict(L=L, z_in=z_in, len_in=len_in, ring_r=ring_r).items()
+          if v is not None}
     sr = RingSRSubArray(arc_bends=not straight, **kw).build(verbose=True)
     sub = '_straight' if straight else ''
     sub += '_' + tag if tag else ''
@@ -100,6 +102,7 @@ def main(mode='full', L=None, z_in=None, len_in=None, straight=False, tag='', sh
     band = (f >= BAND[0]) & (f <= BAND[1])
     summary = {
         'layout': 'straight' if straight else 'curved', 'L_mm': sr.L, 'z_in_ohm': sr.z_in_t,
+        'ring_r_mm': float(sr.ring_r),
         'f0_GHz': sr.f0 / 1e9,
         'S11_dB_f0': float(20 * np.log10(abs(s11))), 'Zin_f0': [float(zin.real), float(zin.imag)],
         'S11_dB_max_band': float(20 * np.log10(np.abs(r['S11'][band])).max()),
@@ -132,6 +135,8 @@ if __name__ == '__main__':
     ap.add_argument('--L', type=float, default=None, help='patch side, mm (sets the tap positions)')
     ap.add_argument('--zin', type=float, default=None, help='input section impedance, ohm')
     ap.add_argument('--lin', type=float, default=None, help='input section length, mm')
+    ap.add_argument('--ring-r', type=float, default=None,
+                    help='ring centre-line radius, mm (default: mean λg/4 arcs, 1.169)')
     ap.add_argument('--straight', action='store_true', help='old straight layout (arc_bends=False)')
     ap.add_argument('--tag', default='')
     g = ap.add_mutually_exclusive_group()
@@ -139,4 +144,4 @@ if __name__ == '__main__':
     g.add_argument('--postproc', action='store_true')
     a = ap.parse_args()
     main('preview' if a.preview else 'postproc' if a.postproc else 'full', a.L, a.zin, a.lin,
-         a.straight, a.tag)
+         a.straight, a.tag, ring_r=a.ring_r)
