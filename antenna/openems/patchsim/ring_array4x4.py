@@ -239,7 +239,7 @@ class RingArray4x4:
         for k, n in enumerate(order):
             if k > 0:
                 r = by['c.ring%d' % k]
-                acc += self.beta(r.width) * r.length
+                acc += self.beta(r.width) * r.length + np.deg2rad(self.sub.ring_excess_deg)
             path = ([by['c.%s_tapq' % n]] if k < 3 else []) + [by['c.%s_50' % n]]
             path += [by['%s.input_50' % n], by['%s.input_q' % n]]
             ph_c[n] = acc + sum(self.beta(s.width) * s.length for s in path)

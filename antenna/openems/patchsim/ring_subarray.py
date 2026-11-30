@@ -124,7 +124,9 @@ class RingSRSubArray(SRSubArray):
     z_seg: tuple = (40.0, 48.0, 62.0)
     x_in: float = None              # x of the 50 Ω input line (None → 1.0, or auto with arcs)
     n_arc: int = 24                 # points per ring arc
-    ring_r: float = None            # None → arc length = mean λg/4 of the segments
+    ring_r: float = None            # None → arcs of (90° − ring_excess_deg) of mean line
+    ring_excess_deg: float = None   # extra phase per ring segment from the tap junctions
+                                    # (None → 9° with arc_bends, measured; 0 otherwise)
     z_in: float = None              # input section impedance (None → ring_impedances() value)
     len_in: float = None            # its length, mm (None → λg/4)
     arc_bends: bool = True          # curved routing (no 90° corners); False → old straight taps
@@ -143,9 +145,13 @@ class RingSRSubArray(SRSubArray):
         self.w_seg = [msl_width(z, self.h, self.eps_r) for z in self.z_seg]
         self.w_taps = [msl_width(z, self.h, self.eps_r) for z in self.z_taps]
         self.w_in_t = msl_width(self.z_in_t, self.h, self.eps_r)
+        if self.ring_excess_deg is None:
+            # feed-alone 5-port full-wave (2026-11-30): with plain λg/4 arcs every ring
+            # segment came out ~9-10° long (tap-junction loading). R 1.05 mm zeroed it.
+            self.ring_excess_deg = 9.0 if self.arc_bends else 0.0
         if self.ring_r is None:
             q = np.mean([self.qlen(w) for w in self.w_seg])
-            self.ring_r = 2 * q / np.pi
+            self.ring_r = 2 * q / np.pi * (90.0 - self.ring_excess_deg) / 90.0
         self.node_ext = {}
 
     # ---- curved routing ---------------------------------------------------------
@@ -286,7 +292,8 @@ class RingSRSubArray(SRSubArray):
         """Electrical length (deg) from the first ring node to each patch edge."""
         if f is not None:
             sub = RingSRSubArray(f0=f, d=self.d, L=self.L, lt=self.lt, z_t=self.z_t,
-                                 z_seg=self.z_seg)
+                                 z_seg=self.z_seg, arc_bends=self.arc_bends,
+                                 ring_excess_deg=self.ring_excess_deg * f / self.f0)
             sub.sections = self.sections
             return sub.phase_from_input()
         by = {s.name: s for s in self.sections}
@@ -294,7 +301,7 @@ class RingSRSubArray(SRSubArray):
         for k, n in enumerate(RING_ORDER):
             if k > 0:
                 r = by['ring%d' % k]
-                acc += self.beta(r.width) * r.length
+                acc += self.beta(r.width) * r.length + np.deg2rad(self.ring_excess_deg)
             tap = [by[n + '_tapq']] if k < 3 else []
             tap += [by[n + '_50'], by[n + '_xfmr']]
             out[n] = np.rad2deg(acc + sum(self.beta(s.width) * s.length for s in tap))
@@ -318,7 +325,8 @@ class RingSRSubArray(SRSubArray):
         by = {s.name: s for s in self.sections}
 
         def abcd(sec):
-            th = self.beta(sec.width) * sec.length * f / self.f0
+            th = (self.beta(sec.width) * sec.length +
+                  (np.deg2rad(self.ring_excess_deg) if sec.name.startswith('ring') else 0)) * f / self.f0
             z = sec.z
             return np.array([[np.cos(th), 1j * z * np.sin(th)], [1j * np.sin(th) / z, np.cos(th)]])
 
