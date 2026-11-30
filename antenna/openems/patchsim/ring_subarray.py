@@ -43,6 +43,14 @@ from .sr_subarray import SRSubArray, Section, check_sr_phasing  # noqa: F401
 
 RING_ORDER = ('BL', 'TL', 'TR', 'BR')          # taps along the ring, input first
 
+# Ring retuned for the real patch loads (2026-11-30). The patches-alone 4-port run
+# (patch_ports_openems.py, L 3.108) gave ~37+j6 Ω active impedance at the transformer
+# ends instead of 50 Ω, which starved the ring end (BR −9 dB). Ring segments, tap
+# transformers and input section re-solved with the circuit model loaded by the
+# measured coupled patch matrix, impedances limited to 35..95 Ω. Circuit prediction
+# 24.0-24.25 GHz: split spread <= 1.4 dB, |S11| <= −19.6 dB.
+ZACT_TUNED = dict(z_seg=(35.0, 43.1, 45.1), z_tap=(78.6, 95.0, 65.2), z_in=36.6)
+
 
 def ring_impedances(z_seg=(40.0, 48.0, 62.0), z_patch=50.0, z0=50.0):
     """Equal 4-way split of the series ring.
@@ -121,13 +129,16 @@ def tangent_entry(node, start, r_max, s_min):
 
 @dataclass
 class RingSRSubArray(SRSubArray):
-    z_seg: tuple = (40.0, 48.0, 62.0)
+    z_seg: tuple = None             # ring λ/4 segments (None → tuned set, see `loads`)
+    loads: str = 'zact'             # 'zact': ZACT_TUNED for unset z_seg/z_tap/z_in;
+                                    # '50': equal-split design for matched 50 Ω loads
     x_in: float = None              # x of the 50 Ω input line (None → 1.0, or auto with arcs)
     n_arc: int = 24                 # points per ring arc
     ring_r: float = None            # None → arcs of (90° − ring_excess_deg) of mean line
     ring_excess_deg: float = None   # extra phase per ring segment from the tap junctions
                                     # (None → 9° with arc_bends, measured; 0 otherwise)
     z_in: float = None              # input section impedance (None → ring_impedances() value)
+    z_tap: tuple = None             # tap λ/4 impedances (None → ring_impedances() for 50 Ω loads)
     len_in: float = None            # its length, mm (None → λg/4)
     arc_bends: bool = True          # curved routing (no 90° corners); False → old straight taps
     r_bend: float = 0.5             # 50 Ω arc into each patch transformer, mm (≈1.4 W)
@@ -139,9 +150,17 @@ class RingSRSubArray(SRSubArray):
 
     def __post_init__(self):
         super().__post_init__()
+        if self.loads == 'zact':
+            for k, v in ZACT_TUNED.items():
+                if getattr(self, k) is None:
+                    setattr(self, k, v)
+        elif self.z_seg is None:
+            self.z_seg = (40.0, 48.0, 62.0)
         self.z_in_t, self.z_taps = ring_impedances(self.z_seg)
         if self.z_in is not None:       # full-wave correction of the input match
             self.z_in_t = self.z_in
+        if self.z_tap is not None:      # retuned for the real (active) patch loads
+            self.z_taps = [float(z) for z in self.z_tap]
         self.w_seg = [msl_width(z, self.h, self.eps_r) for z in self.z_seg]
         self.w_taps = [msl_width(z, self.h, self.eps_r) for z in self.z_taps]
         self.w_in_t = msl_width(self.z_in_t, self.h, self.eps_r)
