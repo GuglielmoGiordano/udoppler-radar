@@ -56,7 +56,8 @@ RING_ORDER = ('BL', 'TL', 'TR', 'BR')          # taps along the ring, input firs
 # v3 (2026-12-01): input section only, from the full-wave Zin of v2 (61+j18 Ω at f0,
 # max −13.8 dB in band): de-embedded to the ring node, re-matched with one section
 # 37.5 Ω x 2.356 mm (~118°). Ideal-line prediction ≤ −30 dB in 24.0-24.25 GHz.
-ZACT_TUNED = dict(z_seg=(35.6, 38.3, 45.3), z_tap=(95.0, 95.0, 72.6), z_in=37.5, len_in=2.356)
+# v3 not verified in full-wave yet: pass z_in=37.5, len_in=2.356 to try it.
+ZACT_TUNED = dict(z_seg=(35.6, 38.3, 45.3), z_tap=(95.0, 95.0, 72.6), z_in=35.0)   # v2
 
 
 def ring_impedances(z_seg=(40.0, 48.0, 62.0), z_patch=50.0, z0=50.0):
