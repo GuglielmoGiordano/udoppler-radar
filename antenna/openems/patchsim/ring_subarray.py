@@ -43,13 +43,17 @@ from .sr_subarray import SRSubArray, Section, check_sr_phasing  # noqa: F401
 
 RING_ORDER = ('BL', 'TL', 'TR', 'BR')          # taps along the ring, input first
 
-# Ring retuned for the real patch loads (2026-11-30). The patches-alone 4-port run
+# Ring retuned for the real patch loads. The patches-alone 4-port run
 # (patch_ports_openems.py, L 3.108) gave ~37+j6 Ω active impedance at the transformer
 # ends instead of 50 Ω, which starved the ring end (BR −9 dB). Ring segments, tap
 # transformers and input section re-solved with the circuit model loaded by the
-# measured coupled patch matrix, impedances limited to 35..95 Ω. Circuit prediction
-# 24.0-24.25 GHz: split spread <= 1.4 dB, |S11| <= −19.6 dB.
-ZACT_TUNED = dict(z_seg=(35.0, 43.1, 45.1), z_tap=(78.6, 95.0, 65.2), z_in=36.6)
+# measured coupled patch matrix, impedances limited to 35..95 Ω (0.1 mm lines).
+# v1 (2026-11-30): 35/43.1/45.1, taps 78.6/95/65.2, input 36.6.
+# v2 (2026-12-01): circuit calibrated on the feed-alone full-wave run of v1 (mesh-fixed,
+# 5400df6): fitted per-segment excess +7/−15/+6° and tap impedance factors
+# 0.90/0.74/0.91 (narrow taps behave lower-Z than drawn), then re-solved. Calibrated
+# prediction at f0: shares −5.5/−5.3/−6.9/−6.7 dB (v1: −5.2/−4.6/−7.1/−8.2).
+ZACT_TUNED = dict(z_seg=(35.6, 38.3, 45.3), z_tap=(95.0, 95.0, 72.6), z_in=35.0)
 
 
 def ring_impedances(z_seg=(40.0, 48.0, 62.0), z_patch=50.0, z0=50.0):
