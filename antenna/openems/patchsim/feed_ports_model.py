@@ -20,7 +20,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from .model import EPS0
-from .sr_model import SRSubArrayModel, merge_lines
+from .sr_model import SRSubArrayModel, merge_lines, strip_edges
 from .geometry import graded_lines
 from .ring_subarray import RING_ORDER
 
@@ -112,15 +112,19 @@ class FeedPortsModel(SRSubArrayModel):
             (yb if ax == 0 else xb).extend([a0[1 - ax], a1[1 - ax]])
         xb += [bx0, bx1, self.x_in]
         yb += [by0, by1, self.y_ref]
-        lines = [merge_lines(graded_lines(merge_lines(v, self.min_cell), self.line_res),
-                             self.min_cell) for v in (xb, yb)]
+        keep = [strip_edges(boxes, 0), strip_edges(boxes, 1)]
+        for _, a0, a1, _, _, ax in ports:
+            keep[1 - ax] += [a0[1 - ax], a1[1 - ax]]
+        lines = [merge_lines(graded_lines(merge_lines(v, self.min_cell, k), self.line_res),
+                             self.min_cell, k) for v, k in zip((xb, yb), keep)]
         port_y1 = by0 + self.port_len
         runs = [(1, by0, port_y1)] + [(ax, min(a0[ax], a1[ax]), max(a0[ax], a1[ax]))
                                       for _, a0, a1, _, _, ax in ports]
         for ax, lo, hi in runs:                            # 13 uniform lines along each port
             v = lines[ax]
             lines[ax] = merge_lines(np.concatenate([v[(v < lo - 1e-6) | (v > hi + 1e-6)],
-                                                    np.linspace(lo, hi, 13)]), self.min_cell)
+                                                    np.linspace(lo, hi, 13)]), self.min_cell,
+                                    keep[ax])   # strip edges win over the uniform port lines
         pad = c.margin + c.pml_cells * c.air_res
         self.mesh.AddLine('x', np.concatenate([lines[0], [bx0 - pad, bx1 + pad]]))
         self.mesh.AddLine('y', np.concatenate([lines[1], [by0 - pad, by1 + pad]]))
@@ -265,13 +269,17 @@ class PatchPortsModel(SRSubArrayModel):
         ports = self._port_boxes()
         for _, a0, a1, _, ax in ports:
             (yb if ax == 0 else xb).extend([a0[1 - ax], a1[1 - ax]])
-        lines = [merge_lines(graded_lines(merge_lines(v, self.min_cell), self.line_res),
-                             self.min_cell) for v in (xb, yb)]
+        keep = [strip_edges(boxes, 0), strip_edges(boxes, 1)]
+        for _, a0, a1, _, ax in ports:
+            keep[1 - ax] += [a0[1 - ax], a1[1 - ax]]
+        lines = [merge_lines(graded_lines(merge_lines(v, self.min_cell, k), self.line_res),
+                             self.min_cell, k) for v, k in zip((xb, yb), keep)]
         for _, a0, a1, _, ax in ports:                     # 13 uniform lines along each port
             lo, hi = min(a0[ax], a1[ax]), max(a0[ax], a1[ax])
             v = lines[ax]
             lines[ax] = merge_lines(np.concatenate([v[(v < lo - 1e-6) | (v > hi + 1e-6)],
-                                                    np.linspace(lo, hi, 13)]), self.min_cell)
+                                                    np.linspace(lo, hi, 13)]), self.min_cell,
+                                    keep[ax])   # strip edges win over the uniform port lines
         pad = c.margin + c.pml_cells * c.air_res
         self.mesh.AddLine('x', np.concatenate([lines[0], [bx0 - pad, bx1 + pad]]))
         self.mesh.AddLine('y', np.concatenate([lines[1], [by0 - pad, by1 + pad]]))
