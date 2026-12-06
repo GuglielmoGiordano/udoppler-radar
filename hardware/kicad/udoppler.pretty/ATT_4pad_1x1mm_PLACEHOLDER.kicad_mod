@@ -14,7 +14,7 @@
 	(fp_line (start 0.8 -0.8) (end 0.8 0.8) (stroke (width 0.05) (type solid)) (layer "F.CrtYd"))
 	(fp_line (start 0.8 0.8) (end -0.8 0.8) (stroke (width 0.05) (type solid)) (layer "F.CrtYd"))
 	(fp_line (start -0.8 0.8) (end -0.8 -0.8) (stroke (width 0.05) (type solid)) (layer "F.CrtYd"))
-	(attr smd)
+	(attr smd allow_soldermask_bridges)
 	(pad "1" smd rect (at -0.375 0) (size 0.25 0.3) (layers "F.Cu" "F.Mask" "F.Paste") (pinfunction "IN"))
 	(pad "3" smd rect (at 0.375 0) (size 0.25 0.3) (layers "F.Cu" "F.Mask" "F.Paste") (pinfunction "OUT"))
 	(pad "2" smd rect (at 0 0.375) (size 0.6 0.25) (layers "F.Cu" "F.Mask" "F.Paste") (pinfunction "GND"))

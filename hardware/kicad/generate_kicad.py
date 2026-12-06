@@ -171,7 +171,7 @@ def att_footprint():
     s += fp_text_props('REF**', 'ATT', (0, -1.3), (0, 1.3), 0.4)
     s += rect_lines(-0.5, -0.5, 0.5, 0.5, 'F.Fab', 0.05)
     s += rect_lines(-0.8, -0.8, 0.8, 0.8, 'F.CrtYd', 0.05)
-    s += '\t(attr smd)\n'
+    s += '\t(attr smd allow_soldermask_bridges)\n'
     for n, x, y, sx, sy, fn in (('1', -0.375, 0, 0.25, 0.3, 'IN'), ('3', 0.375, 0, 0.25, 0.3, 'OUT'),
                                 ('2', 0, 0.375, 0.6, 0.25, 'GND'), ('4', 0, -0.375, 0.6, 0.25, 'GND')):
         s += ('\t(pad "%s" smd rect (at %g %g) (size %g %g) (layers "F.Cu" "F.Mask" "F.Paste") '
