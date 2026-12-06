@@ -10,13 +10,13 @@
 # Launch: the first 0.45 mm after the chip pad are as wide as the pad (0.25 mm).
 (rule "RF50 launch"
     (layer "F.Cu")
-    (condition "A.NetClass == 'RF50' && A.intersectsCourtyard('U1')")
+    (condition "A.NetClass == 'RF50' && A.Width < 0.3mm && A.intersectsCourtyard('U1')")
     (constraint track_width (min 0.24mm)))
 
 # GCPW: coplanar gap to the ground pour along the 24 GHz lines.
 (rule "RF50 gap to GND"
     (layer "F.Cu")
-    (condition "A.NetClass == 'RF50' && B.Net == 'GND'")
+    (condition "A.NetClass == 'RF50' && B.NetName == 'GND'")
     (constraint clearance (min 0.17mm) (opt 0.185mm)))
 
 # GCT USB4105 standard footprint: signal pads sit 0.194 mm from the peg holes.

@@ -109,6 +109,22 @@ straight.
   sides of each GCPW, along the board edge and between the RF row and the low-frequency
   zone; ≤ 1 mm pitch (< λg/8) in the RF zone.
 
+### RF connections to U1 (in the KiCad project)
+
+| Item | Implementation |
+|---|---|
+| Line type | **GCPW**: 0.315 mm signal, 0.185 mm gap to the L1 ground pour, over IN2 (Multi-CB table for 50 Ω, 35 µm Cu) |
+| Launch | 0.25 mm wide (= pad width) for the first 0.45 mm from pins 3 (RX) and 11 (TX), then 0.315 mm |
+| Length | ≈ 5 mm per side, straight along the chip axis, to the array port pad at the keep-out edge, where the array's 0.35 mm microstrip begins |
+| Ground | pour on L1 in the corridor between the keep-outs, tied to pins 2, 4, 10, 12 and the centre pad (VEE) |
+| Via fence | 0.5 / 0.25 mm GND vias, both sides of each line, 0.9 mm off the axis, 0.8 mm pitch (< λg/8); four vias in the centre pad |
+| Nets | `RF_RX` (pin 3 → ANT1), `RF_TX` (pin 11 → ANT2), `GND`; net class RF50 with DRC rules in `udoppler-radar.kicad_dru` |
+
+Fab notes: the centre-pad vias are via-in-pad, ask Multi-CB to plug or tent them. The 0.175 mm
+gap between pins 3/11 and the centre pad comes from the datasheet footprint (pad 17 = 1.5 mm).
+The other 12 pads of U1 (supply, IF, DIV_OUT, TX_ON, tuning) are not routed yet; their escape
+routes must leave room between the first fence vias and the corner pads.
+
 ### Tx–Rx isolation
 
 The 14.4 mm corridor between the arrays (1.16 λ) is the main isolation feature, together

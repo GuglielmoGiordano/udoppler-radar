@@ -376,7 +376,7 @@ def keepout(name, cx, cy, half, layers, port_side=0):
 # ---------------------------------------------------------------- RF routing (GCPW)
 W_GCPW, GAP_GCPW = 0.315, 0.185       # Multi-CB 4L-H01 table, 50 ohm over IN2
 W_LAUNCH = 0.25                       # pad width of the chip RX / TX pins
-FENCE_DY, FENCE_PITCH = 0.9, 1.0      # via fence beside the line (<= lambda_g/8)
+FENCE_DY, FENCE_PITCH = 0.9, 0.8      # via fence beside the line (pitch < lambda_g/8 = 0.9 mm)
 VIA = (0.5, 0.25)                     # size, drill of GND stitching vias
 
 
@@ -407,7 +407,7 @@ def rf_routing():
     out += segment((cx + t_pad + lau, cy), (tx_port_edge, cy), W_GCPW, NETS['RF_TX'])
     # via fence: two rows along each line
     for sgn, x_end in ((-1, rx_port_edge + 0.9), (+1, tx_port_edge - 0.9)):
-        x = cx + sgn * 1.6
+        x = cx + sgn * 1.9                          # leave room next to the corner pads
         while (x - x_end) * sgn * -1 > 0 and abs(x - cx) < abs(x_end - cx) + 1e-6:
             for dy in (-FENCE_DY, FENCE_DY):
                 out += via((x, cy + dy))
@@ -436,7 +436,7 @@ def board():
          '\t(title_block (title "uDoppler radar - 24 GHz FMCW board") (date "2026-12-06") '
          '(rev "v0 placement") (comment 1 "Stackup Multi-CB 4L-H01: RO4350B 168um / FR4 / '
          'RO4350B 168um, 1.55 mm") (comment 2 "Antennas are black boxes (courtyard + 50 ohm '
-         'port); BGT24 footprint to verify"))\n')
+         'port); BGT24 footprint from datasheet Fig. 3/5"))\n')
     s += LAYERS
     s += '\t(setup\n' + stackup() + (
         '\t\t(pad_to_mask_clearance 0.05)\n\t\t(allow_soldermask_bridges_in_footprints no)\n'
@@ -530,13 +530,13 @@ DRU = '''(version 1)
 # Launch: the first 0.45 mm after the chip pad are as wide as the pad (0.25 mm).
 (rule "RF50 launch"
     (layer "F.Cu")
-    (condition "A.NetClass == 'RF50' && A.intersectsCourtyard('U1')")
+    (condition "A.NetClass == 'RF50' && A.Width < 0.3mm && A.intersectsCourtyard('U1')")
     (constraint track_width (min 0.24mm)))
 
 # GCPW: coplanar gap to the ground pour along the 24 GHz lines.
 (rule "RF50 gap to GND"
     (layer "F.Cu")
-    (condition "A.NetClass == 'RF50' && B.Net == 'GND'")
+    (condition "A.NetClass == 'RF50' && B.NetName == 'GND'")
     (constraint clearance (min 0.17mm) (opt 0.185mm)))
 
 # GCT USB4105 standard footprint: signal pads sit 0.194 mm from the peg holes.
