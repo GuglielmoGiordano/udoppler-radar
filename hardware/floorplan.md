@@ -20,26 +20,53 @@ drawn from the real `RingArray4x4` geometry, so the sketch follows the antenna d
 | Arrays | Rx 4×4 · chip · Tx 4×4 on one horizontal line; phase centres 40 mm apart (3.2 λ) |
 | Edge gap | 14.4 mm = **1.16 λ** between the array edges (inside the 0.7–1.2 λ target) |
 | Ground margin | ≥ 5.2 mm (0.42 λ) from the outer patches to the board edge |
-| Stackup | 4 layers, RO4350B 0.168 mm on top of FR4, ~0.9 mm total |
+| Stackup | Multi-CB 4L-H01: RO4350B 168 µm / FR4 / RO4350B 168 µm, 4 layers, 1.55 mm |
 | Beam | broadside, out of the component side; USB cable leaves from the bottom edge |
 
-## 2 · Stackup
+## 2 · Stackup — Multi-CB 4L-H01 (decided 2026-12-06)
+
+Fab: **Multi-CB**, defined hybrid build **4L-H01** ([buildup and impedance PDF](https://www.multi-circuit-boards.eu/fileadmin/pdf/leiterplatten_lagenaufbau/Multi-CB_Definierter_Lagenaufbau-Hybrid_Impedanzen_en.pdf)).
+JLCPCB was ruled out: its Rogers offer is RO4350B 2-layer only (0.51 / 0.76 / 1.52 mm), no
+0.168 mm core and no hybrid. PCBWay builds hybrids only on a custom quote.
 
 | Layer | Material | Use |
 |---|---|---|
-| L1 | Cu 35 µm (18 µm base + plating), immersion Ag or ENIG | arrays, feeds, RF chip, all components |
-| — | **RO4350B 0.168 mm (6.6 mil) core** | εr 3.66 (design value), the substrate every antenna sim uses |
-| L2 | Cu | **solid GND**, never cut: antenna ground and RF reference |
-| — | FR4 prepreg ~0.2 mm | bond ply |
-| L3 | Cu | 3V3_RF / 3V3_D planes, V_TUNE and slow control lines |
-| — | FR4 core ~0.36 mm | stiffness |
-| L4 | Cu | digital routing in the low-frequency zone, GND pour; **empty under the arrays** |
+| L1 | Cu 18 µm + plating → 35 µm | arrays, feeds, RF chip, all components |
+| — | **RO4350B core 168 µm** | the substrate of every antenna simulation (design Dk 3.66) |
+| IN2 | Cu 18 µm | **solid GND**, never cut: antenna ground and RF reference |
+| — | FR4 prepreg 1080 + 2116, 200 µm | |
+| — | FR4 core 710 µm | stiffness |
+| — | FR4 prepreg 1080 + 2116, 200 µm | |
+| IN3 | Cu 18 µm | GND, reference for L4 |
+| — | RO4350B core 168 µm | makes the build symmetric (no bow) |
+| L4 | Cu 18 µm + plating → 35 µm | V_TUNE, power pours, slow signals; nothing that needs a component |
 
-A hybrid build is "Rogers on top of FR4 over the whole board", not Rogers in one area and FR4
-in another: the lateral zones are only placement rules. Only through vias are needed (L1–L2
-stitching can use the same through vias with clearances on L3/L4), which keeps the board in
-the standard hybrid offer of Eurocircuits / PCBWay. The finest feature is the 94 Ω patch
-transformer, **0.107 mm** wide: the fab must hold 4 mil lines with ±15 µm etch tolerance.
+Total ≈ 1.55 mm (±10 %). The stackup is ordered by what each choice constrains:
+
+1. **L1 dielectric is fixed by the antennas**: every array result is on 0.168 mm RO4350B.
+   It also gives a 50 Ω line (0.35 mm) close to the 0.5 mm pin pitch of the chip, weak feed
+   radiation and weak surface waves, which already helps the Tx–Rx isolation.
+2. **IN2 is a solid ground right under L1**: the reference for patches, microstrip and GCPW.
+3. **Below IN2 the RF field is gone**, so FR4 is fine there; it gives stiffness and cost.
+   RO4350B laminates with the FR4 process, PTFE would not.
+4. **Two grounds (IN2, IN3)**: power is small (≈ 260 mA), so it goes as pours on L4/L1
+   in the low-frequency zone instead of a power plane, and every signal layer keeps a
+   solid ground reference.
+5. **Symmetric Rogers/FR4/Rogers** balances the CTE mismatch, so the board stays flat.
+
+**Line geometry on L1 (over IN2)**, from `hardware/stackup/lines_4lh01.py` and the Multi-CB table:
+
+| Line | Multi-CB table (Dk 3.48, 35 µm Cu) | Our model (Dk 3.66, zero thickness) |
+|---|---|---|
+| Microstrip 50 Ω | 0.350 mm | 0.368 mm |
+| GCPW 50 Ω | 0.315 mm, gap 0.185 mm | 0.352 mm, gap 0.185 mm |
+| Differential 90 Ω (USB-HS) | 0.315 mm, space 0.265 mm | — |
+
+The ~0.02–0.04 mm difference is mainly the 35 µm copper, which the openEMS runs model
+as a zero-thickness sheet. Real lines therefore come out ~2–3 Ω lower than simulated. The
+finest feature, the 0.107 mm 94 Ω patch transformer, is just above Multi-CB's 100 µm
+standard minimum for 35 µm copper (90 µm in special production). Before release:
+order impedance control (±10 %) and re-check the antenna feed with 35 µm copper.
 
 ## 3 · Chip placement and RF routing
 
@@ -51,7 +78,7 @@ the Tx | chip | Rx plan needs:
 | West | 1 VCC · 2 VEE · **3 RX** · 4 VEE | Rx array |
 | South | 5 TX_ON · 6 IFQ · 7 IFI · 8 DIV_OUT | baseband and PLL, down the corridor |
 | East | 9 VCC_DIV · 10 VEE · **11 TX** · 12 VEE | Tx pad, Tx array |
-| North | 13 R_TUNE · 14 V_TUNE · 15 V_PTAT · 16 VCC_PTAT | loop-filter output (V_TUNE), 16 kΩ R_TUNE |
+| North | 13 R_TUNE · 14 V_TUNE · 15 V_PTAT · 16 VCC_PTAT | loop-filter output (V_TUNE, via L4), 16 kΩ R_TUNE |
 
 * **Array orientation.** The array model has its input on the −y edge. The Tx array is
   rotated by −90° so the input faces the chip (west); the Rx array is the mirror image of the
@@ -60,7 +87,7 @@ the Tx | chip | Rx plan needs:
 * **RF lines.** Each array input lands 0.67 mm above the array axis, so both inputs and the
   chip lie on one line. Pin → array input is ~6 mm on each side (≈ 0.2 dB at 0.33 dB/cm):
   GCPW launch at the pin, matching structure, then a taper to the 50 Ω microstrip
-  (0.368 mm) of the array input.
+  (0.35–0.37 mm, see §2) of the array input.
 * **Matching.** Infineon's user guide UG133248 gives the RX/TX matching structures for its
   eval board on **0.254 mm** RO4350B (50 Ω = 0.52 mm). They must be **redone for 0.168 mm**;
   the RX/TX pin impedance is still unconfirmed.
@@ -93,7 +120,7 @@ with the via fences and the opposite CP hands. Two points to keep in mind:
 * **PLL** (ADF4159, LFCSP-24) south-east, next to DIV_OUT (pin 8 is the south-east corner
   pin). DIV_OUT → RFIN is a short 50 Ω line at 1.5 GHz, with room for a buffer amp
   footprint (O-3: DIV_OUT level vs RFIN sensitivity). The loop filter sits at the PLL; its
-  last RC is placed next to pin 14 and V_TUNE runs up the corridor on L3. TCXO next to
+  last RC is placed next to pin 14 and V_TUNE runs up the corridor on L4 (under IN2/IN3, shielded from the RF). TCXO next to
   the PLL, away from the Rx side.
 * **Divider ratio.** DIV_OUT gives ÷16 only with **VCC_PTAT = 0 V** (datasheet Table 6;
   3.3 V gives ÷8192). V_PTAT stays unused because the PLL drives V_TUNE.
@@ -114,7 +141,7 @@ with the via fences and the opposite CP hands. Two points to keep in mind:
 | L-5 | Tx pad part | 0402 thin-film attenuator rated ≥ 26 GHz, or a printed resistive pad. |
 | L-6 | MCU package | The STM32F723 part number with the on-chip HS PHY decides the package (shown as LQFP-144). |
 | L-7 | Test access | A U.FL or test pad on DIV_OUT (1.5 GHz), to check the VCO with a cheap SDR/counter, since there is no VNA. |
-| L-8 | Fab | Eurocircuits or PCBWay hybrid RO4350B + FR4, 4 mil lines. |
+| L-8 | Fab | **Decided:** Multi-CB 4L-H01. |
 
 ## 6 · Next steps
 

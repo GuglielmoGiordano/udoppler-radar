@@ -167,7 +167,7 @@ def main():
     ax.plot([XC + 14, XC + 14, cx + 5.0, cx + 5.0, cx + 0.25, cx + 0.25],
             [y_top, FR4_ZONE_H - 0.5, FR4_ZONE_H + 2.0, gy1 + 1.5, gy1 + 1.5, cy + CHIP / 2],
             ls='--', color='#f5b041', lw=0.9, zorder=6)
-    ax.text(cx - 6.6, gy1 + 2.1, 'V_TUNE (pin 14) on L3', color='#f5b041',
+    ax.text(cx - 6.6, gy1 + 2.1, 'V_TUNE (pin 14) on L4', color='#f5b041',
             fontsize=6, zorder=6)
     ax.annotate('', (24, 12), (XC - 9.5, y_top - 6), arrowprops=ar, zorder=6)
     ax.plot([XC + 14, XC + 14, 24], [y_top - 9, 14.5, 14.5], ls=':', color='w', lw=0.9,
@@ -239,7 +239,7 @@ def main():
     z.text(-12.7, yr, 'Rx array\nZin≈40 Ω', fontsize=6.2, ha='right', va='center')
     z.text(12.7, yt, 'Tx array\nZin≈40 Ω', fontsize=6.2, ha='left', va='center')
     z.text(0, -S - 0.6, 'south: IFQ · IFI · DIV_OUT → corridor → baseband & PLL\n'
-           'north: R_TUNE · V_TUNE · PTAT → loop filter end, via L3',
+           'north: R_TUNE · V_TUNE · PTAT → loop filter end, via L4',
            fontsize=6.5, ha='center', va='top')
     z.set_xlim(-16, 16)
     z.set_ylim(-8.2, 5.6)
@@ -250,29 +250,32 @@ def main():
                 fontsize=9.5)
 
     # ---------------------------------------------------------- stackup
-    layers = [  # name, thickness (mm, drawn not to scale), colour, note
-        ('L1  Cu 35 µm + ImAg/ENIG', 0.035, '#d4ac0d', 'antennas · feeds · RF chip · all parts'),
-        ('RO4350B core 0.168 mm (6.6 mil)', 0.168, '#f9e79f', 'εr 3.66 · tan δ 0.0037'),
-        ('L2  Cu — solid GND', 0.035, '#d4ac0d', 'RF reference, never cut'),
-        ('FR4 prepreg ~0.2 mm', 0.2, '#a9dfbf', 'bond ply'),
-        ('L3  Cu — power + slow signals', 0.035, '#d4ac0d', '3V3_RF / 3V3_D / V_TUNE'),
-        ('FR4 core ~0.36 mm', 0.36, '#7dcea0', 'stiffness'),
-        ('L4  Cu — digital routing + GND pour', 0.035, '#d4ac0d', 'nothing under the arrays'),
+    layers = [  # name, thickness (mm), colour, note   -- Multi-CB 4L-H01
+        ('L1  Cu 18 µm + plating → 35 µm', 0.035, '#d4ac0d', 'arrays · feeds · RF chip · all parts'),
+        ('RO4350B core 168 µm', 0.168, '#f9e79f', 'design Dk 3.66 · tan δ 0.0037'),
+        ('IN2  Cu 18 µm — solid GND', 0.018, '#d4ac0d', 'antenna ground + RF reference, never cut'),
+        ('FR4 prepreg 1080+2116, 200 µm', 0.2, '#a9dfbf', ''),
+        ('FR4 core 710 µm', 0.71, '#7dcea0', 'stiffness'),
+        ('FR4 prepreg 1080+2116, 200 µm', 0.2, '#a9dfbf', ''),
+        ('IN3  Cu 18 µm — GND', 0.018, '#d4ac0d', 'reference for L4'),
+        ('RO4350B core 168 µm', 0.168, '#f9e79f', 'symmetric build: no bow'),
+        ('L4  Cu 18 µm + plating → 35 µm', 0.035, '#d4ac0d', 'V_TUNE · power pours · slow signals'),
     ]
     y = 0
     for name, t, col, note in layers:
-        hh = max(t, 0.06) * 2.2
+        hh = max(t, 0.06) * 1.6
         axs.add_patch(Rectangle((0, y - hh), 1.6, hh, fc=col, ec='k', lw=0.5))
         axs.text(1.7, y - hh / 2, name, fontsize=7.4, va='center')
         axs.text(6.5, y - hh / 2, note, fontsize=6.8, va='center', color='#555')
         y -= hh
-    axs.text(0, y - 0.18, 'total ≈ %.2f mm · through vias L1–L4 only (no blind vias); '
-             'GND stitching ≤ 1 mm pitch in RF zone' % sum(l[1] for l in layers),
+    axs.text(0, y - 0.18, 'total ≈ 1.55 mm · through vias only · GND stitching ≤ 1 mm '
+             'pitch in RF zone\n50 Ω on L1: MSL 0.35 mm · GCPW 0.315 / gap 0.185 mm '
+             '(Multi-CB table, 35 µm Cu)',
              fontsize=7, va='top')
     axs.set_xlim(0, 9.6)
     axs.set_ylim(y - 0.5, 0.1)
     axs.axis('off')
-    axs.set_title('Proposed 4-layer hybrid stackup (Rogers over FR4, whole board)',
+    axs.set_title('Stackup: Multi-CB 4L-H01 (RO4350B 168 µm / FR4 / RO4350B 168 µm)',
                   fontsize=9.5)
 
     out = ROOT / 'results' / 'hardware' / 'floorplan_v0.png'
