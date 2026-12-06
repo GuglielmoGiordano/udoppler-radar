@@ -185,8 +185,10 @@ and the baseband input on the front. Nothing is placed on L4 under the arrays, w
 the back of the antennas a clean ground. Cost: two reflow passes (fine for a hand-assembled
 prototype); the strip is only 24 mm high.
 
-* **I/Q baseband** directly south of the chip, at the end of the corridor: IFI/IFQ are
-  short, symmetric, and do not cross the arrays. 2 × ADA4807-2, 2 × TS5A23157, HPF/LPF.
+* **I/Q baseband** on L1, one channel on each side of the U1 corridor: I east of it
+  (x ≈ 45–53 mm), Q west of it above the MCU (x ≈ 18–30 mm). 2 × ADA4807-2, 2 × TS5A3157
+  (one SPDT mode switch per channel), VREF buffer ADA4807-1, 3V3_A through a ferrite.
+  Details and values: section 4.1.
 * **PLL** (ADF4159, LFCSP-24) south-east, next to DIV_OUT (pin 8 is the east end of the
   south side). DIV_OUT → RFIN is a short 50 Ω line at 1.5 GHz, with room for a buffer amp
   footprint (O-3: DIV_OUT level vs RFIN sensitivity). The loop filter sits at the PLL; its
@@ -200,6 +202,57 @@ prototype); the strip is only 24 mm high.
   kept short to the MCU. SWD (Tag-Connect) and the HSE crystal are also on L4.
 * **Power** (L4): VBUS → ferrite → two LDOs, 3V3_RF (low noise, BGT24 + ADF4159 + TCXO) and
   3V3_D (MCU, USB). Budget ≈ 260 mA (`docs/architecture.md`).
+
+### 4.1 · Digital side and I/Q baseband (KiCad, commit fdbcb08)
+
+**I/Q baseband (L1).** Per channel: IF (1 kΩ source) → two parallel high-pass paths →
+TS5A3157 → ADA4807 half B (non-inverting, +17 dB) → ADA4807 half A (MFB low-pass) → 47 Ω /
+470 pF → MCU ADC. The values come from `hardware/baseband/baseband_design.py`
+(`results/hardware/baseband/baseband_values.txt`, `baseband_response.png`):
+
+| Path | Parts | Result |
+|---|---|---|
+| FMCW (switch on NO, MODE_SEL high) | C_A 1.5 nF / R_A 4.7 kΩ, C_B 150 pF / R_B 47 kΩ | 34.0 dB, −3 dB 30.7 kHz … 878 kHz; 170 Hz leakage beat rejected by 82 dB |
+| CW (switch on NC) | C_CW 470 nF / R_CW 16 kΩ | 36.9 dB, −3 dB 19.6 Hz … 697 kHz |
+| Stage 1 | R_G 1 kΩ, R_F 10 kΩ, C_F 6.8 pF | +17 dB |
+| MFB low-pass | R1 1 kΩ, R2 6.8 kΩ, R3 2.2 kΩ, C1 220 pF, C2 10 pF | f0 903 kHz, Q 0.75 |
+
+VREF = 3V3_A / 2 (10 k / 10 k + 1 µF, buffered by U6). The I channel is mirrored, so both
+mode switches (U5, U10) sit on the outer side, next to the CW node.
+
+**MCU and digital (L4).** STM32F723VET6 at (25.2, 12) mm. Pin use (LQFP-100):
+
+| Function | Pins |
+|---|---|
+| ADF4159 SPI1 | PA4 (28) LE, PA5 (29) SCK, PA7 (31) MOSI; PC4 (32) CE; PB0 (34, TIM3_CH3) TXDATA; PA3 (25) MUXOUT |
+| Radar control | PB1 (35) TX_ON, PB2 (36) MODE_SEL |
+| ADC | PA0 (22) ADC_I, PC5 (33) ADC_Q |
+| Clock / reset | PH0/PH1 (12/13) 25 MHz crystal Y2 with 12 pF, NRST (14) 100 nF, BOOT0 (94) |
+| USB-HS (internal PHY) | PB14/PB15 (56/57), REXTPHYHS (53) 3.0 kΩ, V12PHYHS (55) 2.2 µF, VDDPHYHS (54) |
+| SWD (Tag-Connect TC2030) | PA13 (72) SWDIO, PA14 (76) SWCLK, PB3 (89) SWO, NRST |
+| Supplies | VDD on 3V3_D, VDDA / VREF+ on 3V3_A, VCAP1/2 2.2 µF each |
+
+* **3V3_D on an L3 island.** Under the MCU and USB corner, IN3 is a 3V3_D copper island
+  instead of GND (IN2 stays a solid ground under everything). Each MCU supply pad drops
+  into it with its own via; this removes the supply ring that would otherwise box in the
+  MCU pins on a two-layer route. U9 (TLV75733P, 3V3_D) sits next to the MCU, fed from VBUS.
+* **PLL bus.** The six ADF4159 control lines are hand-laid on L1 as one bus along the
+  south edge (y 3.1–5.35 mm). The MCU pins were chosen so that the bus order matches the
+  pin order; one L4 hop swaps CLK and DATA at the ADF4159 end. The MCU ends are dog-bone
+  vias in two staggered rows, so no pin can be boxed in.
+* **USB-C.** J1 sits next to the MCU (x 9.5 mm). D+ pads are joined on L1 through two vias,
+  D− over them on L4; CC1/CC2 have 5.1 kΩ pull-downs inside the VBUS fork. The HS pair is
+  short (≈ 9 mm) but **not impedance controlled** yet (routed at 0.25 mm by the router).
+* **TCXO.** Y1 moved east of U2; REF crosses the PLL bus on L4.
+* **Routing.** Everything without a hand-laid track is routed by `hardware/kicad/router.py`
+  (two layers, 0.05 mm grid, clearance-aware, rip-up and reroute). Signal tracks 0.15 mm,
+  supplies 0.25 mm, clearance 0.13 mm (Multi-CB standard is 0.10 mm).
+  `hardware/kicad/preview.py` draws the copper without KiCad.
+
+**To check before ordering.** REXT (3.0 kΩ) and VCAP values against the ST datasheet;
+ADF4159 exposed-pad size; loop filter values (ADIsimPLL); USB-HS pair as a 90 Ω
+differential pair; the analog tracks over the MCU (Q channel) cross L4 digital only through
+two ground planes, but a review in KiCad is worth it.
 
 ## 5 · Open decisions
 
@@ -219,7 +272,7 @@ prototype); the strip is only 24 mm high.
 `hardware/kicad/generate_kicad.py` writes the KiCad project from these numbers:
 `udoppler-radar.kicad_pro` (design rules, net classes RF50 / USB_HS / Power),
 `udoppler-radar.kicad_pcb` (outline, 4L-H01 stackup, GND planes on IN2 and IN3, antenna
-keep-out rule areas, all 20 footprints placed on L1 or L4), `udoppler-radar.kicad_dru` (RF width and gap
+keep-out rule areas, all 106 footprints placed on L1 or L4), `udoppler-radar.kicad_dru` (RF width and gap
 rules) and the project library `udoppler.pretty` (BGT24LTR11N16, Tx/Rx antenna black boxes).
 There is no schematic yet: nets are assigned by the script (`PART_NETS`), and the U1, PLL and power connections are routed as described in section 3.
 

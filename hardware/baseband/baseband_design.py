@@ -5,7 +5,7 @@
 
 One channel (I and Q are identical), from the BGT24 IF output to the STM32 ADC pin:
 
-    IF (1 kohm source) --+-- C_CW --+-- [NC] switch (TS5A23157) COM -- stage 1 (+17 dB)
+    IF (1 kohm source) --+-- C_CW --+-- [NC] switch (TS5A3157) COM -- stage 1 (+17 dB)
                          |          R_CW to VREF       |
                          +-- C_A --+-- C_B --+-- [NO]  |  MODE_SEL high = FMCW (NO)
                                    R_A       R_B       |
