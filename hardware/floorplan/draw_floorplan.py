@@ -11,7 +11,7 @@ its estimated footprint.
 
 Orientation: top view, component side = antenna side (L1). The radar looks out
 of the page (+z). Pin sides of the BGT24LTR11N16 follow the datasheet pin list
-(1-4 west, 5-8 south, 9-12 east, 13-16 north, counter-clockwise from pin 1).
+(1-5 west, 6-8 south, 9-13 east, 14-16 north, counter-clockwise from pin 1).
 """
 from pathlib import Path
 import sys
@@ -38,8 +38,8 @@ HALF = max(np.abs(np.r_[arr.patch_outline(c, r)]).max()   # patch extent half-wi
 IN_PT = np.asarray(arr.input_point)          # (-0.67, -13.80) in the array frame
 
 W = ARRAY_PITCH + 2 * HALF + 2 * EDGE_MARGIN
-Y_RF = FR4_ZONE_H + 5.0 + HALF              # y of array centres
-H = Y_RF + HALF + TOP_MARGIN
+Y_RF = 48.0                                 # y of array centres (= KiCad board)
+H = 69.0                                    # board height (= KiCad board)
 XC = W / 2
 TX_C = np.array([XC + ARRAY_PITCH / 2, Y_RF])
 RX_C = np.array([XC - ARRAY_PITCH / 2, Y_RF])
@@ -148,12 +148,12 @@ def main():
           '#d6eaf8', fs=6.0)
     block(ax, XC + 10, y_top - 9, 12, 9, 'PLL\nADF4159\n+ loop filter', '#fdebd0')
     block(ax, XC + 23, y_top - 6, 7, 6, 'TCXO\n50 MHz', '#fdebd0')
-    block(ax, 3, 2.5, 21, 21, 'MCU\nSTM32F723\n(LQFP-144 shown,\n20×20 mm)\n2× ADC 2 MS/s\nUSB-HS PHY',
+    block(ax, 7, 6, 18, 18, 'MCU\nSTM32F723VET6\nLQFP-100 14×14\n2× ADC 2 MS/s\nUSB-HS PHY',
           '#d5f5e3', fs=7)
     block(ax, XC - 5, 0, 10, 7.5, 'USB-C\n(edge)', '#e8daef')
-    block(ax, W - 18, 2.5, 15, 10, 'POWER\nVBUS → ferrite\n3V3_RF LDO (low noise)\n'
+    block(ax, W - 22, 7, 15, 9, 'POWER\nVBUS → ferrite\n3V3_RF LDO (low noise)\n'
           '3V3_D LDO', '#fadbd8', fs=6.3)
-    block(ax, XC + 9, 4, 8, 5, 'SWD\nTag-Connect', '#eaecee', fs=6)
+    block(ax, 26.5, 7.5, 6, 5, 'SWD\nTag-Connect', '#eaecee', fs=6)
     # signal paths (schematic arrows)
     ar = dict(arrowstyle='->', color='#f7f9f9', lw=0.9)
     ax.annotate('', (XC - 0.5, y_top), (cx - 0.5, cy - CHIP / 2), arrowprops=ar, zorder=6)
@@ -169,11 +169,11 @@ def main():
             ls='--', color='#f5b041', lw=0.9, zorder=6)
     ax.text(cx - 6.6, gy1 + 2.1, 'V_TUNE (pin 14) on L4', color='#f5b041',
             fontsize=6, zorder=6)
-    ax.annotate('', (24, 12), (XC - 9.5, y_top - 6), arrowprops=ar, zorder=6)
-    ax.plot([XC + 14, XC + 14, 24], [y_top - 9, 14.5, 14.5], ls=':', color='w', lw=0.9,
+    ax.annotate('', (25, 14), (XC - 9.5, y_top - 6), arrowprops=ar, zorder=6)
+    ax.plot([XC + 14, XC + 14, 25], [y_top - 9, 18.5, 18.5], ls=':', color='w', lw=0.9,
             zorder=6)
-    ax.text(25, 15.0, 'SPI', color='w', fontsize=6, zorder=6)
-    for hx, hy in [(3.5, H - 3.5), (W - 3.5, H - 3.5), (W - 3.5, 15.5), (27, 3.5)]:
+    ax.text(26, 19.0, 'SPI', color='w', fontsize=6, zorder=6)
+    for hx, hy in [(3.5, H - 3.5), (W - 3.5, H - 3.5), (W - 3.5, 3.5), (3.5, 3.5)]:
         ax.add_patch(Circle((hx, hy), 1.6, fc='#bdc3c7', ec='k', lw=0.5, zorder=4))
         ax.add_patch(Circle((hx, hy), 0.8, fc='#1f5e3a', ec='none', zorder=4.5))
 
@@ -205,24 +205,29 @@ def main():
     names = {1: 'VCC', 2: 'VEE', 3: 'RX', 4: 'VEE', 5: 'TX_ON', 6: 'IFQ', 7: 'IFI',
              8: 'DIV_OUT', 9: 'VCC_DIV', 10: 'VEE', 11: 'TX', 12: 'VEE', 13: 'R_TUNE',
              14: 'V_TUNE', 15: 'V_PTAT', 16: 'VCC_PTAT'}
-    off = [1.5 * P, 0.5 * P, -0.5 * P, -1.5 * P]
+    # TSNP-16-9: 5 pads on the RX and TX sides, 3 on the others (datasheet Fig. 3/5)
+    sp = 1.25 * P
+    pos = {}
+    for i in range(5):
+        pos[1 + i] = (0, (2 - i) * sp)          # west, top -> bottom
+        pos[9 + i] = (2, (i - 2) * sp)          # east, bottom -> top
+    for i in range(3):
+        pos[6 + i] = (1, (i - 1) * sp)          # south, left -> right
+        pos[14 + i] = (3, (1 - i) * sp)         # north, right -> left
     pin_xy = {}
-    for i in range(16):
-        p, side, k = i + 1, i // 4, i % 4
-        if side == 0:      # west, top -> bottom
-            xy, t, kw = (-S, off[k]), (-S + 0.25, off[k]), dict(ha='left', va='center')
-        elif side == 1:    # south, left -> right
-            xy, t, kw = (-off[k], -S), (-off[k], -S + 0.25), dict(ha='center', va='bottom',
-                                                                 rotation=90)
-        elif side == 2:    # east, bottom -> top
-            xy, t, kw = (S, -off[k]), (S - 0.25, -off[k]), dict(ha='right', va='center')
-        else:              # north, right -> left
-            xy, t, kw = (off[k], S), (off[k], S - 0.25), dict(ha='center', va='top',
-                                                             rotation=90)
-        pin_xy[p] = xy
-        hot = names[p] in ('RX', 'TX')
+    for p_, (side, o) in pos.items():
+        if side == 0:
+            xy, t, kw = (-S, o), (-S + 0.25, o), dict(ha='left', va='center')
+        elif side == 1:
+            xy, t, kw = (o, -S), (o, -S + 0.25), dict(ha='center', va='bottom', rotation=90)
+        elif side == 2:
+            xy, t, kw = (S, o), (S - 0.25, o), dict(ha='right', va='center')
+        else:
+            xy, t, kw = (o, S), (o, S - 0.25), dict(ha='center', va='top', rotation=90)
+        pin_xy[p_] = xy
+        hot = names[p_] in ('RX', 'TX')
         z.plot(*xy, 's', ms=5, color='#f1c40f' if hot else '#bbb', zorder=4)
-        z.text(*t, '%d %s' % (p, names[p]), fontsize=5.8, zorder=5,
+        z.text(*t, '%d %s' % (p_, names[p_]), fontsize=5.8, zorder=5,
                color='#f7dc6f' if hot else 'w', weight='bold' if hot else None, **kw)
     yr, yt = pin_xy[3][1], pin_xy[11][1]
     z.add_patch(Rectangle((-12.5, yr - 0.3), 12.5 - S, 0.6, fc='#f1c40f', ec='none', zorder=2))
@@ -238,15 +243,16 @@ def main():
            ha='center', va='top')
     z.text(-12.7, yr, 'Rx array\nZin≈40 Ω', fontsize=6.2, ha='right', va='center')
     z.text(12.7, yt, 'Tx array\nZin≈40 Ω', fontsize=6.2, ha='left', va='center')
-    z.text(0, -S - 0.6, 'south: IFQ · IFI · DIV_OUT → corridor → baseband & PLL\n'
-           'north: R_TUNE · V_TUNE · PTAT → loop filter end, via L4',
+    z.text(0, -S - 0.6, 'TSNP-16-9 2.4×2.4 mm, centre pad 1.5×1.5 (GND)\n'
+           'south: IFQ · IFI · DIV_OUT → corridor → baseband & PLL\n'
+           'north: V_TUNE · V_PTAT · VCC_PTAT → loop filter end, via L4',
            fontsize=6.5, ha='center', va='top')
     z.set_xlim(-16, 16)
-    z.set_ylim(-8.2, 5.6)
+    z.set_ylim(-9.0, 5.6)
     z.set_aspect('equal')
     z.axis('off')
     z.set_title('BGT24LTR11N16 zone, top view, not to scale\n'
-                '(pin sides from datasheet Table 8: RX west, TX east)',
+                '(datasheet Fig. 2/3: RX and TX centred on opposite 5-pad sides)',
                 fontsize=9.5)
 
     # ---------------------------------------------------------- stackup

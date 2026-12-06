@@ -15,7 +15,7 @@ drawn from the real `RingArray4x4` geometry, so the sketch follows the antenna d
 
 | Item | Proposal |
 |---|---|
-| Size | **76 × 68 mm**, 4 × M3 holes, single-sided assembly (all parts on L1) |
+| Size | **76 × 69 mm**, 4 × M3 holes in the corners, single-sided assembly (all parts on L1) |
 | Zones | RF/antenna row on top (76 × 38 mm), low-frequency zone below (76 × 30 mm) |
 | Arrays | Rx 4×4 · chip · Tx 4×4 on one horizontal line; phase centres 40 mm apart (3.2 λ) |
 | Edge gap | 14.4 mm = **1.16 λ** between the array edges (inside the 0.7–1.2 λ target) |
@@ -70,15 +70,22 @@ order impedance control (±10 %) and re-check the antenna feed with 35 µm coppe
 
 ## 3 · Chip placement and RF routing
 
-The BGT24LTR11N16 pinout (datasheet Table 8, counter-clockwise from pin 1) is exactly what
-the Tx | chip | Rx plan needs:
+The BGT24LTR11N16 package (TSNP-16-9, 2.4 × 2.4 mm, datasheet V1.33 Fig. 2/3/5) has
+**5 pads on two opposite sides and 3 on the other two**, plus a 1.5 × 1.5 mm centre pad.
+RX (pin 3) and TX (pin 11) sit in the middle of the two 5-pad sides, each between two VEE
+pins (a ground–signal–ground launch), so the Tx | chip | Rx plan needs no crossing:
 
 | Side | Pins | Goes to |
 |---|---|---|
-| West | 1 VCC · 2 VEE · **3 RX** · 4 VEE | Rx array |
-| South | 5 TX_ON · 6 IFQ · 7 IFI · 8 DIV_OUT | baseband and PLL, down the corridor |
-| East | 9 VCC_DIV · 10 VEE · **11 TX** · 12 VEE | Tx pad, Tx array |
-| North | 13 R_TUNE · 14 V_TUNE · 15 V_PTAT · 16 VCC_PTAT | loop-filter output (V_TUNE, via L4), 16 kΩ R_TUNE |
+| West (5) | 1 VCC · 2 VEE · **3 RX** · 4 VEE · 5 TX_ON | Rx array |
+| South (3) | 6 IFQ · 7 IFI · 8 DIV_OUT | baseband and PLL, down the corridor |
+| East (5) | 9 VCC_DIV · 10 VEE · **11 TX** · 12 VEE · 13 R_TUNE | Tx pad, Tx array |
+| North (3) | 14 V_TUNE · 15 V_PTAT · 16 VCC_PTAT | loop-filter output (V_TUNE, via L4) |
+
+Footprint (Fig. 5): 0.25 × 0.25 mm pads on a 2.1 mm grid, pitch 0.5 mm, centre pad
+1.5 × 1.5 mm (assumed GND, the datasheet does not name it), paste 1.3 × 1.2 mm on it.
+RX and TX are on the chip axis, so with the chip at the array-port height both RF lines are
+straight.
 
 * **Array orientation.** The array model has its input on the −y edge. The Tx array is
   rotated by −90° so the input faces the chip (west); the Rx array is the mirror image of the
@@ -117,14 +124,14 @@ with the via fences and the opposite CP hands. Two points to keep in mind:
 
 * **I/Q baseband** directly south of the chip, at the end of the corridor: IFI/IFQ are
   short, symmetric, and do not cross the arrays. 2 × ADA4807-2, 2 × TS5A23157, HPF/LPF.
-* **PLL** (ADF4159, LFCSP-24) south-east, next to DIV_OUT (pin 8 is the south-east corner
-  pin). DIV_OUT → RFIN is a short 50 Ω line at 1.5 GHz, with room for a buffer amp
+* **PLL** (ADF4159, LFCSP-24) south-east, next to DIV_OUT (pin 8 is the east end of the
+  south side). DIV_OUT → RFIN is a short 50 Ω line at 1.5 GHz, with room for a buffer amp
   footprint (O-3: DIV_OUT level vs RFIN sensitivity). The loop filter sits at the PLL; its
   last RC is placed next to pin 14 and V_TUNE runs up the corridor on L4 (under IN2/IN3, shielded from the RF). TCXO next to
   the PLL, away from the Rx side.
 * **Divider ratio.** DIV_OUT gives ÷16 only with **VCC_PTAT = 0 V** (datasheet Table 6;
   3.3 V gives ÷8192). V_PTAT stays unused because the PLL drives V_TUNE.
-* **MCU** south-west, under the Rx array but on the other side of the L2 ground and the
+* **MCU** (STM32F723VET6, LQFP-100) south-west, under the Rx array but on the other side of the L2 ground and the
   zone fence. ADC inputs come from the baseband, SPI to the PLL.
 * **USB-C** at the bottom edge, in the centre, with the HS pair kept short to the MCU.
 * **Power**: VBUS → ferrite → two LDOs, 3V3_RF (low noise, BGT24 + ADF4159 + TCXO) and
@@ -135,15 +142,24 @@ with the via fences and the opposite CP hands. Two points to keep in mind:
 | # | Decision | Proposal |
 |---|---|---|
 | L-1 | Array pitch / edge gap | 40 mm / 1.16 λ (best isolation in the target range). 0.8 λ would save ~4 mm in width. |
-| L-2 | Assembly | Single-sided, 76 × 68 mm. Double-sided (MCU and power under the Rx array) would give ~76 × 42 mm, but needs two reflow passes and a more costly assembly. |
+| L-2 | Assembly | Single-sided, 76 × 69 mm. Double-sided (MCU and power under the Rx array) would give ~76 × 42 mm, but needs two reflow passes and a more costly assembly. |
 | L-3 | Surface finish / mask | Immersion silver, or ENIG if the fab only offers that (the nickel adds loss at 24 GHz); no solder mask on the RF zone. |
 | L-4 | 50 Ω interface | Retune the array input to 50 Ω so that chip match and array can be verified separately. |
 | L-5 | Tx pad part | 0402 thin-film attenuator rated ≥ 26 GHz, or a printed resistive pad. |
-| L-6 | MCU package | The STM32F723 part number with the on-chip HS PHY decides the package (shown as LQFP-144). |
+| L-6 | MCU package | STM32F723VET6, LQFP-100 14 × 14 mm (all STM32F723 parts have the HS PHY; check pin-out in CubeMX). |
 | L-7 | Test access | A U.FL or test pad on DIV_OUT (1.5 GHz), to check the VCO with a cheap SDR/counter, since there is no VNA. |
 | L-8 | Fab | **Decided:** Multi-CB 4L-H01. |
 
-## 6 · Next steps
+## 6 · KiCad project
+
+`hardware/kicad/generate_kicad.py` writes the KiCad project from these numbers:
+`udoppler-radar.kicad_pro` (design rules, net classes RF50 / USB_HS / Power),
+`udoppler-radar.kicad_pcb` (outline, 4L-H01 stackup, GND planes on IN2 and IN3, antenna
+keep-out rule areas, all footprints placed), `udoppler-radar.kicad_dru` (RF width and gap
+rules) and the project library `udoppler.pretty` (BGT24LTR11N16, Tx/Rx antenna black boxes).
+There is no schematic yet: footprints carry no nets except GND on the mounting holes.
+
+## 7 · Next steps
 
 1. Agree L-1 … L-8.
 2. Export the arrays from the Python model straight to KiCad footprints (`.kicad_mod`
