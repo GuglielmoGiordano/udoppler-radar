@@ -15,7 +15,7 @@ drawn from the real `RingArray4x4` geometry, so the sketch follows the antenna d
 
 | Item | Proposal |
 |---|---|
-| Size | **76 × 69 mm**, 4 × M3 holes in the corners, single-sided assembly (all parts on L1) |
+| Size | **76 × 72 mm**, 4 × M3 holes in the corners, single-sided assembly (all parts on L1) |
 | Zones | RF/antenna row on top (76 × 38 mm), low-frequency zone below (76 × 30 mm) |
 | Arrays | Rx 4×4 · chip · Tx 4×4 on one horizontal line; phase centres 40 mm apart (3.2 λ) |
 | Edge gap | 14.4 mm = **1.16 λ** between the array edges (inside the 0.7–1.2 λ target) |
@@ -142,7 +142,7 @@ with the via fences and the opposite CP hands. Two points to keep in mind:
 | # | Decision | Proposal |
 |---|---|---|
 | L-1 | Array pitch / edge gap | 40 mm / 1.16 λ (best isolation in the target range). 0.8 λ would save ~4 mm in width. |
-| L-2 | Assembly | Single-sided, 76 × 69 mm. Double-sided (MCU and power under the Rx array) would give ~76 × 42 mm, but needs two reflow passes and a more costly assembly. |
+| L-2 | Assembly | Single-sided, 76 × 72 mm. Double-sided (MCU and power under the Rx array) would give ~76 × 42 mm, but needs two reflow passes and a more costly assembly. |
 | L-3 | Surface finish / mask | Immersion silver, or ENIG if the fab only offers that (the nickel adds loss at 24 GHz); no solder mask on the RF zone. |
 | L-4 | 50 Ω interface | Retune the array input to 50 Ω so that chip match and array can be verified separately. |
 | L-5 | Tx pad part | 0402 thin-film attenuator rated ≥ 26 GHz, or a printed resistive pad. |

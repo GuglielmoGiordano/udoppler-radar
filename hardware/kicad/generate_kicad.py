@@ -28,7 +28,8 @@ HERE = Path(__file__).resolve().parent
 NAME = 'udoppler-radar'
 
 # ---------------------------------------------------------------- board geometry (mm)
-W, H = 76.0, 69.0                  # board outline
+W, H = 76.0, 72.0                  # board outline (top margin keeps the M3 screws ~8 mm
+                                   # from the outer patches)
 FR4_ZONE_H = 30.0                  # low-frequency zone height
 ARRAY_PITCH = 40.0                 # Tx centre - Rx centre
 Y_RF = 48.0                        # array centre line
@@ -95,8 +96,10 @@ def bgt_footprint():
     s += '\t(attr smd)\n'
     for n, (x, y) in bgt_pads().items():
         s += ('\t(pad "%d" smd rect (at %g %g) (size %g %g) '
-              '(layers "F.Cu" "F.Mask" "F.Paste") (pinfunction "%s"))\n'
+              '(layers "F.Cu" "F.Mask") (pinfunction "%s"))\n'
               % (n, x, y, BGT['pad'], BGT['pad'], BGT_PIN[n]))
+        s += ('\t(pad "" smd circle (at %g %g) (size %g %g) (layers "F.Paste"))\n'
+              % (x, y, BGT['pad'], BGT['pad']))          # Fig. 5: round 0.25 apertures
     s += ('\t(pad "17" smd rect (at 0 0) (size %g %g) (layers "F.Cu" "F.Mask") '
           '(pinfunction "EP_GND"))\n' % (BGT['ep'], BGT['ep']))
     s += ('\t(pad "" smd roundrect (at 0 0) (size %g %g) (layers "F.Paste") '
@@ -157,6 +160,26 @@ def antenna_footprint(which):
     return s
 
 
+def att_footprint():
+    """Placeholder for the 3.5 dB Tx pad: a 1 x 1 mm thin-film chip attenuator with
+    IN / OUT on the line axis and two GND pads (typical of >= 26 GHz parts). Replace with
+    the land pattern of the chosen part (open decision L-5)."""
+    s = ('(footprint "ATT_4pad_1x1mm_PLACEHOLDER"\n\t(version 20260206)\n'
+         '\t(generator "udoppler_generate_kicad")\n\t(layer "F.Cu")\n'
+         '\t(descr "PLACEHOLDER thin-film chip attenuator 1x1 mm, IN-GND-OUT-GND. '
+         'Replace with the chosen part (L-5).")\n\t(tags "attenuator RF")\n')
+    s += fp_text_props('REF**', 'ATT', (0, -1.3), (0, 1.3), 0.4)
+    s += rect_lines(-0.5, -0.5, 0.5, 0.5, 'F.Fab', 0.05)
+    s += rect_lines(-0.8, -0.8, 0.8, 0.8, 'F.CrtYd', 0.05)
+    s += '\t(attr smd)\n'
+    for n, x, y, sx, sy, fn in (('1', -0.375, 0, 0.25, 0.3, 'IN'), ('3', 0.375, 0, 0.25, 0.3, 'OUT'),
+                                ('2', 0, 0.375, 0.6, 0.25, 'GND'), ('4', 0, -0.375, 0.6, 0.25, 'GND')):
+        s += ('\t(pad "%s" smd rect (at %g %g) (size %g %g) (layers "F.Cu" "F.Mask" "F.Paste") '
+              '(pinfunction "%s"))\n' % (n, x, y, sx, sy, fn))
+    s += '\t(embedded_fonts no)\n)\n'
+    return s
+
+
 # ---------------------------------------------------------------- footprint embedding
 def lib_of(name):
     for pre, lib in STD_LIB.items():
@@ -166,7 +189,7 @@ def lib_of(name):
 
 
 def load_fp(name):
-    if name.startswith(('BGT24', 'ANT_4x4')):
+    if name.startswith(('BGT24', 'ANT_4x4', 'ATT_')):
         return (HERE / 'udoppler.pretty' / (name + '.kicad_mod')).read_text(), 'udoppler'
     return (HERE / 'fp_cache' / (name + '.kicad_mod')).read_text(), lib_of(name)
 
@@ -191,14 +214,16 @@ def place(name, ref, value, x, y, nets=None):
     return '\n'.join('\t' + l for l in txt.rstrip().split('\n')) + '\n'
 
 
-NETS = {'GND': 1}
+NETS = {'GND': 1, 'VBUS': 2}
+USB_NETS = {'A1': 'GND', 'B12': 'GND', 'A12': 'GND', 'B1': 'GND', 'SH': 'GND',
+            'A4': 'VBUS', 'B9': 'VBUS', 'B4': 'VBUS', 'A9': 'VBUS'}
 
 # ref, footprint, value, x, y   (floorplan frame, mm) -- see hardware/floorplan.md
 PARTS = [
     ('ANT1', 'ANT_4x4_RX_BLACKBOX', 'ANT Rx 4x4', *RX_C),
     ('ANT2', 'ANT_4x4_TX_BLACKBOX', 'ANT Tx 4x4', *TX_C),
     ('U1', 'BGT24LTR11N16_TSNP-16-9', 'BGT24LTR11N16', *CHIP_C),
-    ('AT1', 'R_0402_1005Metric', 'ATT 3.5dB (thin film, >=26 GHz)', CHIP_C[0] + 3.6, CHIP_C[1]),
+    ('AT1', 'ATT_4pad_1x1mm_PLACEHOLDER', 'ATT 3.5dB (part TBD)', CHIP_C[0] + 3.8, CHIP_C[1]),
     # PLL
     ('U2', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'ADF4159 (LFCSP-24, verify EP)', 52.0, 22.5),
     ('Y1', 'Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'TCXO 50MHz', 62.5, 24.5),
@@ -308,9 +333,12 @@ def gnd_plane(layer, name):
             '(polygon (pts %s)))\n' % (layer, uid(), name, poly(pts)))
 
 
-def keepout(name, cx, cy, half, layers):
-    pts = [(cx - half, cy - half), (cx + half, cy - half), (cx + half, cy + half),
-           (cx - half, cy + half)]
+def keepout(name, cx, cy, half, layers, port_side=0):
+    """Antenna rule area; on the port side (-1 west / +1 east) it stops at 13.3 mm so the
+    port pad and the feed track to it stay outside."""
+    x0 = cx - (13.3 if port_side < 0 else half)
+    x1 = cx + (13.3 if port_side > 0 else half)
+    pts = [(x0, cy - half), (x1, cy - half), (x1, cy + half), (x0, cy + half)]
     lay = ' '.join('"%s"' % l for l in layers)
     return ('\t(zone (net 0) (net_name "") (layers %s) (uuid "%s") (name "%s") '
             '(hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) '
@@ -330,19 +358,19 @@ def board():
          'port); BGT24 footprint to verify"))\n')
     s += LAYERS
     s += '\t(setup\n' + stackup() + (
-        '\t\t(pad_to_mask_clearance 0)\n\t\t(allow_soldermask_bridges_in_footprints no)\n'
+        '\t\t(pad_to_mask_clearance 0.05)\n\t\t(allow_soldermask_bridges_in_footprints no)\n'
         '\t\t(tenting (front yes) (back yes))\n\t\t(aux_axis_origin %g %g)\n\t)\n'
         % k(0, 0))
-    s += '\t(net 0 "")\n\t(net 1 "GND")\n'
+    s += '\t(net 0 "")\n\t(net 1 "GND")\n\t(net 2 "VBUS")\n'
     for ref, fp, val, x, y in PARTS:
-        nets = {'1': 'GND'} if ref.startswith('H') else None
+        nets = {'1': 'GND'} if ref.startswith('H') else (USB_NETS if ref == 'J1' else None)
         s += place(fp, ref, val, x, y, nets)
     # outline, zones, keep-outs
     s += gr_rect(0, 0, W, H, 'Edge.Cuts', 0.1)
     s += gnd_plane('In1.Cu', 'IN2_GND')
     s += gnd_plane('In2.Cu', 'IN3_GND')
-    for nm, c in (('KEEPOUT_ANT_RX', RX_C), ('KEEPOUT_ANT_TX', TX_C)):
-        s += keepout(nm, c[0], c[1], ANT_HALF, ['F.Cu', 'B.Cu'])
+    for nm, c, side in (('KEEPOUT_ANT_RX', RX_C, +1), ('KEEPOUT_ANT_TX', TX_C, -1)):
+        s += keepout(nm, c[0], c[1], ANT_HALF, ['F.Cu', 'B.Cu'], side)
     # zone documentation (Dwgs.User / Cmts.User)
     s += gr_line(0, FR4_ZONE_H, W, FR4_ZONE_H, 'Dwgs.User', 0.2, dash=True)
     cx0, cx1 = RX_C[0] + ANT_HALF, TX_C[0] - ANT_HALF
@@ -421,6 +449,11 @@ DRU = '''(version 1)
     (condition "A.NetClass == 'RF50' && B.Net == 'GND'")
     (constraint clearance (min 0.17mm) (opt 0.185mm)))
 
+# GCT USB4105 standard footprint: signal pads sit 0.194 mm from the peg holes.
+(rule "USB-C pegs"
+    (condition "A.memberOfFootprint('J1')")
+    (constraint hole_clearance (min 0.19mm)))
+
 # Nothing but the antennas inside the antenna areas (rule areas KEEPOUT_ANT_*).
 (rule "no parts in antenna areas"
     (condition "A.Type == 'Footprint' && !(A.Reference == 'ANT*') && A.intersectsArea('KEEPOUT_ANT_*')")
@@ -437,6 +470,7 @@ FP_LIB_TABLE = '''(fp_lib_table
 def main():
     (HERE / 'udoppler.pretty').mkdir(exist_ok=True)
     (HERE / 'udoppler.pretty' / 'BGT24LTR11N16_TSNP-16-9.kicad_mod').write_text(bgt_footprint())
+    (HERE / 'udoppler.pretty' / 'ATT_4pad_1x1mm_PLACEHOLDER.kicad_mod').write_text(att_footprint())
     for w in ('TX', 'RX'):
         (HERE / 'udoppler.pretty' / ('ANT_4x4_%s_BLACKBOX.kicad_mod' % w)).write_text(
             antenna_footprint(w))

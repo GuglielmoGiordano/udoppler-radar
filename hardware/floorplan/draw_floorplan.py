@@ -39,7 +39,7 @@ IN_PT = np.asarray(arr.input_point)          # (-0.67, -13.80) in the array fram
 
 W = ARRAY_PITCH + 2 * HALF + 2 * EDGE_MARGIN
 Y_RF = 48.0                                 # y of array centres (= KiCad board)
-H = 69.0                                    # board height (= KiCad board)
+H = 72.0                                    # board height (= KiCad board)
 XC = W / 2
 TX_C = np.array([XC + ARRAY_PITCH / 2, Y_RF])
 RX_C = np.array([XC - ARRAY_PITCH / 2, Y_RF])

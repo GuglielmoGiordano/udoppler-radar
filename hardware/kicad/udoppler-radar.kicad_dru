@@ -13,6 +13,11 @@
     (condition "A.NetClass == 'RF50' && B.Net == 'GND'")
     (constraint clearance (min 0.17mm) (opt 0.185mm)))
 
+# GCT USB4105 standard footprint: signal pads sit 0.194 mm from the peg holes.
+(rule "USB-C pegs"
+    (condition "A.memberOfFootprint('J1')")
+    (constraint hole_clearance (min 0.19mm)))
+
 # Nothing but the antennas inside the antenna areas (rule areas KEEPOUT_ANT_*).
 (rule "no parts in antenna areas"
     (condition "A.Type == 'Footprint' && !(A.Reference == 'ANT*') && A.intersectsArea('KEEPOUT_ANT_*')")
