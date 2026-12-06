@@ -122,8 +122,44 @@ straight.
 
 Fab notes: the centre-pad vias are via-in-pad, ask Multi-CB to plug or tent them. The 0.175 mm
 gap between pins 3/11 and the centre pad comes from the datasheet footprint (pad 17 = 1.5 mm).
-The other 12 pads of U1 (supply, IF, DIV_OUT, TX_ON, tuning) are not routed yet; their escape
-routes must leave room between the first fence vias and the corner pads.
+
+### All other U1 pins, PLL and power (KiCad, no schematic yet: nets are assigned in the script)
+
+| U1 pin | Connection |
+|---|---|
+| 1 VCC, 9 VCC_DIV | `3V3_RF`, 1 µF each (C1 north, C2 south), fed from an L4 trunk |
+| 2, 4, 10, 12 VEE | short grounded stubs (0.25 mm, ≈ 0.9 mm) to a via, beside the RX and TX pins: the **compensation stubs** of UG133248 §3.4. Length is a starting value, to tune by simulation |
+| 5 TX_ON | to test point TP3 (MCU GPIO in the next step); internal pull-up keeps TX on |
+| 6 IFQ, 7 IFI | straight south on L1 to test points TP2 / TP1 (the baseband input comes with the schematic) |
+| 8 DIV_OUT | 50 Ω microstrip 0.35 mm, 0.25 mm at the pad, 100 pF to ADF4159 RFINA (pin 5), 100 pF on RFINB |
+| 13 R_TUNE | 16 kΩ to GND (value from the datasheet test condition, verify) |
+| 14 V_TUNE | from the ADF4159 loop filter, through an L4 lane east of the chip |
+| 15 V_PTAT | not connected (VCC_PTAT = 0 V) |
+| 16 VCC_PTAT | 0 Ω to GND: divider ratio 16 (DIV_OUT ≈ 1.5 GHz) |
+
+**Crossing the RF lines.** The two GCPWs split the corridor into a north and a south half, so
+everything that has to cross goes on L4 (B.Cu), screened from L1 by the IN2 ground plane:
+the `3V3_RF` trunk (west lane, 3.7 mm from the chip axis) and V_TUNE (east lane, 4.2 mm).
+The via fence is interrupted there (gaps of 1.6 mm east, 2.4 mm west, < λg/2).
+
+**PLL (U2 ADF4159).** DIV_OUT → RFIN, CP → third-order passive loop filter (C21, R21+C22,
+R22+C23, values **TBD, ADIsimPLL**) → V_TUNE, RSET 5.1 kΩ, REFIN from the TCXO Y1 through
+100 pF, supplies AVDD/VP/DVDD/SDVDD on `3V3_RF` (digital pins on the RF rail for now).
+SPI, CE, MUXOUT, TXDATA have nets but no tracks until the MCU is connected.
+
+**Power.** USB-C VBUS → ferrite FB1 → two LDOs on L4 (U8 `3V3_RF`, U9 `3V3_D`), each with
+1 µF in and out, 10 µF bulk. `3V3_RF` feeds U1, U2, Y1 over a 0.4 mm L4 trunk. USB CC
+resistors, D± and the MCU supply come with the MCU / schematic step.
+
+**Ground.** GND pour on L1 over the whole low-frequency strip and the corridor, 78 stitching
+vias on a 4 mm grid where there is room.
+
+DRC (KiCad 10.99, refill zones): 0 errors, 0 unconnected; only silkscreen warnings and the
+J2 library mismatch.
+
+Open points on this part: DIV_OUT level (−14 dBm typ. into 50 Ω, 60 mVpp min) against the
+ADF4159 RFIN sensitivity at 1.5 GHz (O-3); the compensation stub length; the ADF4159 centre
+pad (2.7 mm in the KiCad footprint, ≈ 2.1 mm in the datasheet drawing); loop filter values.
 
 ### Tx–Rx isolation
 
@@ -185,7 +221,7 @@ prototype); the strip is only 24 mm high.
 `udoppler-radar.kicad_pcb` (outline, 4L-H01 stackup, GND planes on IN2 and IN3, antenna
 keep-out rule areas, all 20 footprints placed on L1 or L4), `udoppler-radar.kicad_dru` (RF width and gap
 rules) and the project library `udoppler.pretty` (BGT24LTR11N16, Tx/Rx antenna black boxes).
-There is no schematic yet: footprints carry no nets except GND on the mounting holes.
+There is no schematic yet: nets are assigned by the script (`PART_NETS`), and the U1, PLL and power connections are routed as described in section 3.
 
 ## 7 · Next steps
 

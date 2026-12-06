@@ -294,7 +294,8 @@ EXTRA_PARTS = [
     ('R3', R04, '0R (VCC_PTAT = 0 V: DIV/16)', *c(-0.5, 2.9), 'F', 90),
     ('R1', R04, '16k (R_TUNE, verify)', *c(1.05, 2.9), 'F', 90),
     ('C2', C04, '1uF', *c(1.9, -2.9), 'F', 90),
-    ('TP1', 'TestPoint_Pad_D1.0mm', 'IFI', *c(-1.0, -16.17), 'F', 0),
+    ('TP1', 'TestPoint_Pad_D1.0mm', 'IFI', *c(-1.0, -18.0), 'F', 0),
+    ('TP3', 'TestPoint_Pad_D1.0mm', 'TX_ON', *c(-1.6, -6.2), 'F', 0),
     ('TP2', 'TestPoint_Pad_D1.0mm', 'IFQ', *c(-2.8, -16.17), 'F', 0),
     # PLL (U2 at 59.2, 16.5)
     ('C6', C04, '100pF', 54.9, 15.75, 'F', 0),
@@ -341,7 +342,7 @@ PART_NETS = {
     'R24': {'1': 'RSET', '2': 'GND'},
     'C21': {'1': 'CP', '2': 'GND'}, 'R21': {'1': 'CP', '2': 'LF_Z'}, 'C22': {'1': 'LF_Z', '2': 'GND'},
     'R22': {'2': 'CP', '1': 'V_TUNE'}, 'C23': {'1': 'V_TUNE', '2': 'GND'},
-    'TP1': {'1': 'IFI'}, 'TP2': {'1': 'IFQ'}, 'C20': {'2': 'VBUS_F', '1': 'GND'}, 'C30': {'2': 'VBUS_F', '1': 'GND'},
+    'TP1': {'1': 'IFI'}, 'TP3': {'1': 'TX_ON'}, 'TP2': {'1': 'IFQ'}, 'C20': {'2': 'VBUS_F', '1': 'GND'}, 'C30': {'2': 'VBUS_F', '1': 'GND'},
     'C31': {'1': '3V3_RF', '2': 'GND'}, 'C32': {'2': 'VBUS_F', '1': 'GND'},
     'C33': {'1': '3V3_D', '2': 'GND'},
     'ANT1': {'1': 'RF_RX'},
@@ -576,8 +577,7 @@ def electrical():
     o += trk('V_TUNE', B, [c(0.5, 1.75), c(4.2, 1.75), (CX + 4.2, 21.4), (54.72, 21.4)])
     o += vi((54.72, 21.4), 'V_TUNE')
     # --- TX_ON stub (to the MCU in the next step), IF lines to test points ---------------
-    o += trk('TX_ON', F, [P('U1', 5), c(-1.6, -1.55), c(-1.6, -5.0)]) + vi(c(-1.6, -5.0), 'TX_ON')
-    o += trk('TX_ON', B, [c(-1.6, -5.0), c(-1.6, -9.0)])
+    o += trk('TX_ON', F, [P('U1', 5), c(-1.6, -1.55), P('TP3', 1)])
     o += trk('GND', B, [(42.88, 6.78), P('J1', 'A12')], 0.3)         # J1 shield pegs -> GND
     o += trk('GND', B, [(51.52, 6.78), P('J1', 'A1')], 0.3)
     o += trk('IFQ', F, [P('U1', 6), c(-0.5, -10.0), c(-2.8, -12.3), P('TP2', 1)])
