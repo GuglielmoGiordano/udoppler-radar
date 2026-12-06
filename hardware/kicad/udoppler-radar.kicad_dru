@@ -1,0 +1,19 @@
+(version 1)
+# Custom DRC rules for the radar board (KiCad custom rules syntax).
+
+# 24 GHz lines on L1: width fixed by the 4L-H01 stackup (Multi-CB table, 35 um Cu).
+(rule "RF50 width"
+    (layer "F.Cu")
+    (condition "A.NetClass == 'RF50'")
+    (constraint track_width (min 0.33mm) (opt 0.35mm) (max 0.37mm)))
+
+# GCPW: coplanar gap to the ground pour along the 24 GHz lines.
+(rule "RF50 gap to GND"
+    (layer "F.Cu")
+    (condition "A.NetClass == 'RF50' && B.Net == 'GND'")
+    (constraint clearance (min 0.17mm) (opt 0.185mm)))
+
+# Nothing but the antennas inside the antenna areas (rule areas KEEPOUT_ANT_*).
+(rule "no parts in antenna areas"
+    (condition "A.Type == 'Footprint' && !(A.Reference == 'ANT*') && A.intersectsArea('KEEPOUT_ANT_*')")
+    (constraint disallow footprint))
