@@ -18,6 +18,11 @@
     (condition "A.memberOfFootprint('J1')")
     (constraint hole_clearance (min 0.19mm)))
 
+# Placeholder attenuator: 0.10 mm pad-to-pad (Multi-CB standard 100/100 um).
+(rule "attenuator AT1"
+    (condition "A.memberOfFootprint('AT1')")
+    (constraint clearance (min 0.1mm)))
+
 # Nothing but the antennas inside the antenna areas (rule areas KEEPOUT_ANT_*).
 (rule "no parts in antenna areas"
     (condition "A.Type == 'Footprint' && !(A.Reference == 'ANT*') && A.intersectsArea('KEEPOUT_ANT_*')")
