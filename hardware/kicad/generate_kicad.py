@@ -28,11 +28,11 @@ HERE = Path(__file__).resolve().parent
 NAME = 'udoppler-radar'
 
 # ---------------------------------------------------------------- board geometry (mm)
-W, H = 76.0, 72.0                  # board outline (top margin keeps the M3 screws ~8 mm
+W, H = 76.0, 66.0                  # board outline (top margin keeps the M3 screws ~8 mm
                                    # from the outer patches)
-FR4_ZONE_H = 30.0                  # low-frequency zone height
+LF_H = 24.0                        # height of the low-frequency strip (analog + all digital)
 ARRAY_PITCH = 40.0                 # Tx centre - Rx centre
-Y_RF = 48.0                        # array centre line
+Y_RF = 42.0                        # array centre line
 RX_C, TX_C = (W / 2 - ARRAY_PITCH / 2, Y_RF), (W / 2 + ARRAY_PITCH / 2, Y_RF)
 PORT = (13.804, 0.670)             # array input relative to array centre (RingArray4x4 v2,
                                    # Tx rotated -90 deg, Rx mirrored): Tx at (-13.8,+0.67)
@@ -194,16 +194,40 @@ def load_fp(name):
     return (HERE / 'fp_cache' / (name + '.kicad_mod')).read_text(), lib_of(name)
 
 
-def place(name, ref, value, x, y, nets=None):
-    """Embed a library footprint at floorplan position (x, y), rotation 0."""
+SWAP = re.compile(r'"F\.(Cu|Mask|Paste|SilkS|Fab|CrtYd|Adhes)"')
+COORD = re.compile(r'\((at|start|end|center|mid|xy) (-?[\d.]+) (-?[\d.]+)(?: (-?[\d.]+))?\)')
+
+
+def flip_to_bottom(txt):
+    """Library footprint (top side) -> the same footprint placed on the bottom side.
+    KiCad flips about the Y axis: x -> -x, angles negate, F.* layers -> B.*, text mirrored."""
+    def mir(m):
+        key, x, y, a = m.group(1), float(m.group(2)), float(m.group(3)), m.group(4)
+        out = '(%s %g %g' % (key, -x + 0.0, y)
+        if a is not None:
+            out += ' %g' % (-float(a) + 0.0)
+        return out + ')'
+    txt = COORD.sub(mir, txt)
+    txt = SWAP.sub(lambda m: '"B.%s"' % m.group(1), txt)
+    txt = re.sub(r'(\(effects\s*\(font(?:\s*\([^()]*\))+\s*\))(\s*\))',
+                 r'\1 (justify mirror)\2', txt)
+    return txt
+
+
+def place(name, ref, value, x, y, nets=None, side='F'):
+    """Embed a library footprint at floorplan position (x, y), rotation 0, on the top (F)
+    or bottom (B) side."""
     txt, lib = load_fp(name)
+    if side == 'B':
+        txt = flip_to_bottom(txt)
     X, Y = k(x, y)
     txt = re.sub(r'^\(footprint "([^"]+)"', '(footprint "%s:\\1"' % lib, txt, count=1)
     txt = re.sub(r'\n\s*\(version \d+\)', '', txt, count=1)
     txt = re.sub(r'\n\s*\(generator "[^"]*"\)', '', txt, count=1)
     txt = re.sub(r'\n\s*\(generator_version "[^"]*"\)', '', txt, count=1)
-    txt = txt.replace('(layer "F.Cu")', '(layer "F.Cu")\n\t(uuid "%s")\n\t(at %g %g)'
-                      % (uid(), X, Y), 1)
+    lay = 'B.Cu' if side == 'B' else 'F.Cu'
+    txt = txt.replace('(layer "%s")' % lay, '(layer "%s")\n\t(uuid "%s")\n\t(at %g %g)'
+                      % (lay, uid(), X, Y), 1)
     txt = re.sub(r'\(property "Reference" "[^"]*"', '(property "Reference" "%s"' % ref, txt,
                  count=1)
     txt = re.sub(r'\(property "Value" "[^"]*"', '(property "Value" "%s"' % value, txt, count=1)
@@ -219,33 +243,31 @@ USB_NETS = {'A1': 'GND', 'B12': 'GND', 'A12': 'GND', 'B1': 'GND', 'SH': 'GND',
             'A4': 'VBUS', 'B9': 'VBUS', 'B4': 'VBUS', 'A9': 'VBUS'}
 
 # ref, footprint, value, x, y   (floorplan frame, mm) -- see hardware/floorplan.md
-PARTS = [
-    ('ANT1', 'ANT_4x4_RX_BLACKBOX', 'ANT Rx 4x4', *RX_C),
-    ('ANT2', 'ANT_4x4_TX_BLACKBOX', 'ANT Tx 4x4', *TX_C),
-    ('U1', 'BGT24LTR11N16_TSNP-16-9', 'BGT24LTR11N16', *CHIP_C),
-    ('AT1', 'ATT_4pad_1x1mm_PLACEHOLDER', 'ATT 3.5dB (part TBD)', CHIP_C[0] + 3.8, CHIP_C[1]),
-    # PLL
-    ('U2', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'ADF4159 (LFCSP-24, verify EP)', 52.0, 22.5),
-    ('Y1', 'Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'TCXO 50MHz', 62.5, 24.5),
-    # baseband I/Q
-    ('U3', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (I)', 34.0, 22.5),
-    ('U4', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (Q)', 42.0, 22.5),
-    ('U5', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (I)', 34.0, 16.5),
-    ('U6', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (Q)', 42.0, 16.5),
-    # MCU
-    ('U7', 'LQFP-100_14x14mm_P0.5mm', 'STM32F723VET6', 16.0, 15.0),
-    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', 'HSE crystal', 27.0, 22.5),
-    ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 29.0, 10.0),
-    # USB + power
-    ('J1', 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'USB-C', W / 2, 3.675),
-    ('FB1', 'L_0603_1608Metric', 'Ferrite VBUS', 49.0, 5.0),
-    ('U8', 'SOT-23-5', 'TLV75733P 3V3_RF', 58.0, 8.0),
-    ('U9', 'SOT-23-5', 'TLV75733P 3V3_D', 64.0, 8.0),
-    # mounting
-    ('H1', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', 3.5, 3.5),
-    ('H2', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', W - 3.5, 3.5),
-    ('H3', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', 3.5, H - 3.5),
-    ('H4', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', W - 3.5, H - 3.5),
+PARTS = [   # ref, footprint, value, x, y, side
+    ('ANT1', 'ANT_4x4_RX_BLACKBOX', 'ANT Rx 4x4', *RX_C, 'F'),
+    ('ANT2', 'ANT_4x4_TX_BLACKBOX', 'ANT Tx 4x4', *TX_C, 'F'),
+    ('U1', 'BGT24LTR11N16_TSNP-16-9', 'BGT24LTR11N16', *CHIP_C, 'F'),
+    ('AT1', 'ATT_4pad_1x1mm_PLACEHOLDER', 'ATT 3.5dB (part TBD)', CHIP_C[0] + 3.8, CHIP_C[1], 'F'),
+    # --- top face (L1), analog / RF strip: PLL, TCXO, baseband
+    ('U2', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'ADF4159 (LFCSP-24, verify EP)', 52.0, 16.5, 'F'),
+    ('Y1', 'Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'TCXO 50MHz', 63.0, 18.5, 'F'),
+    ('U3', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (I)', 34.0, 16.5, 'F'),
+    ('U4', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (Q)', 42.0, 16.5, 'F'),
+    ('U5', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (I)', 34.0, 10.5, 'F'),
+    ('U6', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (Q)', 42.0, 10.5, 'F'),
+    # --- bottom face (L4), everything digital: MCU, USB, power (nothing under the arrays)
+    ('U7', 'LQFP-100_14x14mm_P0.5mm', 'STM32F723VET6', 18.0, 12.0, 'B'),
+    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', 'HSE crystal', 29.0, 8.0, 'B'),
+    ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 30.0, 16.5, 'B'),
+    ('J1', 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'USB-C', W / 2 + 2.0, 3.675, 'B'),
+    ('FB1', 'L_0603_1608Metric', 'Ferrite VBUS', 49.0, 6.0, 'B'),
+    ('U8', 'SOT-23-5', 'TLV75733P 3V3_RF', 56.0, 9.0, 'B'),
+    ('U9', 'SOT-23-5', 'TLV75733P 3V3_D', 63.0, 9.0, 'B'),
+    # --- mounting (through hole)
+    ('H1', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', 3.5, 3.5, 'F'),
+    ('H2', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', W - 3.5, 3.5, 'F'),
+    ('H3', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', 3.5, H - 3.5, 'F'),
+    ('H4', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', W - 3.5, H - 3.5, 'F'),
 ]
 
 
@@ -362,9 +384,9 @@ def board():
         '\t\t(tenting (front yes) (back yes))\n\t\t(aux_axis_origin %g %g)\n\t)\n'
         % k(0, 0))
     s += '\t(net 0 "")\n\t(net 1 "GND")\n\t(net 2 "VBUS")\n'
-    for ref, fp, val, x, y in PARTS:
+    for ref, fp, val, x, y, side in PARTS:
         nets = {'1': 'GND'} if ref.startswith('H') else (USB_NETS if ref == 'J1' else None)
-        s += place(fp, ref, val, x, y, nets)
+        s += place(fp, ref, val, x, y, nets, side)
     # outline, zones, keep-outs
     s += gr_rect(0, 0, W, H, 'Edge.Cuts', 0.1)
     s += gnd_plane('In1.Cu', 'IN2_GND')
@@ -372,12 +394,12 @@ def board():
     for nm, c, side in (('KEEPOUT_ANT_RX', RX_C, +1), ('KEEPOUT_ANT_TX', TX_C, -1)):
         s += keepout(nm, c[0], c[1], ANT_HALF, ['F.Cu', 'B.Cu'], side)
     # zone documentation (Dwgs.User / Cmts.User)
-    s += gr_line(0, FR4_ZONE_H, W, FR4_ZONE_H, 'Dwgs.User', 0.2, dash=True)
+    s += gr_line(0, LF_H, W, LF_H, 'Dwgs.User', 0.2, dash=True)
     cx0, cx1 = RX_C[0] + ANT_HALF, TX_C[0] - ANT_HALF
-    s += gr_rect(cx0 + 0.6, FR4_ZONE_H + 0.5, cx1 - 0.6, H - 1.0, 'Dwgs.User', 0.1)
+    s += gr_rect(cx0 + 0.6, LF_H + 0.5, cx1 - 0.6, H - 1.0, 'Dwgs.User', 0.1)
     s += gr_text('SERVICE CORRIDOR', W / 2, H - 3.0, 'Dwgs.User', 0.8)
-    s += gr_text('RF / ANTENNA ZONE', 12, FR4_ZONE_H + 1.5, 'Dwgs.User', 1.0)
-    s += gr_text('LOW-FREQUENCY ZONE', 12, FR4_ZONE_H - 1.5, 'Dwgs.User', 1.0)
+    s += gr_text('RF / ANTENNA ZONE', 12, LF_H + 1.5, 'Dwgs.User', 1.0)
+    s += gr_text('LOW-FREQUENCY STRIP: top = analog, bottom (L4) = all digital', 12, LF_H - 1.5, 'Dwgs.User', 1.0)
     notes = ['FAB NOTES (v0)',
              'Multi-CB 4L-H01 hybrid, 1.55 mm, symmetric:',
              'L1 Cu 18+plating 35um | RO4350B 168um | IN2 GND 18um | PP 1080+2116 200um',

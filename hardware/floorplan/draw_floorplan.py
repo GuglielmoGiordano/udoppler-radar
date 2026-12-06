@@ -29,7 +29,7 @@ LAM0 = 299.792458 / 24.125                  # free-space wavelength, 12.43 mm
 ARRAY_PITCH = 40.0                          # Tx-centre to Rx-centre distance
 EDGE_MARGIN = 5.2                           # ground margin array edge -> board edge (side)
 TOP_MARGIN = 7.0                            # room for mounting holes above the arrays
-FR4_ZONE_H = 30.0                           # height of the low-frequency zone
+LF_H = 24.0                                 # height of the low-frequency strip
 CHIP = 2.5                                  # TSNP-16 body (check package drawing)
 
 arr = RingArray4x4(L=3.108).build()         # v2 = full-wave run 2026-12-06
@@ -38,8 +38,8 @@ HALF = max(np.abs(np.r_[arr.patch_outline(c, r)]).max()   # patch extent half-wi
 IN_PT = np.asarray(arr.input_point)          # (-0.67, -13.80) in the array frame
 
 W = ARRAY_PITCH + 2 * HALF + 2 * EDGE_MARGIN
-Y_RF = 48.0                                 # y of array centres (= KiCad board)
-H = 72.0                                    # board height (= KiCad board)
+Y_RF = 42.0                                 # y of array centres (= KiCad board)
+H = 66.0                                    # board height (= KiCad board)
 XC = W / 2
 TX_C = np.array([XC + ARRAY_PITCH / 2, Y_RF])
 RX_C = np.array([XC - ARRAY_PITCH / 2, Y_RF])
@@ -93,26 +93,28 @@ def fence(ax, pts, pitch=1.0, **kw):
 
 
 def main():
-    fig = plt.figure(figsize=(15, 9.6))
+    fig = plt.figure(figsize=(15, 12.6))
     gs = fig.add_gridspec(2, 2, width_ratios=[2.05, 1], height_ratios=[1.05, 1],
                           wspace=0.12, hspace=0.22)
-    ax = fig.add_subplot(gs[:, 0])
+    gl = gs[:, 0].subgridspec(2, 1, height_ratios=[H + 8, LF_H + 12], hspace=0.08)
+    ax = fig.add_subplot(gl[0])
+    axb = fig.add_subplot(gl[1])
     axz = fig.add_subplot(gs[0, 1])
     axs = fig.add_subplot(gs[1, 1])
 
     # ---------------------------------------------------------- board + zones
     ax.add_patch(Rectangle((0, 0), W, H, fc='#1f5e3a', ec='k', lw=1.2, zorder=0))
-    ax.add_patch(Rectangle((0, FR4_ZONE_H), W, H - FR4_ZONE_H, fc='#2f7d52', ec='none',
+    ax.add_patch(Rectangle((0, LF_H), W, H - LF_H, fc='#2f7d52', ec='none',
                            zorder=0.5))
     ax.text(6.0, H - 1.3, 'RF / ANTENNA ZONE', color='w', fontsize=7.5, va='top',
             zorder=6)
     # service corridor between the arrays: the only place where lines may cross the RF row
-    ax.add_patch(Rectangle((RX_C[0] + HALF + 0.8, FR4_ZONE_H + 1.5),
-                           ARRAY_PITCH - 2 * HALF - 1.6, H - FR4_ZONE_H - 2.3,
+    ax.add_patch(Rectangle((RX_C[0] + HALF + 0.8, LF_H + 1.5),
+                           ARRAY_PITCH - 2 * HALF - 1.6, H - LF_H - 2.3,
                            fc='none', ec='#f7f9f9', ls=(0, (2, 2)), lw=0.6, zorder=1))
     ax.text(XC, Y_RF + HALF - 0.5, 'service\ncorridor', color='#f7f9f9', fontsize=6.3,
             ha='center', va='top', zorder=6)
-    ax.text(1.0, FR4_ZONE_H - 1.2, 'LOW-FREQUENCY ZONE  (PLL · baseband · MCU · power)',
+    ax.text(1.0, LF_H - 1.2, 'ANALOG STRIP  (PLL · TCXO · baseband)  —  digital is on the back (L4)',
             color='w', fontsize=7.5, va='top', zorder=6)
 
     draw_array(ax, rx_xf, 'Rx', 'RHCP (mirror)')
@@ -137,45 +139,70 @@ def main():
     fence(ax, [(gx0, cy + 1.0), (gx0, gy1), (gx1, gy1), (gx1, cy + 1.0)])
     fence(ax, [(gx0, cy - 1.0), (gx0, gy0), (gx1, gy0), (gx1, cy - 1.0)])
     # fence between the RF row and the low-frequency zone, and along the board edge
-    fence(ax, [(0.8, FR4_ZONE_H + 1.5), (W - 0.8, FR4_ZONE_H + 1.5)], pitch=1.5)
-    fence(ax, [(0.8, FR4_ZONE_H + 1.5), (0.8, H - 0.8), (W - 0.8, H - 0.8),
-               (W - 0.8, FR4_ZONE_H + 1.5)], pitch=1.5)
+    fence(ax, [(0.8, LF_H + 1.5), (W - 0.8, LF_H + 1.5)], pitch=1.5)
+    fence(ax, [(0.8, LF_H + 1.5), (0.8, H - 0.8), (W - 0.8, H - 0.8),
+               (W - 0.8, LF_H + 1.5)], pitch=1.5)
 
     # ---------------------------------------------------------- low-frequency blocks
-    y_top = FR4_ZONE_H - 2.5
-    block(ax, XC - 9.5, y_top - 10.5, 19, 10.5,
+    y_top = LF_H - 2.5
+    block(ax, XC - 9.5, y_top - 11.5, 19, 11.5,
           'I/Q BASEBAND\n2× ADA4807-2 · 2× TS5A23157\nHPF 33 kHz / 20 Hz · 34 dB · LPF 900 kHz',
           '#d6eaf8', fs=6.0)
-    block(ax, XC + 10, y_top - 9, 12, 9, 'PLL\nADF4159\n+ loop filter', '#fdebd0')
-    block(ax, XC + 23, y_top - 6, 7, 6, 'TCXO\n50 MHz', '#fdebd0')
-    block(ax, 7, 6, 18, 18, 'MCU\nSTM32F723VET6\nLQFP-100 14×14\n2× ADC 2 MS/s\nUSB-HS PHY',
-          '#d5f5e3', fs=7)
-    block(ax, XC - 5, 0, 10, 7.5, 'USB-C\n(edge)', '#e8daef')
-    block(ax, W - 22, 7, 15, 9, 'POWER\nVBUS → ferrite\n3V3_RF LDO (low noise)\n'
-          '3V3_D LDO', '#fadbd8', fs=6.3)
-    block(ax, 26.5, 7.5, 6, 5, 'SWD\nTag-Connect', '#eaecee', fs=6)
+    block(ax, XC + 10, y_top - 9.5, 12, 9.5, 'PLL\nADF4159\n+ loop filter', '#fdebd0')
+    block(ax, XC + 23, y_top - 5, 7, 5, 'TCXO\n50 MHz', '#fdebd0')
+    ax.text(2.0, 12.0, 'free: decoupling and\nanalog test points', color='#a9dfbf',
+            fontsize=6.5, zorder=6)
     # signal paths (schematic arrows)
     ar = dict(arrowstyle='->', color='#f7f9f9', lw=0.9)
     ax.annotate('', (XC - 0.5, y_top), (cx - 0.5, cy - CHIP / 2), arrowprops=ar, zorder=6)
     ax.text(cx - 1.0, gy0 - 6.0, 'IFI/IFQ', color='w', fontsize=6, zorder=6, ha='right')
     ax.plot([cx + 1.0, cx + 1.0, cx + 2.8, cx + 2.8, XC + 12], 
-            [cy - CHIP / 2, gy0 - 1.0, gy0 - 2.5, FR4_ZONE_H + 0.5, y_top],
+            [cy - CHIP / 2, gy0 - 1.0, gy0 - 2.5, LF_H + 0.5, y_top],
             color='w', lw=0.9, zorder=6)
     ax.annotate('', (XC + 12, y_top), (XC + 10.5, y_top + 1.2), arrowprops=ar, zorder=6)
     ax.text(cx + 3.2, gy0 - 6.0, 'DIV_OUT\n÷16, 1.5 GHz\n50 Ω', color='w', fontsize=6,
             zorder=6)
     ax.plot([XC + 14, XC + 14, cx + 5.0, cx + 5.0, cx + 0.25, cx + 0.25],
-            [y_top, FR4_ZONE_H - 0.5, FR4_ZONE_H + 2.0, gy1 + 1.5, gy1 + 1.5, cy + CHIP / 2],
+            [y_top, LF_H - 0.5, LF_H + 2.0, gy1 + 1.5, gy1 + 1.5, cy + CHIP / 2],
             ls='--', color='#f5b041', lw=0.9, zorder=6)
     ax.text(cx - 6.6, gy1 + 2.1, 'V_TUNE (pin 14) on L4', color='#f5b041',
             fontsize=6, zorder=6)
-    ax.annotate('', (25, 14), (XC - 9.5, y_top - 6), arrowprops=ar, zorder=6)
-    ax.plot([XC + 14, XC + 14, 25], [y_top - 9, 18.5, 18.5], ls=':', color='w', lw=0.9,
+    ax.text(XC - 9.0, y_top - 13.6, '▼ I/Q → MCU ADCs (vias to L4)', color='#d6eaf8', fontsize=6.2,
             zorder=6)
-    ax.text(26, 19.0, 'SPI', color='w', fontsize=6, zorder=6)
+    ax.text(XC + 10.5, y_top - 11.6, '▼ SPI, ref clock ↔ MCU (vias)', color='#fdebd0', fontsize=6.2,
+            zorder=6)
     for hx, hy in [(3.5, H - 3.5), (W - 3.5, H - 3.5), (W - 3.5, 3.5), (3.5, 3.5)]:
         ax.add_patch(Circle((hx, hy), 1.6, fc='#bdc3c7', ec='k', lw=0.5, zorder=4))
         ax.add_patch(Circle((hx, hy), 0.8, fc='#1f5e3a', ec='none', zorder=4.5))
+
+    # ---------------------------------------------------------- bottom face
+    b = axb
+    b.add_patch(Rectangle((0, 0), W, LF_H + 4, fc='#1f5e3a', ec='k', lw=1.2, zorder=0))
+    b.plot([0, W], [LF_H + 4] * 2, color='w', lw=0.8, ls=(0, (4, 3)), zorder=1)
+    b.text(W / 2, LF_H + 6.2, '— board continues: nothing on L4 under the arrays '
+           '(clean ground back) —', ha='center', fontsize=7)
+    b.text(1.0, LF_H + 2.4, 'BACK FACE (L4) — all digital   (seen from the top, as if the '
+           'board were transparent)', color='w', fontsize=7.5, va='top', zorder=6)
+
+    def bb(x, y, w, h, t, fc, fs=6.6):
+        block(b, x, y, w, h, t, fc, fs)
+    bb(10.25, 4.25, 15.5, 15.5, 'MCU\nSTM32F723VET6\nLQFP-100 14×14\n2× ADC 2 MS/s · USB-HS PHY',
+       '#d5f5e3', 6.8)
+    bb(26.7, 6.6, 3.7, 2.9, 'HSE', '#d5f5e3', 5.8)
+    bb(27.5, 14.5, 5.0, 4.0, 'SWD\nTag-Connect', '#eaecee', 5.8)
+    bb(W / 2 + 2.0 - 5.3, 0, 10.6, 7.9, 'USB-C\n(HS pair)', '#e8daef')
+    bb(48.0, 5.4, 2.0, 1.2, 'FB', '#fadbd8', 5.0)
+    bb(54.5, 7.5, 3.0, 3.0, 'LDO\nRF', '#fadbd8', 5.2)
+    bb(61.5, 7.5, 3.0, 3.0, 'LDO\nD', '#fadbd8', 5.2)
+    b.text(52.5, 17.5, 'decoupling, reset, USB ESD\nand 3V3 pours on this face', fontsize=6.5,
+           color='w', ha='center', zorder=6)
+    for hx, hy in [(3.5, 3.5), (W - 3.5, 3.5)]:
+        b.add_patch(Circle((hx, hy), 1.6, fc='#bdc3c7', ec='k', lw=0.5, zorder=4))
+        b.add_patch(Circle((hx, hy), 0.8, fc='#1f5e3a', ec='none', zorder=4.5))
+    b.set_xlim(-5, W + 2)
+    b.set_ylim(-2, LF_H + 8)
+    b.set_aspect('equal')
+    b.axis('off')
 
     # ---------------------------------------------------------- dimensions
     def dim(p0, p1, txt, off, vertical=False):
@@ -195,7 +222,7 @@ def main():
     ax.set_ylim(-5.5, H + 1.5)
     ax.set_aspect('equal')
     ax.axis('off')
-    ax.set_title('Board floorplan v0 — top view, %.0f × %.0f mm (to scale, real array geometry)'
+    ax.set_title('Board floorplan v1 — top face (L1), %.0f × %.0f mm, to scale, real array geometry'
                  % (W, H), fontsize=11)
 
     # ---------------------------------------------------------- chip zoom (schematic)
@@ -257,7 +284,7 @@ def main():
 
     # ---------------------------------------------------------- stackup
     layers = [  # name, thickness (mm), colour, note   -- Multi-CB 4L-H01
-        ('L1  Cu 18 µm + plating → 35 µm', 0.035, '#d4ac0d', 'arrays · feeds · RF chip · all parts'),
+        ('L1  Cu 18 µm + plating → 35 µm', 0.035, '#d4ac0d', 'arrays · feeds · RF chip · analog'),
         ('RO4350B core 168 µm', 0.168, '#f9e79f', 'design Dk 3.66 · tan δ 0.0037'),
         ('IN2  Cu 18 µm — solid GND', 0.018, '#d4ac0d', 'antenna ground + RF reference, never cut'),
         ('FR4 prepreg 1080+2116, 200 µm', 0.2, '#a9dfbf', ''),
@@ -265,7 +292,7 @@ def main():
         ('FR4 prepreg 1080+2116, 200 µm', 0.2, '#a9dfbf', ''),
         ('IN3  Cu 18 µm — GND', 0.018, '#d4ac0d', 'reference for L4'),
         ('RO4350B core 168 µm', 0.168, '#f9e79f', 'symmetric build: no bow'),
-        ('L4  Cu 18 µm + plating → 35 µm', 0.035, '#d4ac0d', 'V_TUNE · power pours · slow signals'),
+        ('L4  Cu 18 µm + plating → 35 µm', 0.035, '#d4ac0d', 'all digital (MCU, USB, LDOs)'),
     ]
     y = 0
     for name, t, col, note in layers:

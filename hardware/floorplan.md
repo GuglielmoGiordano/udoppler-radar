@@ -1,4 +1,4 @@
-# Board floorplan v0 (discussion draft)
+# Board floorplan v1 (discussion draft)
 
 First floorplan of the complete radar board: one PCB that carries the two 4×4 CP arrays,
 the BGT24LTR11 transceiver, the ADF4159 ramp PLL, the I/Q baseband, the MCU, USB and power.
@@ -6,7 +6,7 @@ This is a **placement and stackup proposal to agree on before the KiCad schemati
 layout. Numbers come from `system/params.py`, `hardware/BOM.md` and the antenna model
 (`antenna/openems/patchsim/ring_array4x4.py`, v2 parameters).
 
-![Floorplan v0](../results/hardware/floorplan_v0.png)
+![Floorplan v1](../results/hardware/floorplan_v0.png)
 
 *Regenerate with `python hardware/floorplan/draw_floorplan.py`. The arrays in the figure are
 drawn from the real `RingArray4x4` geometry, so the sketch follows the antenna design.*
@@ -15,13 +15,13 @@ drawn from the real `RingArray4x4` geometry, so the sketch follows the antenna d
 
 | Item | Proposal |
 |---|---|
-| Size | **76 × 72 mm**, 4 × M3 holes in the corners, single-sided assembly (all parts on L1) |
-| Zones | RF/antenna row on top (76 × 38 mm), low-frequency zone below (76 × 30 mm) |
+| Size | **76 × 66 mm**, 4 × M3 holes in the corners, **double-sided assembly**: RF and analog on L1, all digital on L4 |
+| Zones | RF/antenna row on top (76 × 42 mm), low-frequency strip below (76 × 24 mm): analog on L1, digital on L4. Nothing on L4 under the arrays |
 | Arrays | Rx 4×4 · chip · Tx 4×4 on one horizontal line; phase centres 40 mm apart (3.2 λ) |
 | Edge gap | 14.4 mm = **1.16 λ** between the array edges (inside the 0.7–1.2 λ target) |
 | Ground margin | ≥ 5.2 mm (0.42 λ) from the outer patches to the board edge |
 | Stackup | Multi-CB 4L-H01: RO4350B 168 µm / FR4 / RO4350B 168 µm, 4 layers, 1.55 mm |
-| Beam | broadside, out of the component side; USB cable leaves from the bottom edge |
+| Beam | broadside, out of L1; the USB cable leaves from the bottom edge, on the back side |
 
 ## 2 · Stackup — Multi-CB 4L-H01 (decided 2026-12-06)
 
@@ -31,7 +31,7 @@ JLCPCB was ruled out: its Rogers offer is RO4350B 2-layer only (0.51 / 0.76 / 1.
 
 | Layer | Material | Use |
 |---|---|---|
-| L1 | Cu 18 µm + plating → 35 µm | arrays, feeds, RF chip, all components |
+| L1 | Cu 18 µm + plating → 35 µm | arrays, feeds, RF chip, PLL, TCXO, analog baseband |
 | — | **RO4350B core 168 µm** | the substrate of every antenna simulation (design Dk 3.66) |
 | IN2 | Cu 18 µm | **solid GND**, never cut: antenna ground and RF reference |
 | — | FR4 prepreg 1080 + 2116, 200 µm | |
@@ -39,7 +39,7 @@ JLCPCB was ruled out: its Rogers offer is RO4350B 2-layer only (0.51 / 0.76 / 1.
 | — | FR4 prepreg 1080 + 2116, 200 µm | |
 | IN3 | Cu 18 µm | GND, reference for L4 |
 | — | RO4350B core 168 µm | makes the build symmetric (no bow) |
-| L4 | Cu 18 µm + plating → 35 µm | V_TUNE, power pours, slow signals; nothing that needs a component |
+| L4 | Cu 18 µm + plating → 35 µm | all digital: MCU, USB, regulators, SWD; V_TUNE, power pours. Empty under the arrays |
 
 Total ≈ 1.55 mm (±10 %). The stackup is ordered by what each choice constrains:
 
@@ -120,7 +120,14 @@ with the via fences and the opposite CP hands. Two points to keep in mind:
 2. The ≥ 44 dB array-to-array target is verified by a Tx+Rx full-wave run (both arrays,
    corridor, fences). This needs the Mac after the current far-field run.
 
-## 4 · Low-frequency zone
+## 4 · Low-frequency strip (analog on L1, digital on L4)
+
+Both faces are RO4350B 168 µm over a solid ground (IN2 for L1, IN3 for L4), so the board
+has no "FR4 zone": the split is only a placement rule. The digital parts go on the back so
+that MCU, USB and regulators sit behind two ground planes (IN2, IN3) from the PLL, the TCXO
+and the baseband input on the front. Nothing is placed on L4 under the arrays, which keeps
+the back of the antennas a clean ground. Cost: two reflow passes (fine for a hand-assembled
+prototype), and the board shrank from 72 to 66 mm.
 
 * **I/Q baseband** directly south of the chip, at the end of the corridor: IFI/IFQ are
   short, symmetric, and do not cross the arrays. 2 × ADA4807-2, 2 × TS5A23157, HPF/LPF.
@@ -131,10 +138,11 @@ with the via fences and the opposite CP hands. Two points to keep in mind:
   the PLL, away from the Rx side.
 * **Divider ratio.** DIV_OUT gives ÷16 only with **VCC_PTAT = 0 V** (datasheet Table 6;
   3.3 V gives ÷8192). V_PTAT stays unused because the PLL drives V_TUNE.
-* **MCU** (STM32F723VET6, LQFP-100) south-west, under the Rx array but on the other side of the L2 ground and the
-  zone fence. ADC inputs come from the baseband, SPI to the PLL.
-* **USB-C** at the bottom edge, in the centre, with the HS pair kept short to the MCU.
-* **Power**: VBUS → ferrite → two LDOs, 3V3_RF (low noise, BGT24 + ADF4159 + TCXO) and
+* **MCU** (STM32F723VET6, LQFP-100) on **L4**, south-west. The I/Q signals go down through
+  vias next to the baseband block, SPI and reference clock go to the PLL the same way.
+* **USB-C** on L4 at the bottom edge, with the HS pair (0.315 / 0.265 mm, 90 Ω over IN3)
+  kept short to the MCU. SWD (Tag-Connect) and the HSE crystal are also on L4.
+* **Power** (L4): VBUS → ferrite → two LDOs, 3V3_RF (low noise, BGT24 + ADF4159 + TCXO) and
   3V3_D (MCU, USB). Budget ≈ 260 mA (`docs/architecture.md`).
 
 ## 5 · Open decisions
@@ -142,7 +150,7 @@ with the via fences and the opposite CP hands. Two points to keep in mind:
 | # | Decision | Proposal |
 |---|---|---|
 | L-1 | Array pitch / edge gap | 40 mm / 1.16 λ (best isolation in the target range). 0.8 λ would save ~4 mm in width. |
-| L-2 | Assembly | Single-sided, 76 × 72 mm. Double-sided (MCU and power under the Rx array) would give ~76 × 42 mm, but needs two reflow passes and a more costly assembly. |
+| L-2 | Assembly | **Decided 2026-12-06:** double-sided, digital on L4, 76 × 66 mm. |
 | L-3 | Surface finish / mask | Immersion silver, or ENIG if the fab only offers that (the nickel adds loss at 24 GHz); no solder mask on the RF zone. |
 | L-4 | 50 Ω interface | Retune the array input to 50 Ω so that chip match and array can be verified separately. |
 | L-5 | Tx pad part | 0402 thin-film attenuator rated ≥ 26 GHz, or a printed resistive pad. |
@@ -155,7 +163,7 @@ with the via fences and the opposite CP hands. Two points to keep in mind:
 `hardware/kicad/generate_kicad.py` writes the KiCad project from these numbers:
 `udoppler-radar.kicad_pro` (design rules, net classes RF50 / USB_HS / Power),
 `udoppler-radar.kicad_pcb` (outline, 4L-H01 stackup, GND planes on IN2 and IN3, antenna
-keep-out rule areas, all footprints placed), `udoppler-radar.kicad_dru` (RF width and gap
+keep-out rule areas, all 21 footprints placed on L1 or L4), `udoppler-radar.kicad_dru` (RF width and gap
 rules) and the project library `udoppler.pretty` (BGT24LTR11N16, Tx/Rx antenna black boxes).
 There is no schematic yet: footprints carry no nets except GND on the mounting holes.
 
