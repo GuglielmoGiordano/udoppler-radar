@@ -114,6 +114,22 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "diff_pair_via_gap": 0.25
+      },
+      {
+        "name": "MSL50",
+        "clearance": 0.15,
+        "track_width": 0.35,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "priority": 3,
+        "wire_width": 6,
+        "bus_width": 12,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_via_gap": 0.25
       }
     ],
     "meta": {
@@ -131,8 +147,16 @@
         "pattern": "USB_D*"
       },
       {
+        "netclass": "MSL50",
+        "pattern": "DIV_*"
+      },
+      {
         "netclass": "Power",
-        "pattern": "+*V*"
+        "pattern": "3V3_*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBUS*"
       }
     ]
   },
