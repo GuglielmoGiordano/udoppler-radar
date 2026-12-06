@@ -40,6 +40,7 @@ PORT = (13.804, 0.670)             # array input relative to array centre (RingA
                                    # Tx rotated -90 deg, Rx mirrored): Tx at (-13.8,+0.67)
 ANT_HALF = 14.0                    # black-box courtyard half size
 CHIP_C = (W / 2, Y_RF + PORT[1])   # RX (pin 3) and TX (pin 11) sit on the chip axis
+H_SOUTH = 12.5                     # y of the two south mounting holes
 DX = (W - 76.0) / 2                # LF-strip parts were placed for a 76 mm board: centre them
 X0, Y0 = 100.0, 100.0              # board origin on the KiCad sheet
 
@@ -307,7 +308,7 @@ USB_NETS = {'A1': 'GND', 'B12': 'GND', 'A12': 'GND', 'B1': 'GND', 'SH': 'GND',
 C04, R04, C06 = 'C_0402_1005Metric', 'R_0402_1005Metric', 'C_0603_1608Metric'
 
 # ---- I/Q baseband (top side), values from hardware/baseband/baseband_design.py
-BB_X = {'I': 49.2, 'Q': 22.4}    # I east of the U1 corridor, Q above the MCU
+BB_X = {'I': 48.7, 'Q': 22.4}    # I east of the U1 corridor, Q above the MCU
 BB_MIRROR = {'I': -1, 'Q': +1}  # I is mirrored so both mode switches sit on the outer side
 BB_VAL = dict(C_CW='470nF', R_CW='16k', C_A='1.5nF', R_A='4k7', C_B='150pF', R_B='47k',
               R_G='1k', R_F='10k', C_F='6.8pF', R1='1k', R2='6k8', R3='2k2', C1='220pF',
@@ -378,8 +379,8 @@ BB_NETS.update({
 J1X = 9.5                         # USB-C moved next to the MCU's USB-HS pins (PB14/PB15)
 DIG_PARTS = [
     ('C401', C04, '100nF', 34.9, 14.7, 'B'), ('C413', C04, '100nF', 34.9, 9.95, 'B'),
-    ('C410', C04, '100nF', 34.9, 8.75, 'B'), ('C409', C04, '1uF', 36.6, 8.0, 'B'),
-    ('C414', C04, '12pF', 38.7, 13.05, 'B'), ('C415', C04, '12pF', 38.7, 11.45, 'B'),
+    ('C410', C04, '100nF', 34.9, 8.75, 'B'), ('C409', C04, '1uF', 37.0, 7.6, 'B'),
+    ('C414', C04, '12pF', 39.9, 13.05, 'B'), ('C415', C04, '12pF', 39.9, 11.45, 'B'),
     ('C402', C04, '100nF', 32.6, 2.2, 'B'), ('C407', C04, '2.2uF', 20.6, 2.0, 'B'),
     ('C403', C04, '100nF', 17.6, 2.0, 'B'),
     ('C411', C04, '2.2uF', 14.6, 10.4, 'B'), ('C412', C04, '100nF', 14.6, 11.6, 'B'),
@@ -449,7 +450,7 @@ EXTRA_PARTS = [
     ('C30', C04, '1uF', 69.4, 7.6, 'B', 0),
     ('C31', C04, '1uF', 59.6, 10.6, 'B', 0),
     ('C32', C04, '1uF', 42.6, 3.4, 'B', 90),
-    ('C33', C04, '1uF', 36.2, 5.2, 'B', 0),
+    ('C33', C04, '1uF', 35.6, 5.5, 'B', 0),
 ]
 
 PART_NETS = {
@@ -495,7 +496,7 @@ PARTS = [   # ref, footprint, value, x, y, side
     *BB_PARTS,
     # --- bottom face (L4), everything digital: MCU, USB, power (nothing under the arrays)
     ('U7', 'LQFP-100_14x14mm_P0.5mm', 'STM32F723VET6', 18.0 + DX, 12.0, 'B'),
-    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', '25MHz (HSE)', 35.95, 12.25, 'B'),
+    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', '25MHz (HSE)', 36.6, 12.25, 'B'),
     ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 8.0, 19.5, 'B'),
     ('J1', 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'USB-C', J1X, 3.675, 'B'),
     *DIG_PARTS,
@@ -505,8 +506,9 @@ PARTS = [   # ref, footprint, value, x, y, side
     # --- electrical parts around U1 / PLL / power (positions: see electrical())
     *EXTRA_PARTS,
     # --- mounting (through hole)
-    ('H1', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', 3.5, 3.5, 'F'),
-    ('H2', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', W - 3.5, 3.5, 'F'),
+    # south holes raised to y 12.5: USB-C J1 sits at the south-west corner
+    ('H1', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', 3.5, H_SOUTH, 'F'),
+    ('H2', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', W - 3.5, H_SOUTH, 'F'),
     ('H3', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', 3.5, H - 3.5, 'F'),
     ('H4', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', W - 3.5, H - 3.5, 'F'),
 ]
@@ -778,9 +780,9 @@ def electrical():
     o += trk('PLL_DATA', B, [(63.5, 15.0), (62.9, 13.2)]) + vi((62.9, 13.2), 'PLL_DATA')
     o += trk('PLL_DATA', F, [(62.9, 13.2), (62.9, 4.45), (28.7, 4.45), (28.7, 2.1)])
     o += trk('PLL_LE', F, [P('U2', 16), (64.1, 16.75), (64.1, 3.55), (30.2, 3.55), (30.2, 2.9)])
-    o += trk('PLL_MUXOUT', F, [P('U2', 17), (64.7, 17.25), (64.7, 3.1), (34.4, 3.1)])
-    o += vi((34.4, 3.1), 'PLL_MUXOUT')
-    o += trk('PLL_MUXOUT', B, [(34.4, 3.1), (34.4, 6.0), P('U7', 25)])
+    o += trk('PLL_MUXOUT', F, [P('U2', 17), (64.7, 17.25), (64.7, 2.65), (34.4, 2.65)])
+    o += vi((34.4, 2.65), 'PLL_MUXOUT')
+    o += trk('PLL_MUXOUT', B, [(34.4, 2.65), (34.4, 6.0), P('U7', 25)])
     # --- TCXO and reference clock ---------------------------------------------------------
     # TCXO Y1 sits south-east of U2 on L1: REF, REF_AC and its supply are autorouted
     # --- power chain on L4: USB-C VBUS -> ferrite -> 2 LDOs -> 3V3_RF trunk ----------------
@@ -799,13 +801,13 @@ def electrical():
     o += trk('USB_DM', B, [(10.33, 9.3), (10.33, 9.6)]) + vi((10.33, 9.6), 'USB_DM')
     # MCU south row (PLL SPI, TX_ON, MODE_SEL): dog-bone vias in two staggered rows, so a
     # route can never box a pin in; the SPI leaves eastwards on L1 towards the ADF4159
-    for pn, row in ((28, 0), (29, 1), (31, 1), (32, 0), (34, 1), (35, 0), (36, 1)):
+    for pn, row in ((28, 0), (29, 1), (31, 1), (32, 0), (34, 1)):
         net = PART_NETS['U7'][str(pn)]
         x_ = P('U7', pn)[0]
         yv = 2.9 if row == 0 else 2.1
         o += trk(net, B, [P('U7', pn), (x_, yv)]) + vi((x_, yv), net)
     # ADC_Q on PC5 (pin 33): via under the MCU body, straight up to the Q channel
-    o += trk('ADC_Q', B, [P('U7', 33), (P('U7', 33)[0], 5.8)]) + vi((P('U7', 33)[0], 5.8), 'ADC_Q')
+    o += trk('ADC_Q', B, [P('U7', 33), (P('U7', 33)[0], 6.1)]) + vi((P('U7', 33)[0], 6.1), 'ADC_Q')
     # CC1 / CC2 to their 5k1 pull-downs inside the VBUS fork
     o += trk('CC1', B, [P('J1', 'A5'), (10.75, 8.15), (11.1, 8.5), (11.1, 12.4), P('R403', 1)])
     o += trk('CC2', B, [P('J1', 'B5'), (7.75, 11.2), P('R404', 2)])
@@ -900,7 +902,7 @@ def _route_pass(first):
         net = NETS[pd['net']] if pd['net'] else -1
         Ls = [lay[L] for L in sorted(pd['layers'])]
         if pd['kind'] == 'np_thru_hole':
-            R.add_circle(pd['x'], pd['y'], pd['w'] + 0.1, (0, 1), -1, pad=True)
+            R.add_circle(pd['x'], pd['y'], pd['w'] + 0.2, (0, 1), -1, pad=True)   # hole clearance 0.2
             continue
         if pd['shape'] == 'circle':
             R.add_circle(pd['x'], pd['y'], pd['w'], Ls, net, pad=True)
@@ -911,6 +913,7 @@ def _route_pass(first):
     for a, b, w, layer, net in TRACKS:
         R.add_track(a, b, w, lay[layer[0]], net)
     for x, y, net in VIAS:
+        R.fixed_vias.append((x, y, net))
         R.add_circle(x, y, VIA[0], (0, 1), net)
         R.thru[R._iy(y), R._ix(x)] = True
     # J1 body sits on L4: no tracks under it
@@ -1019,7 +1022,7 @@ def stitching(pitch=4.0, margin=0.65):
             ok = True
             if yy > LF_H + 0.5 and not (cx0 + 0.5 < xx < cx1 - 0.5):
                 ok = False                                  # under an antenna keep-out
-            if any(math.hypot(xx - hx, yy - hy) < 4.0 for hx, hy in ((3.5, 3.5), (W - 3.5, 3.5))):
+            if any(math.hypot(xx - hx, yy - hy) < 4.0 for hx, hy in ((3.5, H_SOUTH), (W - 3.5, H_SOUTH))):
                 ok = False
             if ok:
                 r = VIA[0] / 2 + margin

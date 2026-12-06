@@ -244,6 +244,8 @@ mode switches (U5, U10) sit on the outer side, next to the CW node.
   D− over them on L4; CC1/CC2 have 5.1 kΩ pull-downs inside the VBUS fork. The HS pair is
   short (≈ 9 mm) but **not impedance controlled** yet (routed at 0.25 mm by the router).
 * **TCXO.** Y1 moved east of U2; REF crosses the PLL bus on L4.
+* **Mounting holes.** The two south holes (H1, H2) are raised to y = 12.5 mm, because the
+  USB-C receptacle now fills the south-west corner.
 * **Routing.** Everything without a hand-laid track is routed by `hardware/kicad/router.py`
   (two layers, 0.05 mm grid, clearance-aware, rip-up and reroute). Signal tracks 0.15 mm,
   supplies 0.25 mm, clearance 0.13 mm (Multi-CB standard is 0.10 mm).

@@ -40,6 +40,9 @@ class Router:
                 self.allow[L, self._iy(y0):self._iy(y1) + 1, self._ix(x0):self._ix(x1) + 1] = True
         self.yy, self.xx = np.mgrid[0:self.ny, 0:self.nx]
         self.out_tracks, self.out_vias = [], []
+        self.padinfo = []
+        self.trackgeo = []
+        self.fixed_vias = []
 
     # ---------------------------------------------------------------- raster helpers
     def _ix(self, x):
@@ -67,17 +70,23 @@ class Router:
             self.pads[L, i0:i1, j0:j1] |= m
 
     def add_rect(self, x, y, w, h, layers, net, pad=False):
+        if pad and net > 0:
+            self.padinfo.append((x, y, w, h, tuple(layers), net))
         for L in layers:
             self._stamp(L, lambda X, Y: (abs(X - x) <= w / 2 + 1e-9) & (abs(Y - y) <= h / 2 + 1e-9),
                         (x - w / 2, y - h / 2, x + w / 2, y + h / 2), net, pad)
 
     def add_circle(self, x, y, d, layers, net, pad=False):
         r = d / 2
+        if pad and net > 0:
+            self.padinfo.append((x, y, d, d, tuple(layers), net))
         for L in layers:
             self._stamp(L, lambda X, Y: (X - x) ** 2 + (Y - y) ** 2 <= r * r + 1e-9,
                         (x - r, y - r, x + r, y + r), net, pad)
 
     def add_track(self, p0, p1, w, L, net):
+        if net > 0:
+            self.trackgeo.append((p0, p1, w, L, net))
         (ax, ay), (bx, by) = p0, p1
         r = w / 2
         L2 = (bx - ax) ** 2 + (by - ay) ** 2
@@ -103,6 +112,7 @@ class Router:
         self.cu_fixed = self.cu.copy()
         self.thru_fixed = self.thru.copy()
         self.n_fixed = (len(self.out_tracks), len(self.out_vias))
+        self.n_fixed_geo = len(self.trackgeo)
 
     def nets_near(self, x, y, r):
         """Nets with routed (not fixed) copper within r of (x, y)."""
@@ -118,6 +128,8 @@ class Router:
         self.out_tracks = self.out_tracks[:nt] + [t for t in self.out_tracks[nt:]
                                                   if t[4] not in nets]
         self.out_vias = self.out_vias[:nv] + [v for v in self.out_vias[nv:] if v[2] not in nets]
+        nfix = self.n_fixed_geo
+        self.trackgeo = self.trackgeo[:nfix] + [t for t in self.trackgeo[nfix:] if t[4] not in nets]
         m = np.isin(self.cu, list(nets)) & (self.cu != self.cu_fixed)
         self.cu[m] = self.cu_fixed[m]
         self.thru = self.thru_fixed.copy()
@@ -140,6 +152,9 @@ class Router:
             # a via keeps clearance to foreign copper and does not sit on any pad
             dv = ndimage.distance_transform_edt(~(foreign[L] | self.pads[L, i0:i1, j0:j1]))
             vfree &= (dv >= need_v) & self.allow[L, i0:i1, j0:j1]
+        # drill-to-drill: hole_to_hole 0.25 mm between 0.25 mm drills, any net
+        dh = ndimage.distance_transform_edt(~self.thru[i0:i1, j0:j1])
+        vfree &= dh >= (self.via_drill + 0.25 + MARGIN) / RES
         own = cu == net
         free |= own                     # own copper is always walkable
         return free, vfree, own
@@ -262,6 +277,7 @@ class Router:
 
     def _commit(self, path, net, w, box, free):
         i0, i1, j0, j1 = box
+        self._v0 = len(self.out_vias)       # vias made by this commit do not count as anchors
         # split by layer; a via at every layer change
         runs, cur = [], [path[0]]
         for p in path[1:]:
@@ -293,12 +309,49 @@ class Router:
                     j -= 1
                 simp.append(run[j])
                 k = j
-            for a, b in zip(simp, simp[1:]):
-                p0 = (round((a[2] + j0) * RES, 3), round((a[1] + i0) * RES, 3))
-                p1 = (round((b[2] + j0) * RES, 3), round((b[1] + i0) * RES, 3))
+            pts = [(round((p[2] + j0) * RES, 3), round((p[1] + i0) * RES, 3)) for p in simp]
+            # a track that ends on a pad continues to the pad centre: KiCad pads have
+            # rounded corners, and an end on the pad edge leaves a thin neck
+            for end in (0, -1):
+                c = self._pad_at(pts[end], L, net) or self._track_anchor(pts[end], L, net)
+                if c is not None and c != pts[end]:
+                    if end == 0:
+                        pts.insert(0, c)
+                    else:
+                        pts.append(c)
+            for p0, p1 in zip(pts, pts[1:]):
                 if p0 != p1:
                     self.out_tracks.append((p0, p1, w, L, net))
                     self.add_track(p0, p1, w, L, net)
+
+    def _track_anchor(self, p, L, net):
+        """If p lies on copper of an own track (not on its centre line), the nearest point of
+        that centre line: KiCad joins a track end only if it lies inside the other shape."""
+        x, y = p
+        for vx, vy, n in self.out_vias[:getattr(self, '_v0', len(self.out_vias))] + self.fixed_vias:
+            if n == net and math.hypot(x - vx, y - vy) <= self.via_d / 2 + RES:
+                d = math.hypot(x - vx, y - vy)
+                return None if d < 0.02 else (round(vx, 3), round(vy, 3))
+        best = None
+        for (ax, ay), (bx, by), w, Lt, n in self.trackgeo:
+            if n != net or Lt != L:
+                continue
+            L2 = (bx - ax) ** 2 + (by - ay) ** 2
+            t = 0 if L2 == 0 else max(0, min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / L2))
+            qx, qy = ax + t * (bx - ax), ay + t * (by - ay)
+            d = math.hypot(x - qx, y - qy)
+            if d <= w / 2 + RES and (best is None or d < best[0]):
+                best = (d, (round(qx, 3), round(qy, 3)))
+        if best is None or best[0] < 0.02:
+            return None
+        return best[1]
+
+    def _pad_at(self, p, L, net):
+        x, y = p
+        for px, py, w, h, Ls, n in self.padinfo:
+            if n == net and L in Ls and abs(x - px) <= w / 2 + RES and abs(y - py) <= h / 2 + RES:
+                return (round(px, 3), round(py, 3))
+        return None
 
     def escape_to_via(self, net, x, y, L, w=0.25, reach=3.0):
         """Short track from a pad centre (x, y) on layer L to the nearest legal via spot."""
