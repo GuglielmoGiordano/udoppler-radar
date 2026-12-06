@@ -1,0 +1,287 @@
+# -*- coding: utf-8 -*-
+"""Floorplan v0 of the full radar board (discussion sketch, not a KiCad layout).
+
+Draws the board to scale with the *real* 4x4 ring-array geometry taken from
+antenna/openems/patchsim (RingArray4x4, v2 parameters), so the sketch moves
+with the antenna design. Everything that is not the antenna is a block with
+its estimated footprint.
+
+    python hardware/floorplan/draw_floorplan.py
+    -> results/hardware/floorplan_v0.png
+
+Orientation: top view, component side = antenna side (L1). The radar looks out
+of the page (+z). Pin sides of the BGT24LTR11N16 follow the datasheet pin list
+(1-4 west, 5-8 south, 9-12 east, 13-16 north, counter-clockwise from pin 1).
+"""
+from pathlib import Path
+import sys
+
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle, Circle, FancyBboxPatch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'antenna' / 'openems'))
+from patchsim.ring_array4x4 import RingArray4x4          # noqa: E402
+
+# ---------------------------------------------------------------- parameters (mm)
+LAM0 = 299.792458 / 24.125                  # free-space wavelength, 12.43 mm
+ARRAY_PITCH = 40.0                          # Tx-centre to Rx-centre distance
+EDGE_MARGIN = 5.2                           # ground margin array edge -> board edge (side)
+TOP_MARGIN = 7.0                            # room for mounting holes above the arrays
+FR4_ZONE_H = 30.0                           # height of the low-frequency zone
+CHIP = 2.5                                  # TSNP-16 body (check package drawing)
+
+arr = RingArray4x4(L=3.108).build()         # v2 = full-wave run 2026-12-06
+HALF = max(np.abs(np.r_[arr.patch_outline(c, r)]).max()   # patch extent half-width
+           for _, c, r, _ in arr.elements)             # (12.8 mm)
+IN_PT = np.asarray(arr.input_point)          # (-0.67, -13.80) in the array frame
+
+W = ARRAY_PITCH + 2 * HALF + 2 * EDGE_MARGIN
+Y_RF = FR4_ZONE_H + 5.0 + HALF              # y of array centres
+H = Y_RF + HALF + TOP_MARGIN
+XC = W / 2
+TX_C = np.array([XC + ARRAY_PITCH / 2, Y_RF])
+RX_C = np.array([XC - ARRAY_PITCH / 2, Y_RF])
+
+
+def tx_xf(p):
+    """Array frame -> board, Tx: rotate -90 deg so the input faces the chip (west)."""
+    p = np.atleast_2d(p)
+    return np.c_[p[:, 1], -p[:, 0]] + TX_C
+
+
+def rx_xf(p):
+    """Rx = mirror image of Tx about the board centre line (opposite CP hand)."""
+    q = tx_xf(p)
+    return np.c_[2 * XC - q[:, 0], q[:, 1]]
+
+
+TX_IN = tx_xf(IN_PT)[0]
+RX_IN = rx_xf(IN_PT)[0]
+CHIP_C = np.array([XC, TX_IN[1]])
+
+
+def draw_array(ax, xf, label, hand):
+    for n, c, r, _ in arr.elements:
+        px, py = arr.patch_outline(c, r)
+        q = xf(np.c_[px, py])
+        ax.fill(q[:, 0], q[:, 1], color='#c8a24a', ec='#6b5317', lw=0.4, zorder=3)
+    for s in arr.sections:
+        q = xf(s.pts)
+        ax.plot(q[:, 0], q[:, 1], color='#8a6a1c', lw=max(s.width * 2.2, 0.35),
+                solid_capstyle='butt', zorder=3)
+    c = xf(np.zeros(2))[0]
+    ax.text(c[0], c[1] + HALF + 1.3, '%s 4×4 · %s' % (label, hand), ha='center',
+            fontsize=8.5, weight='bold', zorder=6)
+
+
+def block(ax, x, y, w, h, text, fc, fs=6.6):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0,rounding_size=0.8',
+                                fc=fc, ec='#333', lw=0.7, zorder=4))
+    ax.text(x + w / 2, y + h / 2, text, ha='center', va='center', fontsize=fs, zorder=5,
+            linespacing=1.25)
+
+
+def fence(ax, pts, pitch=1.0, **kw):
+    pts = np.asarray(pts, float)
+    for a, b in zip(pts[:-1], pts[1:]):
+        n = max(int(np.hypot(*(b - a)) / pitch), 1)
+        t = np.linspace(0, 1, n + 1)
+        q = a + np.outer(t, b - a)
+        ax.plot(q[:, 0], q[:, 1], 'o', ms=1.3, color=kw.get('color', '#2c3e50'), zorder=4)
+
+
+def main():
+    fig = plt.figure(figsize=(15, 9.6))
+    gs = fig.add_gridspec(2, 2, width_ratios=[2.05, 1], height_ratios=[1.05, 1],
+                          wspace=0.12, hspace=0.22)
+    ax = fig.add_subplot(gs[:, 0])
+    axz = fig.add_subplot(gs[0, 1])
+    axs = fig.add_subplot(gs[1, 1])
+
+    # ---------------------------------------------------------- board + zones
+    ax.add_patch(Rectangle((0, 0), W, H, fc='#1f5e3a', ec='k', lw=1.2, zorder=0))
+    ax.add_patch(Rectangle((0, FR4_ZONE_H), W, H - FR4_ZONE_H, fc='#2f7d52', ec='none',
+                           zorder=0.5))
+    ax.text(6.0, H - 1.3, 'RF / ANTENNA ZONE', color='w', fontsize=7.5, va='top',
+            zorder=6)
+    # service corridor between the arrays: the only place where lines may cross the RF row
+    ax.add_patch(Rectangle((RX_C[0] + HALF + 0.8, FR4_ZONE_H + 1.5),
+                           ARRAY_PITCH - 2 * HALF - 1.6, H - FR4_ZONE_H - 2.3,
+                           fc='none', ec='#f7f9f9', ls=(0, (2, 2)), lw=0.6, zorder=1))
+    ax.text(XC, Y_RF + HALF - 0.5, 'service\ncorridor', color='#f7f9f9', fontsize=6.3,
+            ha='center', va='top', zorder=6)
+    ax.text(1.0, FR4_ZONE_H - 1.2, 'LOW-FREQUENCY ZONE  (PLL · baseband · MCU · power)',
+            color='w', fontsize=7.5, va='top', zorder=6)
+
+    draw_array(ax, rx_xf, 'Rx', 'RHCP (mirror)')
+    draw_array(ax, tx_xf, 'Tx', 'LHCP')
+
+    # ---------------------------------------------------------- chip + RF lines
+    cx, cy = CHIP_C
+    ax.add_patch(Rectangle((cx - CHIP / 2, cy - CHIP / 2), CHIP, CHIP, fc='#111', ec='w',
+                           lw=0.6, zorder=5))
+    ax.text(cx, cy + 2.7, 'BGT24LTR11', color='w', ha='center', fontsize=7, zorder=6,
+            weight='bold')
+    ax.plot([RX_IN[0], cx - CHIP / 2], [cy, cy], color='#f1c40f', lw=1.4, zorder=5)
+    ax.plot([cx + CHIP / 2, TX_IN[0]], [cy, cy], color='#f1c40f', lw=1.4, zorder=5)
+    ax.add_patch(Rectangle((cx + 3.0, cy - 0.35), 1.0, 0.7, fc='#e67e22', ec='k', lw=0.4,
+                           zorder=6))
+    ax.annotate('Tx pad', (cx + 3.5, cy - 0.4), (cx + 5.2, cy - 2.6), color='w',
+                fontsize=6.3, ha='center', arrowprops=dict(arrowstyle='-', color='w', lw=0.5),
+                zorder=6)
+    # via fence around the chip area, open where the two RF lines leave
+    gx0, gx1 = cx - 5.5, cx + 5.5
+    gy0, gy1 = cy - 4.0, cy + 4.0
+    fence(ax, [(gx0, cy + 1.0), (gx0, gy1), (gx1, gy1), (gx1, cy + 1.0)])
+    fence(ax, [(gx0, cy - 1.0), (gx0, gy0), (gx1, gy0), (gx1, cy - 1.0)])
+    # fence between the RF row and the low-frequency zone, and along the board edge
+    fence(ax, [(0.8, FR4_ZONE_H + 1.5), (W - 0.8, FR4_ZONE_H + 1.5)], pitch=1.5)
+    fence(ax, [(0.8, FR4_ZONE_H + 1.5), (0.8, H - 0.8), (W - 0.8, H - 0.8),
+               (W - 0.8, FR4_ZONE_H + 1.5)], pitch=1.5)
+
+    # ---------------------------------------------------------- low-frequency blocks
+    y_top = FR4_ZONE_H - 2.5
+    block(ax, XC - 9.5, y_top - 10.5, 19, 10.5,
+          'I/Q BASEBAND\n2× ADA4807-2 · 2× TS5A23157\nHPF 33 kHz / 20 Hz · 34 dB · LPF 900 kHz',
+          '#d6eaf8', fs=6.0)
+    block(ax, XC + 10, y_top - 9, 12, 9, 'PLL\nADF4159\n+ loop filter', '#fdebd0')
+    block(ax, XC + 23, y_top - 6, 7, 6, 'TCXO\n50 MHz', '#fdebd0')
+    block(ax, 3, 2.5, 21, 21, 'MCU\nSTM32F723\n(LQFP-144 shown,\n20×20 mm)\n2× ADC 2 MS/s\nUSB-HS PHY',
+          '#d5f5e3', fs=7)
+    block(ax, XC - 5, 0, 10, 7.5, 'USB-C\n(edge)', '#e8daef')
+    block(ax, W - 18, 2.5, 15, 10, 'POWER\nVBUS → ferrite\n3V3_RF LDO (low noise)\n'
+          '3V3_D LDO', '#fadbd8', fs=6.3)
+    block(ax, XC + 9, 4, 8, 5, 'SWD\nTag-Connect', '#eaecee', fs=6)
+    # signal paths (schematic arrows)
+    ar = dict(arrowstyle='->', color='#f7f9f9', lw=0.9)
+    ax.annotate('', (XC - 0.5, y_top), (cx - 0.5, cy - CHIP / 2), arrowprops=ar, zorder=6)
+    ax.text(cx - 1.0, gy0 - 6.0, 'IFI/IFQ', color='w', fontsize=6, zorder=6, ha='right')
+    ax.plot([cx + 1.0, cx + 1.0, cx + 2.8, cx + 2.8, XC + 12], 
+            [cy - CHIP / 2, gy0 - 1.0, gy0 - 2.5, FR4_ZONE_H + 0.5, y_top],
+            color='w', lw=0.9, zorder=6)
+    ax.annotate('', (XC + 12, y_top), (XC + 10.5, y_top + 1.2), arrowprops=ar, zorder=6)
+    ax.text(cx + 3.2, gy0 - 6.0, 'DIV_OUT\n÷16, 1.5 GHz\n50 Ω', color='w', fontsize=6,
+            zorder=6)
+    ax.plot([XC + 14, XC + 14, cx + 5.0, cx + 5.0, cx + 0.25, cx + 0.25],
+            [y_top, FR4_ZONE_H - 0.5, FR4_ZONE_H + 2.0, gy1 + 1.5, gy1 + 1.5, cy + CHIP / 2],
+            ls='--', color='#f5b041', lw=0.9, zorder=6)
+    ax.text(cx - 6.6, gy1 + 2.1, 'V_TUNE (pin 14) on L3', color='#f5b041',
+            fontsize=6, zorder=6)
+    ax.annotate('', (24, 12), (XC - 9.5, y_top - 6), arrowprops=ar, zorder=6)
+    ax.plot([XC + 14, XC + 14, 24], [y_top - 9, 14.5, 14.5], ls=':', color='w', lw=0.9,
+            zorder=6)
+    ax.text(25, 15.0, 'SPI', color='w', fontsize=6, zorder=6)
+    for hx, hy in [(3.5, H - 3.5), (W - 3.5, H - 3.5), (W - 3.5, 15.5), (27, 3.5)]:
+        ax.add_patch(Circle((hx, hy), 1.6, fc='#bdc3c7', ec='k', lw=0.5, zorder=4))
+        ax.add_patch(Circle((hx, hy), 0.8, fc='#1f5e3a', ec='none', zorder=4.5))
+
+    # ---------------------------------------------------------- dimensions
+    def dim(p0, p1, txt, off, vertical=False):
+        ax.annotate('', p1, p0, arrowprops=dict(arrowstyle='<->', color='k', lw=0.7))
+        m = (np.asarray(p0) + np.asarray(p1)) / 2
+        ax.text(m[0] + (off if vertical else 0), m[1] + (0 if vertical else off), txt,
+                fontsize=7, ha='center', va='center', rotation=90 if vertical else 0)
+    dim((0, -2.5), (W, -2.5), '%.0f mm' % W, -1.3)
+    dim((-2.5, 0), (-2.5, H), '%.0f mm' % H, -1.3, vertical=True)
+    e_gap = ARRAY_PITCH - 2 * HALF
+    dim((RX_C[0] + HALF, Y_RF + HALF + 2.6), (TX_C[0] - HALF, Y_RF + HALF + 2.6),
+        'edge gap %.1f mm = %.2f λ' % (e_gap, e_gap / LAM0), 1.0)
+    dim((RX_C[0], Y_RF - HALF - 2.2), (TX_C[0], Y_RF - HALF - 2.2),
+        'phase-centre spacing %.0f mm = %.1f λ' % (ARRAY_PITCH, ARRAY_PITCH / LAM0), 1.0)
+
+    ax.set_xlim(-5, W + 2)
+    ax.set_ylim(-5.5, H + 1.5)
+    ax.set_aspect('equal')
+    ax.axis('off')
+    ax.set_title('Board floorplan v0 — top view, %.0f × %.0f mm (to scale, real array geometry)'
+                 % (W, H), fontsize=11)
+
+    # ---------------------------------------------------------- chip zoom (schematic)
+    z = axz
+    S, P = 4.6, 1.1                       # drawn half-size and pin pitch (not to scale)
+    z.add_patch(Rectangle((-S, -S), 2 * S, 2 * S, fc='#1b1b1b', ec='k', zorder=3))
+    names = {1: 'VCC', 2: 'VEE', 3: 'RX', 4: 'VEE', 5: 'TX_ON', 6: 'IFQ', 7: 'IFI',
+             8: 'DIV_OUT', 9: 'VCC_DIV', 10: 'VEE', 11: 'TX', 12: 'VEE', 13: 'R_TUNE',
+             14: 'V_TUNE', 15: 'V_PTAT', 16: 'VCC_PTAT'}
+    off = [1.5 * P, 0.5 * P, -0.5 * P, -1.5 * P]
+    pin_xy = {}
+    for i in range(16):
+        p, side, k = i + 1, i // 4, i % 4
+        if side == 0:      # west, top -> bottom
+            xy, t, kw = (-S, off[k]), (-S + 0.25, off[k]), dict(ha='left', va='center')
+        elif side == 1:    # south, left -> right
+            xy, t, kw = (-off[k], -S), (-off[k], -S + 0.25), dict(ha='center', va='bottom',
+                                                                 rotation=90)
+        elif side == 2:    # east, bottom -> top
+            xy, t, kw = (S, -off[k]), (S - 0.25, -off[k]), dict(ha='right', va='center')
+        else:              # north, right -> left
+            xy, t, kw = (off[k], S), (off[k], S - 0.25), dict(ha='center', va='top',
+                                                             rotation=90)
+        pin_xy[p] = xy
+        hot = names[p] in ('RX', 'TX')
+        z.plot(*xy, 's', ms=5, color='#f1c40f' if hot else '#bbb', zorder=4)
+        z.text(*t, '%d %s' % (p, names[p]), fontsize=5.8, zorder=5,
+               color='#f7dc6f' if hot else 'w', weight='bold' if hot else None, **kw)
+    yr, yt = pin_xy[3][1], pin_xy[11][1]
+    z.add_patch(Rectangle((-12.5, yr - 0.3), 12.5 - S, 0.6, fc='#f1c40f', ec='none', zorder=2))
+    z.add_patch(Rectangle((S, yt - 0.3), 12.5 - S, 0.6, fc='#f1c40f', ec='none', zorder=2))
+    z.add_patch(Rectangle((7.0, yt - 0.55), 1.6, 1.1, fc='#e67e22', ec='k', lw=0.4, zorder=3))
+    for x0, x1, y in [(-12.3, -S - 0.4, yr), (S + 0.4, 12.3, yt)]:
+        for sg in (+1, -1):
+            xs = np.arange(x0, x1, 0.8)
+            z.plot(xs, np.full_like(xs, y + sg * 1.1), 'o', ms=2.4, color='#2c3e50', zorder=3)
+    z.text(-8.6, yr + 1.6, 'GCPW launch + RX match\n(UG133248 structures,\nre-done for 0.168 mm)',
+           fontsize=6.2, ha='center', va='bottom')
+    z.text(8.6, yt - 1.6, 'TX match + 3.5 dB pad\n+ GCPW→MSL taper', fontsize=6.2,
+           ha='center', va='top')
+    z.text(-12.7, yr, 'Rx array\nZin≈40 Ω', fontsize=6.2, ha='right', va='center')
+    z.text(12.7, yt, 'Tx array\nZin≈40 Ω', fontsize=6.2, ha='left', va='center')
+    z.text(0, -S - 0.6, 'south: IFQ · IFI · DIV_OUT → corridor → baseband & PLL\n'
+           'north: R_TUNE · V_TUNE · PTAT → loop filter end, via L3',
+           fontsize=6.5, ha='center', va='top')
+    z.set_xlim(-16, 16)
+    z.set_ylim(-8.2, 5.6)
+    z.set_aspect('equal')
+    z.axis('off')
+    z.set_title('BGT24LTR11N16 zone, top view, not to scale\n'
+                '(pin sides from datasheet Table 8: RX west, TX east)',
+                fontsize=9.5)
+
+    # ---------------------------------------------------------- stackup
+    layers = [  # name, thickness (mm, drawn not to scale), colour, note
+        ('L1  Cu 35 µm + ImAg/ENIG', 0.035, '#d4ac0d', 'antennas · feeds · RF chip · all parts'),
+        ('RO4350B core 0.168 mm (6.6 mil)', 0.168, '#f9e79f', 'εr 3.66 · tan δ 0.0037'),
+        ('L2  Cu — solid GND', 0.035, '#d4ac0d', 'RF reference, never cut'),
+        ('FR4 prepreg ~0.2 mm', 0.2, '#a9dfbf', 'bond ply'),
+        ('L3  Cu — power + slow signals', 0.035, '#d4ac0d', '3V3_RF / 3V3_D / V_TUNE'),
+        ('FR4 core ~0.36 mm', 0.36, '#7dcea0', 'stiffness'),
+        ('L4  Cu — digital routing + GND pour', 0.035, '#d4ac0d', 'nothing under the arrays'),
+    ]
+    y = 0
+    for name, t, col, note in layers:
+        hh = max(t, 0.06) * 2.2
+        axs.add_patch(Rectangle((0, y - hh), 1.6, hh, fc=col, ec='k', lw=0.5))
+        axs.text(1.7, y - hh / 2, name, fontsize=7.4, va='center')
+        axs.text(6.5, y - hh / 2, note, fontsize=6.8, va='center', color='#555')
+        y -= hh
+    axs.text(0, y - 0.18, 'total ≈ %.2f mm · through vias L1–L4 only (no blind vias); '
+             'GND stitching ≤ 1 mm pitch in RF zone' % sum(l[1] for l in layers),
+             fontsize=7, va='top')
+    axs.set_xlim(0, 9.6)
+    axs.set_ylim(y - 0.5, 0.1)
+    axs.axis('off')
+    axs.set_title('Proposed 4-layer hybrid stackup (Rogers over FR4, whole board)',
+                  fontsize=9.5)
+
+    out = ROOT / 'results' / 'hardware' / 'floorplan_v0.png'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=160, bbox_inches='tight')
+    print('board %.1f x %.1f mm, chip at (%.1f, %.1f), Tx in %s, Rx in %s, edge gap %.1f mm'
+          % (W, H, *CHIP_C, np.round(TX_IN, 2), np.round(RX_IN, 2), ARRAY_PITCH - 2 * HALF))
+    print(out)
+
+
+if __name__ == '__main__':
+    main()

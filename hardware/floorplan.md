@@ -1,0 +1,126 @@
+# Board floorplan v0 (discussion draft)
+
+First floorplan of the complete radar board: one PCB that carries the two 4×4 CP arrays,
+the BGT24LTR11 transceiver, the ADF4159 ramp PLL, the I/Q baseband, the MCU, USB and power.
+This is a **placement and stackup proposal to agree on before the KiCad schematic**, not a
+layout. Numbers come from `system/params.py`, `hardware/BOM.md` and the antenna model
+(`antenna/openems/patchsim/ring_array4x4.py`, v2 parameters).
+
+![Floorplan v0](../results/hardware/floorplan_v0.png)
+
+*Regenerate with `python hardware/floorplan/draw_floorplan.py`. The arrays in the figure are
+drawn from the real `RingArray4x4` geometry, so the sketch follows the antenna design.*
+
+## 1 · Board at a glance
+
+| Item | Proposal |
+|---|---|
+| Size | **76 × 68 mm**, 4 × M3 holes, single-sided assembly (all parts on L1) |
+| Zones | RF/antenna row on top (76 × 38 mm), low-frequency zone below (76 × 30 mm) |
+| Arrays | Rx 4×4 · chip · Tx 4×4 on one horizontal line; phase centres 40 mm apart (3.2 λ) |
+| Edge gap | 14.4 mm = **1.16 λ** between the array edges (inside the 0.7–1.2 λ target) |
+| Ground margin | ≥ 5.2 mm (0.42 λ) from the outer patches to the board edge |
+| Stackup | 4 layers, RO4350B 0.168 mm on top of FR4, ~0.9 mm total |
+| Beam | broadside, out of the component side; USB cable leaves from the bottom edge |
+
+## 2 · Stackup
+
+| Layer | Material | Use |
+|---|---|---|
+| L1 | Cu 35 µm (18 µm base + plating), immersion Ag or ENIG | arrays, feeds, RF chip, all components |
+| — | **RO4350B 0.168 mm (6.6 mil) core** | εr 3.66 (design value), the substrate every antenna sim uses |
+| L2 | Cu | **solid GND**, never cut: antenna ground and RF reference |
+| — | FR4 prepreg ~0.2 mm | bond ply |
+| L3 | Cu | 3V3_RF / 3V3_D planes, V_TUNE and slow control lines |
+| — | FR4 core ~0.36 mm | stiffness |
+| L4 | Cu | digital routing in the low-frequency zone, GND pour; **empty under the arrays** |
+
+A hybrid build is "Rogers on top of FR4 over the whole board", not Rogers in one area and FR4
+in another: the lateral zones are only placement rules. Only through vias are needed (L1–L2
+stitching can use the same through vias with clearances on L3/L4), which keeps the board in
+the standard hybrid offer of Eurocircuits / PCBWay. The finest feature is the 94 Ω patch
+transformer, **0.107 mm** wide: the fab must hold 4 mil lines with ±15 µm etch tolerance.
+
+## 3 · Chip placement and RF routing
+
+The BGT24LTR11N16 pinout (datasheet Table 8, counter-clockwise from pin 1) is exactly what
+the Tx | chip | Rx plan needs:
+
+| Side | Pins | Goes to |
+|---|---|---|
+| West | 1 VCC · 2 VEE · **3 RX** · 4 VEE | Rx array |
+| South | 5 TX_ON · 6 IFQ · 7 IFI · 8 DIV_OUT | baseband and PLL, down the corridor |
+| East | 9 VCC_DIV · 10 VEE · **11 TX** · 12 VEE | Tx pad, Tx array |
+| North | 13 R_TUNE · 14 V_TUNE · 15 V_PTAT · 16 VCC_PTAT | loop-filter output (V_TUNE), 16 kΩ R_TUNE |
+
+* **Array orientation.** The array model has its input on the −y edge. The Tx array is
+  rotated by −90° so the input faces the chip (west); the Rx array is the mirror image of the
+  Tx array about the board centre line, which gives the opposite CP hand and puts its input
+  facing the chip (east). Rotating a whole SR array does not change its hand.
+* **RF lines.** Each array input lands 0.67 mm above the array axis, so both inputs and the
+  chip lie on one line. Pin → array input is ~6 mm on each side (≈ 0.2 dB at 0.33 dB/cm):
+  GCPW launch at the pin, matching structure, then a taper to the 50 Ω microstrip
+  (0.368 mm) of the array input.
+* **Matching.** Infineon's user guide UG133248 gives the RX/TX matching structures for its
+  eval board on **0.254 mm** RO4350B (50 Ω = 0.52 mm). They must be **redone for 0.168 mm**;
+  the RX/TX pin impedance is still unconfirmed.
+* **Array input impedance.** The v2 array shows Zin ≈ 40 Ω. Either the array input section
+  is retuned to 50 Ω (the v3 input section idea) or the match at the chip absorbs it.
+* **Tx pad.** The 3.5 dB pad (AT1) sits on the Tx line, between the TX match and the array.
+* **Via fences.** Around the chip zone (open only where the two RF lines leave), along both
+  sides of each GCPW, along the board edge and between the RF row and the low-frequency
+  zone; ≤ 1 mm pitch (< λg/8) in the RF zone.
+
+### Tx–Rx isolation
+
+The 14.4 mm corridor between the arrays (1.16 λ) is the main isolation feature, together
+with the via fences and the opposite CP hands. Two points to keep in mind:
+
+1. UG133248 §3.4 reports that on the eval board TX–RX isolation is about **25 dB**, and about
+   **35 dB** with grounded compensation stubs next to the TX pin. That path (package and
+   pins) does not go through the antennas, so it can dominate the leakage whatever the
+   array-to-array coupling is. With Pt = +6 dBm, 35 dB gives −29 dBm at RX, close to the
+   −28 dBm IP1dB. This has to enter the leakage budget (`TX_RX_LEAK_PATH`,
+   `IP1DB_BACKOFF_DB` in `params.py`) and the compensation stubs must be part of our chip
+   footprint.
+2. The ≥ 44 dB array-to-array target is verified by a Tx+Rx full-wave run (both arrays,
+   corridor, fences). This needs the Mac after the current far-field run.
+
+## 4 · Low-frequency zone
+
+* **I/Q baseband** directly south of the chip, at the end of the corridor: IFI/IFQ are
+  short, symmetric, and do not cross the arrays. 2 × ADA4807-2, 2 × TS5A23157, HPF/LPF.
+* **PLL** (ADF4159, LFCSP-24) south-east, next to DIV_OUT (pin 8 is the south-east corner
+  pin). DIV_OUT → RFIN is a short 50 Ω line at 1.5 GHz, with room for a buffer amp
+  footprint (O-3: DIV_OUT level vs RFIN sensitivity). The loop filter sits at the PLL; its
+  last RC is placed next to pin 14 and V_TUNE runs up the corridor on L3. TCXO next to
+  the PLL, away from the Rx side.
+* **Divider ratio.** DIV_OUT gives ÷16 only with **VCC_PTAT = 0 V** (datasheet Table 6;
+  3.3 V gives ÷8192). V_PTAT stays unused because the PLL drives V_TUNE.
+* **MCU** south-west, under the Rx array but on the other side of the L2 ground and the
+  zone fence. ADC inputs come from the baseband, SPI to the PLL.
+* **USB-C** at the bottom edge, in the centre, with the HS pair kept short to the MCU.
+* **Power**: VBUS → ferrite → two LDOs, 3V3_RF (low noise, BGT24 + ADF4159 + TCXO) and
+  3V3_D (MCU, USB). Budget ≈ 260 mA (`docs/architecture.md`).
+
+## 5 · Open decisions
+
+| # | Decision | Proposal |
+|---|---|---|
+| L-1 | Array pitch / edge gap | 40 mm / 1.16 λ (best isolation in the target range). 0.8 λ would save ~4 mm in width. |
+| L-2 | Assembly | Single-sided, 76 × 68 mm. Double-sided (MCU and power under the Rx array) would give ~76 × 42 mm, but needs two reflow passes and a more costly assembly. |
+| L-3 | Surface finish / mask | Immersion silver, or ENIG if the fab only offers that (the nickel adds loss at 24 GHz); no solder mask on the RF zone. |
+| L-4 | 50 Ω interface | Retune the array input to 50 Ω so that chip match and array can be verified separately. |
+| L-5 | Tx pad part | 0402 thin-film attenuator rated ≥ 26 GHz, or a printed resistive pad. |
+| L-6 | MCU package | The STM32F723 part number with the on-chip HS PHY decides the package (shown as LQFP-144). |
+| L-7 | Test access | A U.FL or test pad on DIV_OUT (1.5 GHz), to check the VCO with a cheap SDR/counter, since there is no VNA. |
+| L-8 | Fab | Eurocircuits or PCBWay hybrid RO4350B + FR4, 4 mil lines. |
+
+## 6 · Next steps
+
+1. Agree L-1 … L-8.
+2. Export the arrays from the Python model straight to KiCad footprints (`.kicad_mod`
+   polygons), so KiCad and openEMS use the same geometry.
+3. Chip footprint + GCPW launch + matching on 0.168 mm, sim in openEMS.
+4. Tx+Rx isolation run (both arrays, corridor, fences), after the current Mac run.
+5. KiCad schematic from `hardware/BOM.md`, then placement following this floorplan.
