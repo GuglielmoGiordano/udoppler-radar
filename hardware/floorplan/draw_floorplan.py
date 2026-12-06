@@ -189,7 +189,7 @@ def main():
     bb(10.25, 4.25, 15.5, 15.5, 'MCU\nSTM32F723VET6\nLQFP-100 14×14\n2× ADC 2 MS/s · USB-HS PHY',
        '#d5f5e3', 6.8)
     bb(26.7, 6.6, 3.7, 2.9, 'HSE', '#d5f5e3', 5.8)
-    bb(27.5, 14.5, 5.0, 4.0, 'SWD\nTag-Connect', '#eaecee', 5.8)
+    bb(66.5, 14.0, 7.0, 4.0, 'SWD\nTag-Connect', '#eaecee', 5.8)
     bb(W / 2 + 2.0 - 5.3, 0, 10.6, 7.9, 'USB-C\n(HS pair)', '#e8daef')
     bb(48.0, 5.4, 2.0, 1.2, 'FB', '#fadbd8', 5.0)
     bb(54.5, 7.5, 3.0, 3.0, 'LDO\nRF', '#fadbd8', 5.2)

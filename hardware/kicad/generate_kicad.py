@@ -199,13 +199,17 @@ COORD = re.compile(r'\((at|start|end|center|mid|xy) (-?[\d.]+) (-?[\d.]+)(?: (-?
 
 
 def flip_to_bottom(txt):
-    """Library footprint (top side) -> the same footprint placed on the bottom side.
-    KiCad flips about the Y axis: x -> -x, angles negate, F.* layers -> B.*, text mirrored."""
+    """Library footprint (top side) -> the same footprint on the bottom side, stored the way
+    KiCad stores it: local y mirrored (x kept), footprint rotation 180 deg (set in place()),
+    pad/text angles -a + 180, F.* layers -> B.*, text mirrored. World result: the part
+    mirrored in x about its centre, viewed from the bottom side."""
     def mir(m):
         key, x, y, a = m.group(1), float(m.group(2)), float(m.group(3)), m.group(4)
-        out = '(%s %g %g' % (key, -x + 0.0, y)
-        if a is not None:
-            out += ' %g' % (-float(a) + 0.0)
+        out = '(%s %g %g' % (key, x + 0.0, -y + 0.0)
+        if key == 'at':
+            out += ' %g' % ((180.0 - (float(a) if a is not None else 0.0)) % 360 + 0.0)
+        elif a is not None:
+            out += ' %g' % float(a)
         return out + ')'
     txt = COORD.sub(mir, txt)
     txt = SWAP.sub(lambda m: '"B.%s"' % m.group(1), txt)
@@ -226,8 +230,9 @@ def place(name, ref, value, x, y, nets=None, side='F'):
     txt = re.sub(r'\n\s*\(generator "[^"]*"\)', '', txt, count=1)
     txt = re.sub(r'\n\s*\(generator_version "[^"]*"\)', '', txt, count=1)
     lay = 'B.Cu' if side == 'B' else 'F.Cu'
-    txt = txt.replace('(layer "%s")' % lay, '(layer "%s")\n\t(uuid "%s")\n\t(at %g %g)'
-                      % (lay, uid(), X, Y), 1)
+    rot = ' 180' if side == 'B' else ''
+    txt = txt.replace('(layer "%s")' % lay, '(layer "%s")\n\t(uuid "%s")\n\t(at %g %g%s)'
+                      % (lay, uid(), X, Y, rot), 1)
     txt = re.sub(r'\(property "Reference" "[^"]*"', '(property "Reference" "%s"' % ref, txt,
                  count=1)
     txt = re.sub(r'\(property "Value" "[^"]*"', '(property "Value" "%s"' % value, txt, count=1)
@@ -258,7 +263,7 @@ PARTS = [   # ref, footprint, value, x, y, side
     # --- bottom face (L4), everything digital: MCU, USB, power (nothing under the arrays)
     ('U7', 'LQFP-100_14x14mm_P0.5mm', 'STM32F723VET6', 18.0, 12.0, 'B'),
     ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', 'HSE crystal', 29.0, 8.0, 'B'),
-    ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 30.0, 16.5, 'B'),
+    ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 70.0, 16.0, 'B'),
     ('J1', 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'USB-C', W / 2 + 2.0, 3.675, 'B'),
     ('FB1', 'L_0603_1608Metric', 'Ferrite VBUS', 49.0, 6.0, 'B'),
     ('U8', 'SOT-23-5', 'TLV75733P 3V3_RF', 56.0, 9.0, 'B'),

@@ -59,7 +59,7 @@
 	(net 2 "VBUS")
 	(footprint "udoppler:ANT_4x4_RX_BLACKBOX"
 		(layer "F.Cu")
-		(uuid "5423ff33-f244-43ee-a843-eba3544c088f")
+		(uuid "5bb1ef10-1fc8-4170-8038-f42aa14d38e6")
 		(at 118 124)
 		(descr "RX 4x4 CP patch array (ring-fed 2x2 SR sub-arrays, RingArray4x4 v2), BLACK BOX: courtyard and 50 ohm port only. Geometry export from patchsim later.")
 		(tags "antenna array 24GHz")
@@ -81,7 +81,7 @@
 	)
 	(footprint "udoppler:ANT_4x4_TX_BLACKBOX"
 		(layer "F.Cu")
-		(uuid "6d294d39-171c-4289-8dd4-58e3686cda32")
+		(uuid "0b61e720-ed30-448d-8350-ed4d3e1717cc")
 		(at 158 124)
 		(descr "TX 4x4 CP patch array (ring-fed 2x2 SR sub-arrays, RingArray4x4 v2), BLACK BOX: courtyard and 50 ohm port only. Geometry export from patchsim later.")
 		(tags "antenna array 24GHz")
@@ -103,7 +103,7 @@
 	)
 	(footprint "udoppler:BGT24LTR11N16_TSNP-16-9"
 		(layer "F.Cu")
-		(uuid "57876adc-8b76-4d7e-a535-e9ff572d7d2c")
+		(uuid "7e33bc50-9d88-41c7-b01b-6edbcfebdd9f")
 		(at 138 123.33)
 		(descr "Infineon BGT24LTR11N16 24 GHz transceiver, TSNP-16-9 2.4x2.4 mm. Datasheet V1.33 Fig. 3/5. Centre pad assumed GND (not named in the datasheet). RF launch/matching per UG133248, to be redone for 0.168 mm RO4350B.")
 		(tags "radar 24GHz TSNP BGT24")
@@ -157,7 +157,7 @@
 	)
 	(footprint "udoppler:ATT_4pad_1x1mm_PLACEHOLDER"
 		(layer "F.Cu")
-		(uuid "92432791-2e75-4b8d-8978-7113e517d420")
+		(uuid "76eddf0b-6345-4c4b-9bfc-7d2488cc8ef6")
 		(at 141.8 123.33)
 		(descr "PLACEHOLDER thin-film chip attenuator 1x1 mm, IN-GND-OUT-GND. Replace with the chosen part (L-5).")
 		(tags "attenuator RF")
@@ -180,7 +180,7 @@
 	)
 	(footprint "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm"
 		(layer "F.Cu")
-		(uuid "b65a2ab6-bfe8-4c0b-9ad0-69e6ab0be4a9")
+		(uuid "a8f56b04-17b5-46c4-b0f8-ccf07e19bd54")
 		(at 152 149.5)
 		(descr "QFN, 24 Pin (https://www.alldatasheet.com/datasheet-pdf/pdf/1159021/ALFA/AS3330.html)")
 		(tags "QFN NoLead")
@@ -697,7 +697,7 @@
 	)
 	(footprint "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm"
 		(layer "F.Cu")
-		(uuid "bd772a16-3643-435e-91d8-77199663a59a")
+		(uuid "8b699bf5-21a6-4b0b-933b-cbe6658ac7d4")
 		(at 163 147.5)
 		(descr "Abracon ASE, Miniature Crystal Clock Oscillator, 3.2x2.5mm package, SMD, http://www.abracon.com/Oscillators/ASEseries.pdf")
 		(tags "SMD SMT crystal oscillator")
@@ -836,7 +836,7 @@
 	)
 	(footprint "Package_SO:MSOP-8_3x3mm_P0.65mm"
 		(layer "F.Cu")
-		(uuid "e8846500-2a5a-4c23-90fb-66a4b59d7e14")
+		(uuid "5ce4c74d-79bf-49db-841e-4083813e6727")
 		(at 134 149.5)
 		(descr "MSOP, 8 Pin (https://www.jedec.org/system/files/docs/mo-187F.pdf variant AA)")
 		(tags "MSOP SO")
@@ -1136,7 +1136,7 @@
 	)
 	(footprint "Package_SO:MSOP-8_3x3mm_P0.65mm"
 		(layer "F.Cu")
-		(uuid "f991e43d-fb47-4451-af4a-4dd997912861")
+		(uuid "d20f8397-2ecd-458a-8a14-d95e662ab0d4")
 		(at 142 149.5)
 		(descr "MSOP, 8 Pin (https://www.jedec.org/system/files/docs/mo-187F.pdf variant AA)")
 		(tags "MSOP SO")
@@ -1436,7 +1436,7 @@
 	)
 	(footprint "Package_SO:MSOP-10_3x3mm_P0.5mm"
 		(layer "F.Cu")
-		(uuid "4355797a-8835-4dba-9a35-1f5396bad646")
+		(uuid "9f2ebd4b-98ba-4e69-a09c-d09f77568dcf")
 		(at 134 155.5)
 		(descr "MSOP, 10 Pin (JEDEC MO-187 variation BA, 0.85mm body thickness, https://www.jedec.org/system/files/docs/mo-187F.pdf)")
 		(tags "MSOP SO TSSOP-10_3x3mm_P0.5mm")
@@ -1748,7 +1748,7 @@
 	)
 	(footprint "Package_SO:MSOP-10_3x3mm_P0.5mm"
 		(layer "F.Cu")
-		(uuid "b4f48247-3402-4a07-bd5d-82f3c8790c70")
+		(uuid "91e200ba-074c-4838-8830-55cf0c24c15a")
 		(at 142 155.5)
 		(descr "MSOP, 10 Pin (JEDEC MO-187 variation BA, 0.85mm body thickness, https://www.jedec.org/system/files/docs/mo-187F.pdf)")
 		(tags "MSOP SO TSSOP-10_3x3mm_P0.5mm")
@@ -2060,12 +2060,12 @@
 	)
 	(footprint "Package_QFP:LQFP-100_14x14mm_P0.5mm"
 		(layer "B.Cu")
-		(uuid "00fbe8fe-b883-4abe-921c-f49787b94676")
-		(at 118 154)
+		(uuid "89b92bee-aadc-42ef-a03a-df333c14924c")
+		(at 118 154 180)
 		(descr "LQFP, 100 Pin (https://www.nxp.com/docs/en/package-information/SOT407-1.pdf)")
 		(tags "LQFP QFP")
 		(property "Reference" "U7"
-			(at 0 -9.43 0)
+			(at 0 9.43 180)
 			(layer "B.SilkS")
 			(effects
 				(font
@@ -2075,7 +2075,7 @@
 			)
 		)
 		(property "Value" "STM32F723VET6"
-			(at 0 9.43 0)
+			(at 0 -9.43 180)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -2085,7 +2085,7 @@
 			)
 		)
 		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
 			(effects
@@ -2098,53 +2098,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 7.11 -7.11)
-			(end 6.41 -7.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start 7.11 -6.41)
-			(end 7.11 -7.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start 7.11 7.11)
-			(end 7.11 6.41)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start 6.41 7.11)
-			(end 7.11 7.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start -6.41 -7.11)
-			(end -7.11 -7.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start -7.11 -7.11)
-			(end -7.11 -6.41)
+			(start -7.11 7.11)
+			(end -6.41 7.11)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -2161,8 +2116,53 @@
 			(layer "B.SilkS")
 		)
 		(fp_line
-			(start -7.11 7.11)
-			(end -6.41 7.11)
+			(start -7.11 -7.11)
+			(end -7.11 -6.41)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start -6.41 -7.11)
+			(end -7.11 -7.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 6.41 7.11)
+			(end 7.11 7.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 7.11 7.11)
+			(end 7.11 6.41)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 7.11 -6.41)
+			(end 7.11 -7.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 7.11 -7.11)
+			(end 6.41 -7.11)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -2171,9 +2171,9 @@
 		)
 		(fp_poly
 			(pts
-				(xy 7.75 -6.41)
-				(xy 8.09 -6.88)
-				(xy 7.41 -6.88)
+				(xy -7.75 6.41)
+				(xy -8.09 6.88)
+				(xy -7.41 6.88)
 			)
 			(stroke
 				(width 0.12)
@@ -2183,161 +2183,8 @@
 			(layer "B.SilkS")
 		)
 		(fp_line
-			(start 8.73 -6.4)
-			(end 7.25 -6.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 8.73 6.4)
-			(end 8.73 -6.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 7.25 -7.25)
-			(end 6.4 -7.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 7.25 -6.4)
-			(end 7.25 -7.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 7.25 6.4)
-			(end 8.73 6.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 7.25 7.25)
-			(end 7.25 6.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 6.4 -8.73)
-			(end -6.4 -8.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 6.4 -7.25)
-			(end 6.4 -8.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 6.4 7.25)
-			(end 7.25 7.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 6.4 8.73)
-			(end 6.4 7.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -6.4 -8.73)
-			(end -6.4 -7.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -6.4 -7.25)
-			(end -7.25 -7.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -6.4 7.25)
-			(end -6.4 8.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -6.4 8.73)
-			(end 6.4 8.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -7.25 -7.25)
-			(end -7.25 -6.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -7.25 -6.4)
-			(end -8.73 -6.4)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -7.25 6.4)
-			(end -7.25 7.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -7.25 7.25)
-			(end -6.4 7.25)
+			(start -8.73 6.4)
+			(end -7.25 6.4)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -2354,8 +2201,161 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start -8.73 6.4)
-			(end -7.25 6.4)
+			(start -7.25 7.25)
+			(end -6.4 7.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start -7.25 6.4)
+			(end -7.25 7.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start -7.25 -6.4)
+			(end -8.73 -6.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start -7.25 -7.25)
+			(end -7.25 -6.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start -6.4 8.73)
+			(end 6.4 8.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start -6.4 7.25)
+			(end -6.4 8.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start -6.4 -7.25)
+			(end -7.25 -7.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start -6.4 -8.73)
+			(end -6.4 -7.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 6.4 8.73)
+			(end 6.4 7.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 6.4 7.25)
+			(end 7.25 7.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 6.4 -7.25)
+			(end 6.4 -8.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 6.4 -8.73)
+			(end -6.4 -8.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 7.25 7.25)
+			(end 7.25 6.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 7.25 6.4)
+			(end 8.73 6.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 7.25 -6.4)
+			(end 7.25 -7.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 7.25 -7.25)
+			(end 6.4 -7.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 8.73 6.4)
+			(end 8.73 -6.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 8.73 -6.4)
+			(end 7.25 -6.4)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -2364,11 +2364,11 @@
 		)
 		(fp_poly
 			(pts
-				(xy 6 -7)
-				(xy -7 -7)
-				(xy -7 7)
+				(xy -6 7)
 				(xy 7 7)
-				(xy 7 -6)
+				(xy 7 -7)
+				(xy -7 -7)
+				(xy -7 6)
 			)
 			(stroke
 				(width 0.1)
@@ -2378,7 +2378,7 @@
 			(layer "B.Fab")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -2388,601 +2388,601 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at 7.675 -6)
+			(at -7.675 6 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "2" smd roundrect
-			(at 7.675 -5.5)
+			(at -7.675 5.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "3" smd roundrect
-			(at 7.675 -5)
+			(at -7.675 5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "4" smd roundrect
-			(at 7.675 -4.5)
+			(at -7.675 4.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "5" smd roundrect
-			(at 7.675 -4)
+			(at -7.675 4 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "6" smd roundrect
-			(at 7.675 -3.5)
+			(at -7.675 3.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "7" smd roundrect
-			(at 7.675 -3)
+			(at -7.675 3 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "8" smd roundrect
-			(at 7.675 -2.5)
+			(at -7.675 2.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "9" smd roundrect
-			(at 7.675 -2)
+			(at -7.675 2 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "10" smd roundrect
-			(at 7.675 -1.5)
+			(at -7.675 1.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "11" smd roundrect
-			(at 7.675 -1)
+			(at -7.675 1 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "12" smd roundrect
-			(at 7.675 -0.5)
+			(at -7.675 0.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "13" smd roundrect
-			(at 7.675 0)
+			(at -7.675 0 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "14" smd roundrect
-			(at 7.675 0.5)
+			(at -7.675 -0.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "15" smd roundrect
-			(at 7.675 1)
+			(at -7.675 -1 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "16" smd roundrect
-			(at 7.675 1.5)
+			(at -7.675 -1.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "17" smd roundrect
-			(at 7.675 2)
+			(at -7.675 -2 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "18" smd roundrect
-			(at 7.675 2.5)
+			(at -7.675 -2.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "19" smd roundrect
-			(at 7.675 3)
+			(at -7.675 -3 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "20" smd roundrect
-			(at 7.675 3.5)
+			(at -7.675 -3.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "21" smd roundrect
-			(at 7.675 4)
+			(at -7.675 -4 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "22" smd roundrect
-			(at 7.675 4.5)
+			(at -7.675 -4.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "23" smd roundrect
-			(at 7.675 5)
+			(at -7.675 -5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "24" smd roundrect
-			(at 7.675 5.5)
+			(at -7.675 -5.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "25" smd roundrect
-			(at 7.675 6)
+			(at -7.675 -6 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "26" smd roundrect
-			(at 6 7.675)
+			(at -6 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "27" smd roundrect
-			(at 5.5 7.675)
+			(at -5.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "28" smd roundrect
-			(at 5 7.675)
+			(at -5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "29" smd roundrect
-			(at 4.5 7.675)
+			(at -4.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "30" smd roundrect
-			(at 4 7.675)
+			(at -4 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "31" smd roundrect
-			(at 3.5 7.675)
+			(at -3.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "32" smd roundrect
-			(at 3 7.675)
+			(at -3 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "33" smd roundrect
-			(at 2.5 7.675)
+			(at -2.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "34" smd roundrect
-			(at 2 7.675)
+			(at -2 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "35" smd roundrect
-			(at 1.5 7.675)
+			(at -1.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "36" smd roundrect
-			(at 1 7.675)
+			(at -1 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "37" smd roundrect
-			(at 0.5 7.675)
+			(at -0.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "38" smd roundrect
-			(at 0 7.675)
+			(at 0 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "39" smd roundrect
-			(at -0.5 7.675)
+			(at 0.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "40" smd roundrect
-			(at -1 7.675)
+			(at 1 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "41" smd roundrect
-			(at -1.5 7.675)
+			(at 1.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "42" smd roundrect
-			(at -2 7.675)
+			(at 2 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "43" smd roundrect
-			(at -2.5 7.675)
+			(at 2.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "44" smd roundrect
-			(at -3 7.675)
+			(at 3 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "45" smd roundrect
-			(at -3.5 7.675)
+			(at 3.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "46" smd roundrect
-			(at -4 7.675)
+			(at 4 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "47" smd roundrect
-			(at -4.5 7.675)
+			(at 4.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "48" smd roundrect
-			(at -5 7.675)
+			(at 5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "49" smd roundrect
-			(at -5.5 7.675)
+			(at 5.5 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "50" smd roundrect
-			(at -6 7.675)
+			(at 6 -7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "51" smd roundrect
-			(at -7.675 6)
+			(at 7.675 -6 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "52" smd roundrect
-			(at -7.675 5.5)
+			(at 7.675 -5.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "53" smd roundrect
-			(at -7.675 5)
+			(at 7.675 -5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "54" smd roundrect
-			(at -7.675 4.5)
+			(at 7.675 -4.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "55" smd roundrect
-			(at -7.675 4)
+			(at 7.675 -4 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "56" smd roundrect
-			(at -7.675 3.5)
+			(at 7.675 -3.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "57" smd roundrect
-			(at -7.675 3)
+			(at 7.675 -3 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "58" smd roundrect
-			(at -7.675 2.5)
+			(at 7.675 -2.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "59" smd roundrect
-			(at -7.675 2)
+			(at 7.675 -2 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "60" smd roundrect
-			(at -7.675 1.5)
+			(at 7.675 -1.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "61" smd roundrect
-			(at -7.675 1)
+			(at 7.675 -1 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "62" smd roundrect
-			(at -7.675 0.5)
+			(at 7.675 -0.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "63" smd roundrect
-			(at -7.675 0)
+			(at 7.675 0 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "64" smd roundrect
-			(at -7.675 -0.5)
+			(at 7.675 0.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "65" smd roundrect
-			(at -7.675 -1)
+			(at 7.675 1 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "66" smd roundrect
-			(at -7.675 -1.5)
+			(at 7.675 1.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "67" smd roundrect
-			(at -7.675 -2)
+			(at 7.675 2 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "68" smd roundrect
-			(at -7.675 -2.5)
+			(at 7.675 2.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "69" smd roundrect
-			(at -7.675 -3)
+			(at 7.675 3 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "70" smd roundrect
-			(at -7.675 -3.5)
+			(at 7.675 3.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "71" smd roundrect
-			(at -7.675 -4)
+			(at 7.675 4 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "72" smd roundrect
-			(at -7.675 -4.5)
+			(at 7.675 4.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "73" smd roundrect
-			(at -7.675 -5)
+			(at 7.675 5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "74" smd roundrect
-			(at -7.675 -5.5)
+			(at 7.675 5.5 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "75" smd roundrect
-			(at -7.675 -6)
+			(at 7.675 6 180)
 			(size 1.6 0.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "76" smd roundrect
-			(at -6 -7.675)
+			(at 6 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "77" smd roundrect
-			(at -5.5 -7.675)
+			(at 5.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "78" smd roundrect
-			(at -5 -7.675)
+			(at 5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "79" smd roundrect
-			(at -4.5 -7.675)
+			(at 4.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "80" smd roundrect
-			(at -4 -7.675)
+			(at 4 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "81" smd roundrect
-			(at -3.5 -7.675)
+			(at 3.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "82" smd roundrect
-			(at -3 -7.675)
+			(at 3 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "83" smd roundrect
-			(at -2.5 -7.675)
+			(at 2.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "84" smd roundrect
-			(at -2 -7.675)
+			(at 2 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "85" smd roundrect
-			(at -1.5 -7.675)
+			(at 1.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "86" smd roundrect
-			(at -1 -7.675)
+			(at 1 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "87" smd roundrect
-			(at -0.5 -7.675)
+			(at 0.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "88" smd roundrect
-			(at 0 -7.675)
+			(at 0 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "89" smd roundrect
-			(at 0.5 -7.675)
+			(at -0.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "90" smd roundrect
-			(at 1 -7.675)
+			(at -1 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "91" smd roundrect
-			(at 1.5 -7.675)
+			(at -1.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "92" smd roundrect
-			(at 2 -7.675)
+			(at -2 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "93" smd roundrect
-			(at 2.5 -7.675)
+			(at -2.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "94" smd roundrect
-			(at 3 -7.675)
+			(at -3 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "95" smd roundrect
-			(at 3.5 -7.675)
+			(at -3.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "96" smd roundrect
-			(at 4 -7.675)
+			(at -4 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "97" smd roundrect
-			(at 4.5 -7.675)
+			(at -4.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "98" smd roundrect
-			(at 5 -7.675)
+			(at -5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "99" smd roundrect
-			(at 5.5 -7.675)
+			(at -5.5 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "100" smd roundrect
-			(at 6 -7.675)
+			(at -6 7.675 180)
 			(size 0.3 1.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -3002,11 +3002,11 @@
 	)
 	(footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 		(layer "B.Cu")
-		(uuid "a6f23d16-9f2f-4cde-a027-5857476a1b63")
-		(at 129 158)
+		(uuid "3530b395-5491-4926-947b-b17b4115d1df")
+		(at 129 158 180)
 		(descr "SMD3225/4, Crystal, 3.2x2.5mm package, SMD, http://www.txccrystal.com/images/pdf/7m-accuracy.pdf")
 		(property "Reference" "Y2"
-			(at 0 -2.45 0)
+			(at 0 2.45 180)
 			(layer "B.SilkS")
 			(effects
 				(font
@@ -3016,7 +3016,7 @@
 			)
 		)
 		(property "Value" "HSE crystal"
-			(at 0 2.45 0)
+			(at 0 -2.45 180)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -3026,7 +3026,7 @@
 			)
 		)
 		(property "KiLib_Generator" "crystal_resonator_oscillator"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
 			(effects
@@ -3039,8 +3039,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 2.06 -1.71)
-			(end 2.06 1.71)
+			(start -2.06 1.71)
+			(end -2.06 -1.71)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3048,8 +3048,8 @@
 			(layer "B.SilkS")
 		)
 		(fp_line
-			(start 2.06 1.71)
-			(end -2.06 1.71)
+			(start -2.06 -1.71)
+			(end 2.06 -1.71)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3057,8 +3057,8 @@
 			(layer "B.SilkS")
 		)
 		(fp_rect
-			(start 2.1 -1.75)
-			(end -2.1 1.75)
+			(start -2.1 1.75)
+			(end 2.1 -1.75)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3068,11 +3068,11 @@
 		)
 		(fp_poly
 			(pts
-				(xy -1.6 -1.25)
-				(xy -1.6 1.25)
-				(xy 0.975 1.25)
-				(xy 1.6 0.625)
+				(xy 1.6 1.25)
 				(xy 1.6 -1.25)
+				(xy -0.975 -1.25)
+				(xy -1.6 -0.625)
+				(xy -1.6 1.25)
 			)
 			(stroke
 				(width 0.1)
@@ -3082,7 +3082,7 @@
 			(layer "B.Fab")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -3092,25 +3092,25 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at 1.1 0.85)
+			(at -1.1 -0.85 180)
 			(size 1.4 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.208333)
 		)
 		(pad "2" smd roundrect
-			(at -1.1 0.85)
+			(at 1.1 -0.85 180)
 			(size 1.4 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.208333)
 		)
 		(pad "3" smd roundrect
-			(at -1.1 -0.85)
+			(at 1.1 0.85 180)
 			(size 1.4 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.208333)
 		)
 		(pad "4" smd roundrect
-			(at 1.1 -0.85)
+			(at -1.1 0.85 180)
 			(size 1.4 1.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.208333)
@@ -3130,12 +3130,12 @@
 	)
 	(footprint "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical"
 		(layer "B.Cu")
-		(uuid "0766642b-67b1-4654-8f1c-20cb61ff24a9")
-		(at 130 149.5)
+		(uuid "0caac38b-b4a4-4a86-a446-4da78e920f1a")
+		(at 170 150 180)
 		(descr "Tag-Connect programming header; http://www.tag-connect.com/Materials/TC2030-IDC-NL.pdf")
 		(tags "tag connect programming header pogo pins")
 		(property "Reference" "J2"
-			(at 0 2.7 0)
+			(at 0 -2.7 180)
 			(layer "B.SilkS")
 			(uuid "adf8cbe6-3f0f-433b-af61-fe5b4bf73d8e")
 			(effects
@@ -3146,7 +3146,7 @@
 			)
 		)
 		(property "Value" "SWD"
-			(at 0 -2.3 0)
+			(at 0 2.3 180)
 			(layer "B.Fab")
 			(uuid "9b218149-ded9-4af9-94db-b0a7aba25e7f")
 			(effects
@@ -3157,7 +3157,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -3170,7 +3170,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -3185,8 +3185,8 @@
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 1.905 1.27)
-			(end 1.905 0.635)
+			(start -1.905 -1.27)
+			(end -1.905 -0.635)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3195,44 +3195,14 @@
 			(uuid "2440e6d4-0daf-4eec-97b9-5f81bb5a2431")
 		)
 		(fp_line
-			(start 1.27 1.27)
-			(end 1.905 1.27)
+			(start -1.27 -1.27)
+			(end -1.905 -1.27)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "a1bfd8f7-261d-4234-ae80-8c64873e2ab7")
-		)
-		(fp_line
-			(start 3.5 -2)
-			(end -3.5 -2)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "1aba0165-c4dd-4219-baab-525735b4a8cc")
-		)
-		(fp_line
-			(start 3.5 2)
-			(end 3.5 -2)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "538e511d-087a-4738-8dd5-a78e43f1258e")
-		)
-		(fp_line
-			(start -3.5 -2)
-			(end -3.5 2)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "c27a14a3-5c92-4f97-919d-858062e7897f")
 		)
 		(fp_line
 			(start -3.5 2)
@@ -3242,10 +3212,40 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
+			(uuid "1aba0165-c4dd-4219-baab-525735b4a8cc")
+		)
+		(fp_line
+			(start -3.5 -2)
+			(end -3.5 2)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "538e511d-087a-4738-8dd5-a78e43f1258e")
+		)
+		(fp_line
+			(start 3.5 2)
+			(end 3.5 -2)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "c27a14a3-5c92-4f97-919d-858062e7897f")
+		)
+		(fp_line
+			(start 3.5 -2)
+			(end -3.5 -2)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
 			(uuid "5de5fc8c-7a09-4f5e-9bc8-491057a1e53e")
 		)
 		(fp_text user "KEEPOUT"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "Cmts.User")
 			(uuid "d8cc238d-09dd-4065-911b-3899f2c71b14")
 			(effects
@@ -3256,7 +3256,7 @@
 			)
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "B.Fab")
 			(uuid "0b8bdf4a-3622-41ae-b951-b4f24098fe4f")
 			(effects
@@ -3267,58 +3267,58 @@
 			)
 		)
 		(pad "" np_thru_hole circle
-			(at 2.54 0)
+			(at -2.54 0 180)
 			(size 0.9906 0.9906)
 			(drill 0.9906)
 			(layers "*.Cu" "*.Mask")
 			(uuid "d1d5cec1-b481-4d06-9a3c-dc2f3d9efa4c")
 		)
 		(pad "" np_thru_hole circle
-			(at -2.54 -1.016)
+			(at 2.54 1.016 180)
 			(size 0.9906 0.9906)
 			(drill 0.9906)
 			(layers "*.Cu" "*.Mask")
 			(uuid "5355c404-a36b-488e-85f1-52eda51b75c4")
 		)
 		(pad "" np_thru_hole circle
-			(at -2.54 1.016)
+			(at 2.54 -1.016 180)
 			(size 0.9906 0.9906)
 			(drill 0.9906)
 			(layers "*.Cu" "*.Mask")
 			(uuid "14111820-4228-41d0-8072-7edac6bf4aba")
 		)
 		(pad "1" connect circle
-			(at 1.27 0.635)
+			(at -1.27 -0.635 180)
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(uuid "b1f4cea2-d8ed-485d-973e-f1a377c554e8")
 		)
 		(pad "2" connect circle
-			(at 1.27 -0.635)
+			(at -1.27 0.635 180)
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(uuid "45d8e94f-155b-406c-98b5-a8dc2b802a24")
 		)
 		(pad "3" connect circle
-			(at 0 0.635)
+			(at 0 -0.635 180)
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(uuid "ffacf613-4810-41ca-a086-cb7e3056446a")
 		)
 		(pad "4" connect circle
-			(at 0 -0.635)
+			(at 0 0.635 180)
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(uuid "659e371b-5f69-4ef0-9f3c-600bba994579")
 		)
 		(pad "5" connect circle
-			(at -1.27 0.635)
+			(at 1.27 -0.635 180)
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(uuid "356bdc74-443f-47c5-8ce8-a3ed2c9255ee")
 		)
 		(pad "6" connect circle
-			(at -1.27 -0.635)
+			(at 1.27 0.635 180)
 			(size 0.7874 0.7874)
 			(layers "B.Cu" "B.Mask")
 			(uuid "c69e1cc9-e21f-419e-9c91-24726f9c6382")
@@ -3349,7 +3349,7 @@
 			)
 			(polygon
 				(pts
-					(xy -1.27 -0.635) (xy 1.27 -0.635) (xy 1.27 0.635) (xy -1.27 0.635)
+					(xy 1.27 0.635) (xy -1.27 0.635) (xy -1.27 -0.635) (xy 1.27 -0.635)
 				)
 			)
 		)
@@ -3357,12 +3357,12 @@
 	)
 	(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
 		(layer "B.Cu")
-		(uuid "2aba8398-0e43-4175-a28a-0cdbc772a5c9")
-		(at 140 162.325)
+		(uuid "af61e099-bbf8-475d-aa57-b8f4c2a4ef36")
+		(at 140 162.325 180)
 		(descr "USB 2.0 Type C Receptacle, GCT, 16P, top mounted, horizontal, 5A: https://gct.co/files/drawings/usb4105.pdf")
 		(tags "USB C Type-C Receptacle SMD USB 2.0 16P 16C USB4105-15-A USB4105-15-A-060 USB4105-15-A-120 USB4105-GF-A USB4105-GF-A-060 USB4105-GF-A-120")
 		(property "Reference" "J1"
-			(at 0 -5.5 0)
+			(at 0 5.5 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "95c2ba4d-6f60-4594-9ea9-52fbf5601365")
@@ -3374,7 +3374,7 @@
 			)
 		)
 		(property "Value" "USB-C"
-			(at 0 5 0)
+			(at 0 -5 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(uuid "36f32ef8-742f-42a9-978b-4071d547df0a")
@@ -3386,7 +3386,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -3399,7 +3399,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -3414,8 +3414,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 4.67 -0.1)
-			(end 4.67 -1.8)
+			(start -4.67 0.1)
+			(end -4.67 1.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3424,8 +3424,8 @@
 			(uuid "3e8369c7-5aa7-45a7-bf10-2ab128891993")
 		)
 		(fp_line
-			(start -4.67 -0.1)
-			(end -4.67 -1.8)
+			(start 4.67 0.1)
+			(end 4.67 1.8)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3434,8 +3434,8 @@
 			(uuid "ef2585f8-603b-4391-8d77-c60585673e72")
 		)
 		(fp_line
-			(start -5 3.675)
-			(end 5 3.675)
+			(start 5 -3.675)
+			(end -5 -3.675)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3444,8 +3444,8 @@
 			(uuid "1b0efba6-6f62-4b3b-9769-b406a0b4fcfd")
 		)
 		(fp_rect
-			(start 5.32 -4.76)
-			(end -5.32 4.18)
+			(start -5.32 4.76)
+			(end 5.32 -4.18)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3455,8 +3455,8 @@
 			(uuid "73879f5c-77cd-46bf-b854-389e1069ccdc")
 		)
 		(fp_rect
-			(start 4.47 -3.675)
-			(end -4.47 3.675)
+			(start -4.47 3.675)
+			(end 4.47 -3.675)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3466,7 +3466,7 @@
 			(uuid "15e5f594-7c56-466a-af18-f0519ee4643f")
 		)
 		(fp_text user "PCB Edge"
-			(at 0 3.1 0)
+			(at 0 -3.1 180)
 			(unlocked yes)
 			(layer "Dwgs.User")
 			(uuid "c7ea6cd0-75e4-49f1-bf60-aaeb5b1ee23c")
@@ -3478,7 +3478,7 @@
 			)
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(uuid "53f862d7-917b-42f8-a70b-d28887588c5b")
@@ -3490,133 +3490,133 @@
 			)
 		)
 		(pad "" np_thru_hole circle
-			(at 2.89 -2.605)
+			(at -2.89 2.605 180)
 			(size 0.65 0.65)
 			(drill 0.65)
 			(layers "*.Cu" "*.Mask")
 			(uuid "c2810e37-f823-4d81-8fdd-734b628f9ddd")
 		)
 		(pad "" np_thru_hole circle
-			(at -2.89 -2.605)
+			(at 2.89 2.605 180)
 			(size 0.65 0.65)
 			(drill 0.65)
 			(layers "*.Cu" "*.Mask")
 			(uuid "b4a3e62e-4f1b-42b0-a669-310a7a6cc976")
 		)
 		(pad "A1" smd roundrect (net 1 "GND")
-			(at 3.2 -3.68)
+			(at -3.2 3.68 180)
 			(size 0.6 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "6e3ebec7-83a3-4d91-8905-4b765cecbe9a")
 		)
 		(pad "A4" smd roundrect (net 2 "VBUS")
-			(at 2.4 -3.68)
+			(at -2.4 3.68 180)
 			(size 0.6 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "9f1945db-3b27-4ccf-9807-40a0ba265f74")
 		)
 		(pad "A5" smd roundrect
-			(at 1.25 -3.68)
+			(at -1.25 3.68 180)
 			(size 0.3 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "ed3ddd28-156d-4fbb-8752-6879a08dbc55")
 		)
 		(pad "A6" smd roundrect
-			(at 0.25 -3.68)
+			(at -0.25 3.68 180)
 			(size 0.3 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "70d62980-ec6d-4137-8f58-d8b02e83425e")
 		)
 		(pad "A7" smd roundrect
-			(at -0.25 -3.68)
+			(at 0.25 3.68 180)
 			(size 0.3 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "5562e47b-7047-4920-95e1-3968eb978cb3")
 		)
 		(pad "A8" smd roundrect
-			(at -1.25 -3.68)
+			(at 1.25 3.68 180)
 			(size 0.3 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "6abb94fc-1331-41e1-9002-68927173cd38")
 		)
 		(pad "A9" smd roundrect (net 2 "VBUS")
-			(at -2.4 -3.68)
+			(at 2.4 3.68 180)
 			(size 0.6 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "595ae39d-d672-4856-b605-8898a89fda23")
 		)
 		(pad "A12" smd roundrect (net 1 "GND")
-			(at -3.2 -3.68)
+			(at 3.2 3.68 180)
 			(size 0.6 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "202e60a7-76af-4458-b990-25ff72340931")
 		)
 		(pad "B1" smd roundrect (net 1 "GND")
-			(at -3.2 -3.68)
+			(at 3.2 3.68 180)
 			(size 0.6 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "9186e189-4f60-4225-9538-5b0db14606e6")
 		)
 		(pad "B4" smd roundrect (net 2 "VBUS")
-			(at -2.4 -3.68)
+			(at 2.4 3.68 180)
 			(size 0.6 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "4437d973-f023-4f9a-a794-b78890c89902")
 		)
 		(pad "B5" smd roundrect
-			(at -1.75 -3.68)
+			(at 1.75 3.68 180)
 			(size 0.3 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "a2d6e4a6-6c0b-49cf-93af-e677a1f2f060")
 		)
 		(pad "B6" smd roundrect
-			(at -0.75 -3.68)
+			(at 0.75 3.68 180)
 			(size 0.3 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "3558908b-aef7-4cd5-a254-7c7454aa39b2")
 		)
 		(pad "B7" smd roundrect
-			(at 0.75 -3.68)
+			(at -0.75 3.68 180)
 			(size 0.3 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "e3da980a-4d98-451b-bb2b-6a6372818190")
 		)
 		(pad "B8" smd roundrect
-			(at 1.75 -3.68)
+			(at -1.75 3.68 180)
 			(size 0.3 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "dca3f9c4-82e9-4e2c-9698-351f58bc8155")
 		)
 		(pad "B9" smd roundrect (net 2 "VBUS")
-			(at 2.4 -3.68)
+			(at -2.4 3.68 180)
 			(size 0.6 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "58847fd6-e878-4927-89e4-f29cb253b2b3")
 		)
 		(pad "B12" smd roundrect (net 1 "GND")
-			(at 3.2 -3.68)
+			(at -3.2 3.68 180)
 			(size 0.6 1.15)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "4cb58fa9-1918-4541-89bb-74fe8b7edf8b")
 		)
 		(pad "SH" thru_hole oval (net 1 "GND")
-			(at 4.32 -3.105)
+			(at -4.32 3.105 180)
 			(size 1 2.1)
 			(drill oval 0.6 1.7)
 			(property pad_prop_mechanical)
@@ -3625,7 +3625,7 @@
 			(uuid "f5592606-4e9d-4b62-afac-565ec9879275")
 		)
 		(pad "SH" thru_hole oval (net 1 "GND")
-			(at 4.32 1.075)
+			(at -4.32 -1.075 180)
 			(size 1 1.8)
 			(drill oval 0.6 1.4)
 			(property pad_prop_mechanical)
@@ -3634,7 +3634,7 @@
 			(uuid "35603db2-7858-452d-90f0-c991ba6d7717")
 		)
 		(pad "SH" thru_hole oval (net 1 "GND")
-			(at -4.32 -3.105)
+			(at 4.32 3.105 180)
 			(size 1 2.1)
 			(drill oval 0.6 1.7)
 			(property pad_prop_mechanical)
@@ -3643,7 +3643,7 @@
 			(uuid "6a8af92a-66ec-4429-b364-6c69de6a7f23")
 		)
 		(pad "SH" thru_hole oval (net 1 "GND")
-			(at -4.32 1.075)
+			(at 4.32 -1.075 180)
 			(size 1 1.8)
 			(drill oval 0.6 1.4)
 			(property pad_prop_mechanical)
@@ -3666,12 +3666,12 @@
 	)
 	(footprint "Inductor_SMD:L_0603_1608Metric"
 		(layer "B.Cu")
-		(uuid "e4089d6a-e18b-43ee-a123-ab6b939fd18d")
-		(at 149 160)
+		(uuid "6a5b2e02-08bc-4140-9bf8-3f2c87f231bb")
+		(at 149 160 180)
 		(descr "Inductor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "inductor")
 		(property "Reference" "FB1"
-			(at 0 -1.43 0)
+			(at 0 1.43 180)
 			(layer "B.SilkS")
 			(effects
 				(font
@@ -3681,7 +3681,7 @@
 			)
 		)
 		(property "Value" "Ferrite VBUS"
-			(at 0 1.43 0)
+			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -3691,7 +3691,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
 			(effects
@@ -3704,8 +3704,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.162779 -0.51)
-			(end -0.162779 -0.51)
+			(start -0.162779 0.51)
+			(end 0.162779 0.51)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3713,8 +3713,8 @@
 			(layer "B.SilkS")
 		)
 		(fp_line
-			(start 0.162779 0.51)
-			(end -0.162779 0.51)
+			(start -0.162779 -0.51)
+			(end 0.162779 -0.51)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3722,8 +3722,8 @@
 			(layer "B.SilkS")
 		)
 		(fp_rect
-			(start 1.48 -0.73)
-			(end -1.48 0.73)
+			(start -1.48 0.73)
+			(end 1.48 -0.73)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3732,8 +3732,8 @@
 			(layer "B.CrtYd")
 		)
 		(fp_rect
-			(start 0.8 -0.4)
-			(end -0.8 0.4)
+			(start -0.8 0.4)
+			(end 0.8 -0.4)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3742,7 +3742,7 @@
 			(layer "B.Fab")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -3752,13 +3752,13 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at 0.7875 0)
+			(at -0.7875 0 180)
 			(size 0.875 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "2" smd roundrect
-			(at -0.7875 0)
+			(at 0.7875 0 180)
 			(size 0.875 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -3778,12 +3778,12 @@
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-5"
 		(layer "B.Cu")
-		(uuid "910bb049-7b11-4253-8706-ec7254e17e8c")
-		(at 156 157)
+		(uuid "be598d00-d2cf-4ed7-a773-fa3a1a278736")
+		(at 156 157 180)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U8"
-			(at 0 -2.4 0)
+			(at 0 2.4 180)
 			(layer "B.SilkS")
 			(effects
 				(font
@@ -3793,7 +3793,7 @@
 			)
 		)
 		(property "Value" "TLV75733P 3V3_RF"
-			(at 0 2.4 0)
+			(at 0 -2.4 180)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -3803,7 +3803,7 @@
 			)
 		)
 		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
 			(effects
@@ -3816,44 +3816,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.91 -1.56)
-			(end -0.91 -1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start 0.91 -1.51)
-			(end 0.91 -1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start 0.91 1.56)
-			(end 0.91 1.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start -0.91 -1.56)
-			(end -0.91 -1.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start -0.91 -0.39)
-			(end -0.91 0.39)
+			(start -0.91 1.56)
+			(end 0.91 1.56)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3870,8 +3834,44 @@
 			(layer "B.SilkS")
 		)
 		(fp_line
-			(start -0.91 1.56)
-			(end 0.91 1.56)
+			(start -0.91 -1.56)
+			(end -0.91 -1.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 0.91 1.56)
+			(end 0.91 1.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 0.91 0.39)
+			(end 0.91 -0.39)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 0.91 -1.51)
+			(end 0.91 -1.56)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 0.91 -1.56)
+			(end -0.91 -1.56)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3880,9 +3880,9 @@
 		)
 		(fp_poly
 			(pts
-				(xy 1.45 -1.51)
-				(xy 1.69 -1.84)
-				(xy 1.21 -1.84)
+				(xy -1.45 1.51)
+				(xy -1.69 1.84)
+				(xy -1.21 1.84)
 			)
 			(stroke
 				(width 0.12)
@@ -3892,8 +3892,8 @@
 			(layer "B.SilkS")
 		)
 		(fp_line
-			(start 2.05 -1.5)
-			(end 1.05 -1.5)
+			(start -2.05 1.5)
+			(end -1.05 1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3901,89 +3901,8 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start 2.05 1.5)
-			(end 2.05 -1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 1.05 -1.7)
-			(end -1.05 -1.7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 1.05 -1.5)
-			(end 1.05 -1.7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 1.05 1.5)
-			(end 2.05 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 1.05 1.7)
-			(end 1.05 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 -1.7)
-			(end -1.05 -1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 -1.5)
-			(end -2.05 -1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 -0.39)
-			(end -1.05 0.39)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 0.39)
-			(end -2.05 0.39)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 1.5)
-			(end -1.05 1.7)
+			(start -2.05 -1.5)
+			(end -2.05 1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4000,8 +3919,8 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start -2.05 -1.5)
-			(end -2.05 -0.39)
+			(start -1.05 1.5)
+			(end -1.05 1.7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4009,8 +3928,8 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start -2.05 -0.39)
-			(end -1.05 -0.39)
+			(start -1.05 -1.5)
+			(end -2.05 -1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4018,8 +3937,8 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start -2.05 0.39)
-			(end -2.05 1.5)
+			(start -1.05 -1.7)
+			(end -1.05 -1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4027,8 +3946,89 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start -2.05 1.5)
-			(end -1.05 1.5)
+			(start 1.05 1.7)
+			(end 1.05 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 1.5)
+			(end 2.05 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 0.39)
+			(end 1.05 -0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 -0.39)
+			(end 2.05 -0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 -1.5)
+			(end 1.05 -1.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 -1.7)
+			(end -1.05 -1.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 2.05 1.5)
+			(end 2.05 0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 2.05 0.39)
+			(end 1.05 0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 2.05 -0.39)
+			(end 2.05 -1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 2.05 -1.5)
+			(end 1.05 -1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4037,11 +4037,11 @@
 		)
 		(fp_poly
 			(pts
-				(xy 0.4 -1.45)
-				(xy -0.8 -1.45)
-				(xy -0.8 1.45)
+				(xy -0.4 1.45)
 				(xy 0.8 1.45)
-				(xy 0.8 -1.05)
+				(xy 0.8 -1.45)
+				(xy -0.8 -1.45)
+				(xy -0.8 1.05)
 			)
 			(stroke
 				(width 0.1)
@@ -4051,7 +4051,7 @@
 			(layer "B.Fab")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -4061,31 +4061,31 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at 1.1375 -0.95)
+			(at -1.1375 0.95 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "2" smd roundrect
-			(at 1.1375 0)
+			(at -1.1375 0 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "3" smd roundrect
-			(at 1.1375 0.95)
+			(at -1.1375 -0.95 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "4" smd roundrect
-			(at -1.1375 0.95)
+			(at 1.1375 -0.95 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "5" smd roundrect
-			(at -1.1375 -0.95)
+			(at 1.1375 0.95 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -4105,12 +4105,12 @@
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-5"
 		(layer "B.Cu")
-		(uuid "2d7a6854-0448-4b12-bc81-c7ee858bf25c")
-		(at 163 157)
+		(uuid "e6116184-45c6-42ed-869f-baaf8648a4ef")
+		(at 163 157 180)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U9"
-			(at 0 -2.4 0)
+			(at 0 2.4 180)
 			(layer "B.SilkS")
 			(effects
 				(font
@@ -4120,7 +4120,7 @@
 			)
 		)
 		(property "Value" "TLV75733P 3V3_D"
-			(at 0 2.4 0)
+			(at 0 -2.4 180)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -4130,7 +4130,7 @@
 			)
 		)
 		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
 			(effects
@@ -4143,44 +4143,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.91 -1.56)
-			(end -0.91 -1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start 0.91 -1.51)
-			(end 0.91 -1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start 0.91 1.56)
-			(end 0.91 1.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start -0.91 -1.56)
-			(end -0.91 -1.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-		)
-		(fp_line
-			(start -0.91 -0.39)
-			(end -0.91 0.39)
+			(start -0.91 1.56)
+			(end 0.91 1.56)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4197,8 +4161,44 @@
 			(layer "B.SilkS")
 		)
 		(fp_line
-			(start -0.91 1.56)
-			(end 0.91 1.56)
+			(start -0.91 -1.56)
+			(end -0.91 -1.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 0.91 1.56)
+			(end 0.91 1.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 0.91 0.39)
+			(end 0.91 -0.39)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 0.91 -1.51)
+			(end 0.91 -1.56)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+		)
+		(fp_line
+			(start 0.91 -1.56)
+			(end -0.91 -1.56)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4207,9 +4207,9 @@
 		)
 		(fp_poly
 			(pts
-				(xy 1.45 -1.51)
-				(xy 1.69 -1.84)
-				(xy 1.21 -1.84)
+				(xy -1.45 1.51)
+				(xy -1.69 1.84)
+				(xy -1.21 1.84)
 			)
 			(stroke
 				(width 0.12)
@@ -4219,8 +4219,8 @@
 			(layer "B.SilkS")
 		)
 		(fp_line
-			(start 2.05 -1.5)
-			(end 1.05 -1.5)
+			(start -2.05 1.5)
+			(end -1.05 1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4228,89 +4228,8 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start 2.05 1.5)
-			(end 2.05 -1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 1.05 -1.7)
-			(end -1.05 -1.7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 1.05 -1.5)
-			(end 1.05 -1.7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 1.05 1.5)
-			(end 2.05 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start 1.05 1.7)
-			(end 1.05 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 -1.7)
-			(end -1.05 -1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 -1.5)
-			(end -2.05 -1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 -0.39)
-			(end -1.05 0.39)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 0.39)
-			(end -2.05 0.39)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-		)
-		(fp_line
-			(start -1.05 1.5)
-			(end -1.05 1.7)
+			(start -2.05 -1.5)
+			(end -2.05 1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4327,8 +4246,8 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start -2.05 -1.5)
-			(end -2.05 -0.39)
+			(start -1.05 1.5)
+			(end -1.05 1.7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4336,8 +4255,8 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start -2.05 -0.39)
-			(end -1.05 -0.39)
+			(start -1.05 -1.5)
+			(end -2.05 -1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4345,8 +4264,8 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start -2.05 0.39)
-			(end -2.05 1.5)
+			(start -1.05 -1.7)
+			(end -1.05 -1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4354,8 +4273,89 @@
 			(layer "B.CrtYd")
 		)
 		(fp_line
-			(start -2.05 1.5)
-			(end -1.05 1.5)
+			(start 1.05 1.7)
+			(end 1.05 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 1.5)
+			(end 2.05 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 0.39)
+			(end 1.05 -0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 -0.39)
+			(end 2.05 -0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 -1.5)
+			(end 1.05 -1.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 1.05 -1.7)
+			(end -1.05 -1.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 2.05 1.5)
+			(end 2.05 0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 2.05 0.39)
+			(end 1.05 0.39)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 2.05 -0.39)
+			(end 2.05 -1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+		)
+		(fp_line
+			(start 2.05 -1.5)
+			(end 1.05 -1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4364,11 +4364,11 @@
 		)
 		(fp_poly
 			(pts
-				(xy 0.4 -1.45)
-				(xy -0.8 -1.45)
-				(xy -0.8 1.45)
+				(xy -0.4 1.45)
 				(xy 0.8 1.45)
-				(xy 0.8 -1.05)
+				(xy 0.8 -1.45)
+				(xy -0.8 -1.45)
+				(xy -0.8 1.05)
 			)
 			(stroke
 				(width 0.1)
@@ -4378,7 +4378,7 @@
 			(layer "B.Fab")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(effects
 				(font
@@ -4388,31 +4388,31 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at 1.1375 -0.95)
+			(at -1.1375 0.95 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "2" smd roundrect
-			(at 1.1375 0)
+			(at -1.1375 0 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "3" smd roundrect
-			(at 1.1375 0.95)
+			(at -1.1375 -0.95 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "4" smd roundrect
-			(at -1.1375 0.95)
+			(at 1.1375 -0.95 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 		)
 		(pad "5" smd roundrect
-			(at -1.1375 -0.95)
+			(at 1.1375 0.95 180)
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -4432,7 +4432,7 @@
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 		(layer "F.Cu")
-		(uuid "e048c2e6-a057-4270-836b-4bd291ac693d")
+		(uuid "679f78cd-b8ea-496e-92b4-3b608b99dac2")
 		(at 103.5 162.5)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
@@ -4575,7 +4575,7 @@
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 		(layer "F.Cu")
-		(uuid "6325b143-fbc8-4566-ab70-65fe61f645d5")
+		(uuid "8f9ef24c-3abb-42e8-ba97-7cfb3b65933b")
 		(at 172.5 162.5)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
@@ -4718,7 +4718,7 @@
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 		(layer "F.Cu")
-		(uuid "e4c26609-6e9d-4118-94a7-942ebb0bee99")
+		(uuid "2d510bc0-7746-43b6-9efb-9f59b0d1463f")
 		(at 103.5 103.5)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
@@ -4861,7 +4861,7 @@
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 		(layer "F.Cu")
-		(uuid "b7e67720-b49a-471b-a586-5edb9b5bbf7c")
+		(uuid "c888b4c2-eb96-4c74-b5eb-512e1471e984")
 		(at 172.5 103.5)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
@@ -5002,21 +5002,21 @@
 		)
 		(embedded_fonts no)
 	)
-	(gr_rect (start 100 100) (end 176 166) (stroke (width 0.1) (type solid)) (fill no) (layer "Edge.Cuts") (uuid "f8a65857-4238-4051-9776-b8d822a374e8"))
-	(zone (net 1) (net_name "GND") (layer "In1.Cu") (uuid "8ce89cea-6b58-48e5-b8c5-a1f7b200b938") (name "IN2_GND") (hatch edge 0.5) (priority 0) (connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 100.3 165.7) (xy 175.7 165.7) (xy 175.7 100.3) (xy 100.3 100.3))))
-	(zone (net 1) (net_name "GND") (layer "In2.Cu") (uuid "d6698714-1f9d-419c-9cea-69f42c8ddc0d") (name "IN3_GND") (hatch edge 0.5) (priority 0) (connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 100.3 165.7) (xy 175.7 165.7) (xy 175.7 100.3) (xy 100.3 100.3))))
-	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "18046e30-9b2c-4499-805e-ae5a15d2ff49") (name "KEEPOUT_ANT_RX") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 104 138) (xy 131.3 138) (xy 131.3 110) (xy 104 110))))
-	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "1e924bf8-4d9f-41fc-89fe-833de58c78e9") (name "KEEPOUT_ANT_TX") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 144.7 138) (xy 172 138) (xy 172 110) (xy 144.7 110))))
-	(gr_line (start 100 142) (end 176 142) (stroke (width 0.2) (type dash)) (layer "Dwgs.User") (uuid "341b01e3-7a88-46e7-a3e0-6c1da381697a"))
-	(gr_rect (start 132.6 101) (end 143.4 141.5) (stroke (width 0.1) (type solid)) (fill no) (layer "Dwgs.User") (uuid "d0bf2227-6f73-4c4a-a01e-d0ecc59b5e78"))
-	(gr_text "SERVICE CORRIDOR" (at 138 103 0) (layer "Dwgs.User") (uuid "499c5a6c-b98d-4878-a282-d3036a896713") (effects (font (size 0.8 0.8) (thickness 0.12))))
-	(gr_text "RF / ANTENNA ZONE" (at 112 140.5 0) (layer "Dwgs.User") (uuid "65fb385f-aee9-4f63-962c-f3868f326750") (effects (font (size 1 1) (thickness 0.15))))
-	(gr_text "LOW-FREQUENCY STRIP: top = analog, bottom (L4) = all digital" (at 112 143.5 0) (layer "Dwgs.User") (uuid "6a990237-efb2-47ee-8373-7e00dbd536af") (effects (font (size 1 1) (thickness 0.15))))
-	(gr_text "FAB NOTES (v0)" (at 100 172 0) (layer "Cmts.User") (uuid "6a9594f8-cf79-4b34-9303-7e50550921e5") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "Multi-CB 4L-H01 hybrid, 1.55 mm, symmetric:" (at 100 174 0) (layer "Cmts.User") (uuid "253312ae-1677-4cb2-8f87-30c9500545dd") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "L1 Cu 18+plating 35um | RO4350B 168um | IN2 GND 18um | PP 1080+2116 200um" (at 100 176 0) (layer "Cmts.User") (uuid "0e4db2b0-9931-4252-b13f-13a0e3e2ae49") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "FR4 core 710um | PP 200um | IN3 GND 18um | RO4350B 168um | L4 35um" (at 100 178 0) (layer "Cmts.User") (uuid "5724ca6d-2621-4f49-a188-fc8ab15e8ee3") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "Impedance control +-10 pct on L1: 50R MSL 0.35, GCPW 0.315/0.185, 90R diff 0.315/0.265" (at 100 180 0) (layer "Cmts.User") (uuid "0fb1c958-8a3c-4f4c-a4c3-b7dfc8993314") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "No solder mask over the antenna zone. Finish ENIG or immersion silver." (at 100 182 0) (layer "Cmts.User") (uuid "43699f05-c66e-410d-baf6-b3a8498e22a3") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_rect (start 100 100) (end 176 166) (stroke (width 0.1) (type solid)) (fill no) (layer "Edge.Cuts") (uuid "d34153fb-0679-4f00-9712-4bbd42017c92"))
+	(zone (net 1) (net_name "GND") (layer "In1.Cu") (uuid "ad5bc294-a984-4ad4-bddf-4d5016e7253b") (name "IN2_GND") (hatch edge 0.5) (priority 0) (connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 100.3 165.7) (xy 175.7 165.7) (xy 175.7 100.3) (xy 100.3 100.3))))
+	(zone (net 1) (net_name "GND") (layer "In2.Cu") (uuid "285b93c0-3cf7-4c2f-94d5-df112316fbe1") (name "IN3_GND") (hatch edge 0.5) (priority 0) (connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 100.3 165.7) (xy 175.7 165.7) (xy 175.7 100.3) (xy 100.3 100.3))))
+	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "a24ae1a6-574c-493a-a29f-ed8172b78cb0") (name "KEEPOUT_ANT_RX") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 104 138) (xy 131.3 138) (xy 131.3 110) (xy 104 110))))
+	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "b70a904b-9d71-42d8-80a6-3894f2e8736d") (name "KEEPOUT_ANT_TX") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 144.7 138) (xy 172 138) (xy 172 110) (xy 144.7 110))))
+	(gr_line (start 100 142) (end 176 142) (stroke (width 0.2) (type dash)) (layer "Dwgs.User") (uuid "68777f01-55bb-4cc8-befc-c83d837950ff"))
+	(gr_rect (start 132.6 101) (end 143.4 141.5) (stroke (width 0.1) (type solid)) (fill no) (layer "Dwgs.User") (uuid "75ba1b83-8174-4f88-9ea6-1ad81cfc6dbc"))
+	(gr_text "SERVICE CORRIDOR" (at 138 103 0) (layer "Dwgs.User") (uuid "1bfa1bd6-5165-47f4-8dd9-2bff57db0dc1") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(gr_text "RF / ANTENNA ZONE" (at 112 140.5 0) (layer "Dwgs.User") (uuid "c99b4b8c-cefc-4d1c-80c6-8b6bbbbc183e") (effects (font (size 1 1) (thickness 0.15))))
+	(gr_text "LOW-FREQUENCY STRIP: top = analog, bottom (L4) = all digital" (at 112 143.5 0) (layer "Dwgs.User") (uuid "efd96c06-a464-48df-8fc5-2634cc0a2443") (effects (font (size 1 1) (thickness 0.15))))
+	(gr_text "FAB NOTES (v0)" (at 100 172 0) (layer "Cmts.User") (uuid "ce2a88e5-595b-428a-a68c-3f2076904e8e") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "Multi-CB 4L-H01 hybrid, 1.55 mm, symmetric:" (at 100 174 0) (layer "Cmts.User") (uuid "b30f9e12-690a-4bfa-9e93-df42fff4eaa1") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "L1 Cu 18+plating 35um | RO4350B 168um | IN2 GND 18um | PP 1080+2116 200um" (at 100 176 0) (layer "Cmts.User") (uuid "aae8fda8-b345-45d7-90b5-c4c8cb4aa831") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "FR4 core 710um | PP 200um | IN3 GND 18um | RO4350B 168um | L4 35um" (at 100 178 0) (layer "Cmts.User") (uuid "62f70f14-bf74-4753-a65a-89b6f88294dc") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "Impedance control +-10 pct on L1: 50R MSL 0.35, GCPW 0.315/0.185, 90R diff 0.315/0.265" (at 100 180 0) (layer "Cmts.User") (uuid "c8b01138-86c1-41b9-a897-66521097278d") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "No solder mask over the antenna zone. Finish ENIG or immersion silver." (at 100 182 0) (layer "Cmts.User") (uuid "750f2389-8047-4eae-9da5-71bb49dffe5f") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
 	(embedded_fonts no)
 )
