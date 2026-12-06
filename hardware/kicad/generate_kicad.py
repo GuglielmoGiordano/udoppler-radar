@@ -212,6 +212,11 @@ def flip_to_bottom(txt):
             out += ' %g' % float(a)
         return out + ')'
     txt = COORD.sub(mir, txt)
+    # unlocked texts store an absolute angle: undo the +180 of the footprint rotation (-a)
+    txt = re.sub(r'\(at (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)\)(\s*\(unlocked yes\))',
+                 lambda m: '(at %s %s %g)%s' % (m.group(1), m.group(2),
+                                                (float(m.group(3)) - 180) % 360 + 0.0,
+                                                m.group(4)), txt)
     txt = SWAP.sub(lambda m: '"B.%s"' % m.group(1), txt)
     txt = re.sub(r'(\(effects\s*\(font(?:\s*\([^()]*\))+\s*\))(\s*\))',
                  r'\1 (justify mirror)\2', txt)
