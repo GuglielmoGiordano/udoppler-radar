@@ -100,7 +100,11 @@ straight.
   the RX/TX pin impedance is still unconfirmed.
 * **Array input impedance.** The v2 array shows Zin ≈ 40 Ω. Either the array input section
   is retuned to 50 Ω (the v3 input section idea) or the match at the chip absorbs it.
-* **Tx pad.** The 3.5 dB pad (AT1) sits on the Tx line, between the TX match and the array.
+* **Tx attenuator (AT1): left out for now** (2026-12-06). The Tx line runs straight from the TX
+  match to the array. Without the ~3.5 dB pad the EIRP is about 22 dBm (Pt +6 dBm typ. + 16 dBic),
+  above the 20 dBm limit, so the prototype must not be radiated into free space until a pad is
+  added (or measured Pt shows it is not needed). Keep ≥ 2 mm of straight GCPW on the Tx line so a
+  series attenuator can be added later.
 * **Via fences.** Around the chip zone (open only where the two RF lines leave), along both
   sides of each GCPW, along the board edge and between the RF row and the low-frequency
   zone; ≤ 1 mm pitch (< λg/8) in the RF zone.
@@ -153,7 +157,7 @@ prototype), and the board shrank from 72 to 66 mm.
 | L-2 | Assembly | **Decided 2026-12-06:** double-sided, digital on L4, 76 × 66 mm. |
 | L-3 | Surface finish / mask | Immersion silver, or ENIG if the fab only offers that (the nickel adds loss at 24 GHz); no solder mask on the RF zone. |
 | L-4 | 50 Ω interface | Retune the array input to 50 Ω so that chip match and array can be verified separately. |
-| L-5 | Tx pad part | 0402 thin-film attenuator rated ≥ 26 GHz, or a printed resistive pad. |
+| L-5 | Tx pad part | **Deferred.** Thin-film chip attenuator rated ≥ 26 GHz or a printed resistive pad, added after the first Pt measurement (O-2). |
 | L-6 | MCU package | STM32F723VET6, LQFP-100 14 × 14 mm (all STM32F723 parts have the HS PHY; check pin-out in CubeMX). |
 | L-7 | Test access | A U.FL or test pad on DIV_OUT (1.5 GHz), to check the VCO with a cheap SDR/counter, since there is no VNA. |
 | L-8 | Fab | **Decided:** Multi-CB 4L-H01. |
@@ -163,7 +167,7 @@ prototype), and the board shrank from 72 to 66 mm.
 `hardware/kicad/generate_kicad.py` writes the KiCad project from these numbers:
 `udoppler-radar.kicad_pro` (design rules, net classes RF50 / USB_HS / Power),
 `udoppler-radar.kicad_pcb` (outline, 4L-H01 stackup, GND planes on IN2 and IN3, antenna
-keep-out rule areas, all 21 footprints placed on L1 or L4), `udoppler-radar.kicad_dru` (RF width and gap
+keep-out rule areas, all 20 footprints placed on L1 or L4), `udoppler-radar.kicad_dru` (RF width and gap
 rules) and the project library `udoppler.pretty` (BGT24LTR11N16, Tx/Rx antenna black boxes).
 There is no schematic yet: footprints carry no nets except GND on the mounting holes.
 

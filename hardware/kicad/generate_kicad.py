@@ -160,26 +160,6 @@ def antenna_footprint(which):
     return s
 
 
-def att_footprint():
-    """Placeholder for the 3.5 dB Tx pad: a 1 x 1 mm thin-film chip attenuator with
-    IN / OUT on the line axis and two GND pads (typical of >= 26 GHz parts). Replace with
-    the land pattern of the chosen part (open decision L-5)."""
-    s = ('(footprint "ATT_4pad_1x1mm_PLACEHOLDER"\n\t(version 20260206)\n'
-         '\t(generator "udoppler_generate_kicad")\n\t(layer "F.Cu")\n'
-         '\t(descr "PLACEHOLDER thin-film chip attenuator 1x1 mm, IN-GND-OUT-GND. '
-         'Replace with the chosen part (L-5).")\n\t(tags "attenuator RF")\n')
-    s += fp_text_props('REF**', 'ATT', (0, -1.3), (0, 1.3), 0.4)
-    s += rect_lines(-0.5, -0.5, 0.5, 0.5, 'F.Fab', 0.05)
-    s += rect_lines(-0.8, -0.8, 0.8, 0.8, 'F.CrtYd', 0.05)
-    s += '\t(attr smd allow_soldermask_bridges)\n'
-    for n, x, y, sx, sy, fn in (('1', -0.375, 0, 0.25, 0.3, 'IN'), ('3', 0.375, 0, 0.25, 0.3, 'OUT'),
-                                ('2', 0, 0.375, 0.6, 0.25, 'GND'), ('4', 0, -0.375, 0.6, 0.25, 'GND')):
-        s += ('\t(pad "%s" smd rect (at %g %g) (size %g %g) (layers "F.Cu" "F.Mask" "F.Paste") '
-              '(pinfunction "%s"))\n' % (n, x, y, sx, sy, fn))
-    s += '\t(embedded_fonts no)\n)\n'
-    return s
-
-
 # ---------------------------------------------------------------- footprint embedding
 def lib_of(name):
     for pre, lib in STD_LIB.items():
@@ -189,7 +169,7 @@ def lib_of(name):
 
 
 def load_fp(name):
-    if name.startswith(('BGT24', 'ANT_4x4', 'ATT_')):
+    if name.startswith(('BGT24', 'ANT_4x4')):
         return (HERE / 'udoppler.pretty' / (name + '.kicad_mod')).read_text(), 'udoppler'
     return (HERE / 'fp_cache' / (name + '.kicad_mod')).read_text(), lib_of(name)
 
@@ -257,7 +237,6 @@ PARTS = [   # ref, footprint, value, x, y, side
     ('ANT1', 'ANT_4x4_RX_BLACKBOX', 'ANT Rx 4x4', *RX_C, 'F'),
     ('ANT2', 'ANT_4x4_TX_BLACKBOX', 'ANT Tx 4x4', *TX_C, 'F'),
     ('U1', 'BGT24LTR11N16_TSNP-16-9', 'BGT24LTR11N16', *CHIP_C, 'F'),
-    ('AT1', 'ATT_4pad_1x1mm_PLACEHOLDER', 'ATT 3.5dB (part TBD)', CHIP_C[0] + 3.8, CHIP_C[1], 'F'),
     # --- top face (L1), analog / RF strip: PLL, TCXO, baseband
     ('U2', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'ADF4159 (LFCSP-24, verify EP)', 52.0, 16.5, 'F'),
     ('Y1', 'Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'TCXO 50MHz', 63.0, 18.5, 'F'),
@@ -486,11 +465,6 @@ DRU = '''(version 1)
     (condition "A.memberOfFootprint('J1')")
     (constraint hole_clearance (min 0.19mm)))
 
-# Placeholder attenuator: 0.10 mm pad-to-pad (Multi-CB standard 100/100 um).
-(rule "attenuator AT1"
-    (condition "A.memberOfFootprint('AT1')")
-    (constraint clearance (min 0.1mm)))
-
 # Nothing but the antennas inside the antenna areas (rule areas KEEPOUT_ANT_*).
 (rule "no parts in antenna areas"
     (condition "A.Type == 'Footprint' && !(A.Reference == 'ANT*') && A.intersectsArea('KEEPOUT_ANT_*')")
@@ -507,7 +481,6 @@ FP_LIB_TABLE = '''(fp_lib_table
 def main():
     (HERE / 'udoppler.pretty').mkdir(exist_ok=True)
     (HERE / 'udoppler.pretty' / 'BGT24LTR11N16_TSNP-16-9.kicad_mod').write_text(bgt_footprint())
-    (HERE / 'udoppler.pretty' / 'ATT_4pad_1x1mm_PLACEHOLDER.kicad_mod').write_text(att_footprint())
     for w in ('TX', 'RX'):
         (HERE / 'udoppler.pretty' / ('ANT_4x4_%s_BLACKBOX.kicad_mod' % w)).write_text(
             antenna_footprint(w))

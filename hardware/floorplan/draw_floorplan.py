@@ -128,11 +128,6 @@ def main():
             weight='bold')
     ax.plot([RX_IN[0], cx - CHIP / 2], [cy, cy], color='#f1c40f', lw=1.4, zorder=5)
     ax.plot([cx + CHIP / 2, TX_IN[0]], [cy, cy], color='#f1c40f', lw=1.4, zorder=5)
-    ax.add_patch(Rectangle((cx + 3.0, cy - 0.35), 1.0, 0.7, fc='#e67e22', ec='k', lw=0.4,
-                           zorder=6))
-    ax.annotate('Tx pad', (cx + 3.5, cy - 0.4), (cx + 5.2, cy - 2.6), color='w',
-                fontsize=6.3, ha='center', arrowprops=dict(arrowstyle='-', color='w', lw=0.5),
-                zorder=6)
     # via fence around the chip area, open where the two RF lines leave
     gx0, gx1 = cx - 5.5, cx + 5.5
     gy0, gy1 = cy - 4.0, cy + 4.0
@@ -259,14 +254,13 @@ def main():
     yr, yt = pin_xy[3][1], pin_xy[11][1]
     z.add_patch(Rectangle((-12.5, yr - 0.3), 12.5 - S, 0.6, fc='#f1c40f', ec='none', zorder=2))
     z.add_patch(Rectangle((S, yt - 0.3), 12.5 - S, 0.6, fc='#f1c40f', ec='none', zorder=2))
-    z.add_patch(Rectangle((7.0, yt - 0.55), 1.6, 1.1, fc='#e67e22', ec='k', lw=0.4, zorder=3))
     for x0, x1, y in [(-12.3, -S - 0.4, yr), (S + 0.4, 12.3, yt)]:
         for sg in (+1, -1):
             xs = np.arange(x0, x1, 0.8)
             z.plot(xs, np.full_like(xs, y + sg * 1.1), 'o', ms=2.4, color='#2c3e50', zorder=3)
     z.text(-8.6, yr + 1.6, 'GCPW launch + RX match\n(UG133248 structures,\nre-done for 0.168 mm)',
            fontsize=6.2, ha='center', va='bottom')
-    z.text(8.6, yt - 1.6, 'TX match + 3.5 dB pad\n+ GCPW→MSL taper', fontsize=6.2,
+    z.text(8.6, yt - 1.6, 'TX match (+ attenuator\nsite later) → GCPW→MSL', fontsize=6.2,
            ha='center', va='top')
     z.text(-12.7, yr, 'Rx array\nZin≈40 Ω', fontsize=6.2, ha='right', va='center')
     z.text(12.7, yt, 'Tx array\nZin≈40 Ω', fontsize=6.2, ha='left', va='center')
