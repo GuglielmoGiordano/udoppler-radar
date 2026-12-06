@@ -1,11 +1,17 @@
 (version 1)
 # Custom DRC rules for the radar board (KiCad custom rules syntax).
 
-# 24 GHz lines on L1: width fixed by the 4L-H01 stackup (Multi-CB table, 35 um Cu).
+# 24 GHz GCPW on L1: 0.315 mm, gap 0.185 mm (Multi-CB 4L-H01 table, 35 um Cu).
 (rule "RF50 width"
     (layer "F.Cu")
     (condition "A.NetClass == 'RF50'")
-    (constraint track_width (min 0.33mm) (opt 0.35mm) (max 0.37mm)))
+    (constraint track_width (min 0.30mm) (opt 0.315mm) (max 0.33mm)))
+
+# Launch: the first 0.45 mm after the chip pad are as wide as the pad (0.25 mm).
+(rule "RF50 launch"
+    (layer "F.Cu")
+    (condition "A.NetClass == 'RF50' && A.intersectsCourtyard('U1')")
+    (constraint track_width (min 0.24mm)))
 
 # GCPW: coplanar gap to the ground pour along the 24 GHz lines.
 (rule "RF50 gap to GND"

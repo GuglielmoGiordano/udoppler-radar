@@ -223,15 +223,28 @@ def place(name, ref, value, x, y, nets=None, side='F'):
                  count=1)
     txt = re.sub(r'\(property "Value" "[^"]*"', '(property "Value" "%s"' % value, txt, count=1)
     if nets:   # assign nets to pads by pad number: {'1': 'GND'}
+        def add_net(m, net):
+            line = m.group(1)
+            ins = ' (net %d "%s")' % (NETS[net], net)
+            if line.count('(') == line.count(')'):          # one-line pad: stay inside it
+                return line[:-1] + ins + ')'
+            return line + ins
         for pad, net in nets.items():
             txt = re.sub(r'(\(pad "%s" [^\n]*)' % re.escape(pad),
-                         lambda m: m.group(1) + ' (net %d "%s")' % (NETS[net], net), txt)
+                         lambda m, net=net: add_net(m, net), txt)
     return '\n'.join('\t' + l for l in txt.rstrip().split('\n')) + '\n'
 
 
-NETS = {'GND': 1, 'VBUS': 2}
+NETS = {'GND': 1, 'VBUS': 2, 'RF_RX': 3, 'RF_TX': 4}
 USB_NETS = {'A1': 'GND', 'B12': 'GND', 'A12': 'GND', 'B1': 'GND', 'SH': 'GND',
             'A4': 'VBUS', 'B9': 'VBUS', 'B4': 'VBUS', 'A9': 'VBUS'}
+
+PART_NETS = {
+    'U1': {'3': 'RF_RX', '11': 'RF_TX', '2': 'GND', '4': 'GND', '10': 'GND', '12': 'GND',
+           '17': 'GND'},
+    'ANT1': {'1': 'RF_RX'},
+    'ANT2': {'1': 'RF_TX'},
+}
 
 # ref, footprint, value, x, y   (floorplan frame, mm) -- see hardware/floorplan.md
 PARTS = [   # ref, footprint, value, x, y, side
@@ -360,6 +373,62 @@ def keepout(name, cx, cy, half, layers, port_side=0):
             % (lay, uid(), name, poly(pts)))
 
 
+# ---------------------------------------------------------------- RF routing (GCPW)
+W_GCPW, GAP_GCPW = 0.315, 0.185       # Multi-CB 4L-H01 table, 50 ohm over IN2
+W_LAUNCH = 0.25                       # pad width of the chip RX / TX pins
+FENCE_DY, FENCE_PITCH = 0.9, 1.0      # via fence beside the line (<= lambda_g/8)
+VIA = (0.5, 0.25)                     # size, drill of GND stitching vias
+
+
+def segment(p0, p1, w, net, layer='F.Cu'):
+    return ('\t(segment (start %g %g) (end %g %g) (width %g) (layer "%s") (net %d) '
+            '(uuid "%s"))\n' % (*k(*p0), *k(*p1), w, layer, net, uid()))
+
+
+def via(p, net=1):
+    return ('\t(via (at %g %g) (size %g) (drill %g) (layers "F.Cu" "B.Cu") (net %d) '
+            '(uuid "%s"))\n' % (*k(*p), VIA[0], VIA[1], net, uid()))
+
+
+def rf_routing():
+    """GCPW from U1 pin 3 (RX, west) and pin 11 (TX, east) to the array port pads, the GND
+    pour on L1 around them, a via fence on both sides and vias under the chip centre pad."""
+    cx, cy = CHIP_C
+    out = ''
+    r_pad, t_pad = 1.05 + 0.125, 1.05 + 0.125          # chip pad outer edge from centre
+    rx_port = RX_C[0] + PORT[0] - 0.2 - 0.2            # port pad centre = RX_C + 13.604
+    rx_port_edge = RX_C[0] + (PORT[0] - 0.2) + 0.2     # pad edge facing the chip
+    tx_port_edge = TX_C[0] - (PORT[0] - 0.2) - 0.2
+    # launch segment 0.25 wide (pad width), then 0.315 GCPW to the port pad
+    lau = 0.45
+    out += segment((cx - r_pad, cy), (cx - r_pad - lau, cy), W_LAUNCH, NETS['RF_RX'])
+    out += segment((cx - r_pad - lau, cy), (rx_port_edge, cy), W_GCPW, NETS['RF_RX'])
+    out += segment((cx + t_pad, cy), (cx + t_pad + lau, cy), W_LAUNCH, NETS['RF_TX'])
+    out += segment((cx + t_pad + lau, cy), (tx_port_edge, cy), W_GCPW, NETS['RF_TX'])
+    # via fence: two rows along each line
+    for sgn, x_end in ((-1, rx_port_edge + 0.9), (+1, tx_port_edge - 0.9)):
+        x = cx + sgn * 1.6
+        while (x - x_end) * sgn * -1 > 0 and abs(x - cx) < abs(x_end - cx) + 1e-6:
+            for dy in (-FENCE_DY, FENCE_DY):
+                out += via((x, cy + dy))
+            x += sgn * FENCE_PITCH
+    # centre-pad vias (GND) under U1
+    for dx in (-0.4, 0.4):
+        for dy in (-0.4, 0.4):
+            out += via((cx + dx, cy + dy))
+    return out
+
+
+def rf_pour():
+    """GND pour on L1 between the two antenna keep-outs, with the GCPW gap as clearance."""
+    x0, x1 = RX_C[0] + 13.3, TX_C[0] - 13.3
+    pts = [(x0, LF_H + 3.0), (x1, LF_H + 3.0), (x1, Y_RF + 14.0), (x0, Y_RF + 14.0)]
+    return ('\t(zone (net 1) (net_name "GND") (layer "F.Cu") (uuid "%s") (name "L1_GND_CORRIDOR") '
+            '(hatch edge 0.5) (priority 1) (connect_pads yes (clearance %g)) (min_thickness 0.15) '
+            '(filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) '
+            '(polygon (pts %s)))\n' % (uid(), GAP_GCPW, poly(pts)))
+
+
 def board():
     s = ('(kicad_pcb\n\t(version 20260206)\n\t(generator "udoppler_generate_kicad")\n'
          '\t(generator_version "10.0")\n'
@@ -373,12 +442,15 @@ def board():
         '\t\t(pad_to_mask_clearance 0.05)\n\t\t(allow_soldermask_bridges_in_footprints no)\n'
         '\t\t(tenting (front yes) (back yes))\n\t\t(aux_axis_origin %g %g)\n\t)\n'
         % k(0, 0))
-    s += '\t(net 0 "")\n\t(net 1 "GND")\n\t(net 2 "VBUS")\n'
+    s += '\t(net 0 "")\n' + ''.join('\t(net %d "%s")\n' % (n, k_) for k_, n in NETS.items())
     for ref, fp, val, x, y, side in PARTS:
-        nets = {'1': 'GND'} if ref.startswith('H') else (USB_NETS if ref == 'J1' else None)
+        nets = PART_NETS.get(ref) or ({'1': 'GND'} if ref.startswith('H') else
+                                      (USB_NETS if ref == 'J1' else None))
         s += place(fp, ref, val, x, y, nets, side)
     # outline, zones, keep-outs
     s += gr_rect(0, 0, W, H, 'Edge.Cuts', 0.1)
+    s += rf_routing()
+    s += rf_pour()
     s += gnd_plane('In1.Cu', 'IN2_GND')
     s += gnd_plane('In2.Cu', 'IN3_GND')
     for nm, c, side in (('KEEPOUT_ANT_RX', RX_C, +1), ('KEEPOUT_ANT_TX', TX_C, -1)):
@@ -411,7 +483,7 @@ def project():
     classes = [
         dict(name='Default', clearance=0.15, track_width=0.2, via_diameter=0.6, via_drill=0.3,
              diff_pair_width=0.315, diff_pair_gap=0.265, priority=2147483647),
-        dict(name='RF50', clearance=0.185, track_width=0.35, via_diameter=0.6, via_drill=0.3,
+        dict(name='RF50', clearance=0.185, track_width=0.315, via_diameter=0.6, via_drill=0.3,
              priority=0),
         dict(name='USB_HS', clearance=0.2, track_width=0.315, via_diameter=0.6, via_drill=0.3,
              diff_pair_width=0.315, diff_pair_gap=0.265, priority=1),
@@ -449,11 +521,17 @@ def project():
 DRU = '''(version 1)
 # Custom DRC rules for the radar board (KiCad custom rules syntax).
 
-# 24 GHz lines on L1: width fixed by the 4L-H01 stackup (Multi-CB table, 35 um Cu).
+# 24 GHz GCPW on L1: 0.315 mm, gap 0.185 mm (Multi-CB 4L-H01 table, 35 um Cu).
 (rule "RF50 width"
     (layer "F.Cu")
     (condition "A.NetClass == 'RF50'")
-    (constraint track_width (min 0.33mm) (opt 0.35mm) (max 0.37mm)))
+    (constraint track_width (min 0.30mm) (opt 0.315mm) (max 0.33mm)))
+
+# Launch: the first 0.45 mm after the chip pad are as wide as the pad (0.25 mm).
+(rule "RF50 launch"
+    (layer "F.Cu")
+    (condition "A.NetClass == 'RF50' && A.intersectsCourtyard('U1')")
+    (constraint track_width (min 0.24mm)))
 
 # GCPW: coplanar gap to the ground pour along the 24 GHz lines.
 (rule "RF50 gap to GND"
