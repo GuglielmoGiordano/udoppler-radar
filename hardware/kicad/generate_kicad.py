@@ -24,6 +24,8 @@ import json
 import re
 import uuid
 
+import numpy as np
+
 HERE = Path(__file__).resolve().parent
 NAME = 'udoppler-radar'
 
@@ -209,22 +211,38 @@ PAD_RE = re.compile(r'\(pad "([^"]*)" (\w+) (\w+)\s*\(at (-?[\d.]+) (-?[\d.]+)(?
                     r'\s*\(size ([\d.]+) ([\d.]+)\)')
 
 
-def register_pads(ref, txt, x, y, rot):
-    """Pad centres/sizes of a placed footprint, in the floorplan frame."""
+PADLIST = []    # every copper pad / hole: dict(ref, name, x, y, w, h, shape, layers, net, kind)
+
+
+def register_pads(ref, txt, x, y, rot, nets=None):
+    """Pad centres/sizes of a placed footprint, in the floorplan frame (y up)."""
     import math
     c, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot))
     d = {}
-    for m in PAD_RE.finditer(txt):
-        name = m.group(1)
-        if not name or name in d:
-            continue
-        lx, ly = float(m.group(4)), float(m.group(5))
-        a = float(m.group(6) or 0)                      # absolute pad angle
-        w, h = float(m.group(7)), float(m.group(8))
+    starts = [m.start() for m in re.finditer(r'\(pad "', txt)]
+    for i, st in enumerate(starts):
+        blk = txt[st:starts[i + 1] if i + 1 < len(starts) else len(txt)]
+        name, kind, shape = re.match(r'\(pad "([^"]*)" (\w+) (\w+)', blk).groups()
+        at = re.search(r'\(at (-?[\d.]+) (-?[\d.]+)(?: (-?[\d.]+))?\)', blk)
+        sz = re.search(r'\(size ([\d.]+) ([\d.]+)\)', blk)
+        lay = re.search(r'\(layers ([^)]*)\)', blk).group(1)
+        lx, ly, a = float(at.group(1)), float(at.group(2)), float(at.group(3) or 0)
+        w, h = float(sz.group(1)), float(sz.group(2))
         if round(a) % 180 == 90:
             w, h = h, w
         sx, sy = lx * c + ly * s_, -lx * s_ + ly * c    # KiCad: positive angle = ccw on screen
-        d[name] = (round(x + sx, 4), round(y - sy, 4), w, h)
+        wx, wy = round(x + sx, 4), round(y - sy, 4)
+        if kind in ('thru_hole', 'np_thru_hole') or '*.Cu' in lay:
+            layers = {'F', 'B'}
+        else:
+            layers = {L for L in 'FB' if '"%s.Cu"' % L in lay}
+        if not layers:
+            continue                                    # paste / mask only
+        PADLIST.append(dict(ref=ref, name=name, x=wx, y=wy, w=w, h=h, shape=shape,
+                            layers=layers, kind=kind,
+                            net=(nets or {}).get(name) if kind != 'np_thru_hole' else None))
+        if name and name not in d:
+            d[name] = (wx, wy, w, h)
     PADS[ref] = d
 
 
@@ -253,7 +271,7 @@ def place(name, ref, value, x, y, nets=None, side='F', rot=0):
     lay = 'B.Cu' if side == 'B' else 'F.Cu'
     fp_rot = 180 if side == 'B' else rot
     rot = ' %g' % fp_rot if fp_rot else ''
-    register_pads(ref, txt, x, y, fp_rot)
+    register_pads(ref, txt, x, y, fp_rot, nets)
     txt = txt.replace('(layer "%s")' % lay, '(layer "%s")\n\t(uuid "%s")\n\t(at %g %g%s)'
                       % (lay, uid(), X, Y, rot), 1)
     txt = re.sub(r'\(property "Reference" "[^"]*"', '(property "Reference" "%s"' % ref, txt,
@@ -275,9 +293,126 @@ def place(name, ref, value, x, y, nets=None, side='F', rot=0):
 NETS = {n: i + 1 for i, n in enumerate([
     'GND', 'VBUS', 'RF_RX', 'RF_TX', 'VBUS_F', '3V3_RF', '3V3_D', 'DIV_OUT', 'DIV_AC', 'RFINB',
     'V_TUNE', 'CP', 'LF_Z', 'TX_ON', 'R_TUNE', 'VCC_PTAT', 'IFI', 'IFQ', 'RSET', 'REF', 'REF_AC',
-    'PLL_CE', 'PLL_CLK', 'PLL_DATA', 'PLL_LE', 'PLL_MUXOUT', 'PLL_TXDATA'])}
+    'PLL_CE', 'PLL_CLK', 'PLL_DATA', 'PLL_LE', 'PLL_MUXOUT', 'PLL_TXDATA',
+    '3V3_A', 'VREF', 'VREF_DIV', 'MODE_SEL', 'ADC_I', 'ADC_Q',
+    'I_CWN', 'I_FMA', 'I_FMB', 'I_SIN', 'I_S1N', 'I_S1O', 'I_X', 'I_S2N', 'I_OUT',
+    'Q_CWN', 'Q_FMA', 'Q_FMB', 'Q_SIN', 'Q_S1N', 'Q_S1O', 'Q_X', 'Q_S2N', 'Q_OUT',
+    'USB_DP', 'USB_DM', 'CC1', 'CC2', 'SWDIO', 'SWCLK', 'SWO', 'NRST', 'BOOT0',
+    'HSE_IN', 'HSE_OUT', 'VCAP1', 'VCAP2', 'V12PHY', 'REXT'])}
 USB_NETS = {'A1': 'GND', 'B12': 'GND', 'A12': 'GND', 'B1': 'GND', 'SH': 'GND',
-            'A4': 'VBUS', 'B9': 'VBUS', 'B4': 'VBUS', 'A9': 'VBUS'}
+            'A4': 'VBUS', 'B9': 'VBUS', 'B4': 'VBUS', 'A9': 'VBUS',
+            'A6': 'USB_DP', 'B6': 'USB_DP', 'A7': 'USB_DM', 'B7': 'USB_DM',
+            'A5': 'CC1', 'B5': 'CC2'}
+
+C04, R04, C06 = 'C_0402_1005Metric', 'R_0402_1005Metric', 'C_0603_1608Metric'
+
+# ---- I/Q baseband (top side), values from hardware/baseband/baseband_design.py
+BB_X = {'I': 49.2, 'Q': 22.4}    # I east of the U1 corridor, Q above the MCU
+BB_MIRROR = {'I': -1, 'Q': +1}  # I is mirrored so both mode switches sit on the outer side
+BB_VAL = dict(C_CW='470nF', R_CW='16k', C_A='1.5nF', R_A='4k7', C_B='150pF', R_B='47k',
+              R_G='1k', R_F='10k', C_F='6.8pF', R1='1k', R2='6k8', R3='2k2', C1='220pF',
+              C2='10pF', R_ADC='47R', C_ADC='470pF', C_DEC='100nF')
+# name: (footprint, dx, y, rot, pad1 net, pad2 net)   nets with '*' get the channel letter
+BB_CH = {
+    'C_CW': (C04, +1.4, 24.6, 0, 'IF*', '*_CWN'),
+    'C_A': (C04, -1.4, 24.6, 0, 'IF*', '*_FMA'),
+    'R_CW': (R04, +1.4, 23.0, 0, '*_CWN', 'VREF'),
+    'R_A': (R04, -1.4, 23.0, 0, '*_FMA', 'VREF'),
+    'C_B': (C04, +1.4, 21.4, 0, '*_FMA', '*_FMB'),
+    'R_B': (R04, -1.4, 21.4, 0, '*_FMB', 'VREF'),
+    'R_F': (R04, -2.8, 19.8, 0, '*_S1N', '*_S1O'),
+    'C_F': (C04, 0.0, 19.8, 0, '*_S1N', '*_S1O'),
+    'R_G': (R04, +2.8, 19.8, 0, '*_S1N', 'VREF'),
+    'C_DEC': (C04, -2.8, 16.4, 90, '3V3_A', 'GND'),
+    'R1': (R04, +2.8, 15.6, 90, '*_S1O', '*_X'),
+    'R2': (R04, -2.8, 11.8, 0, '*_X', '*_OUT'),
+    'C2': (C04, 0.0, 11.8, 0, '*_S2N', '*_OUT'),
+    'R3': (R04, +2.8, 11.8, 0, '*_X', '*_S2N'),
+    'C1': (C04, -2.8, 10.2, 0, '*_X', 'GND'),
+    'R_ADC': (R04, 0.0, 10.2, 0, '*_OUT', 'ADC_*'),
+    'C_ADC': (C04, +2.8, 10.2, 0, 'ADC_*', 'GND'),
+}
+BB_PARTS, BB_NETS = [], {}
+for _ch, _base, _u in (('I', 100, 'U3'), ('Q', 200, 'U4')):
+    _x0 = BB_X[_ch]
+    _cnt = {'C': 0, 'R': 0}
+    for _nm, (_fp, _dx, _y, _rot, _n1, _n2) in BB_CH.items():
+        _k = 'C' if _fp == C04 else 'R'
+        _cnt[_k] += 1
+        _ref = '%s%d' % (_k, _base + _cnt[_k])
+        BB_PARTS.append((_ref, _fp, BB_VAL[_nm], _x0 + 1.35 * BB_MIRROR[_ch] * _dx, _y, 'F', _rot))
+        BB_NETS[_ref] = {'1': _n1.replace('*', _ch), '2': _n2.replace('*', _ch)}
+    # ADA4807-2 turned 90 deg: half B (pins 5-7, top) = stage 1, half A (pins 1-3) = MFB
+    BB_PARTS.append((_u, 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (%s)' % _ch, _x0, 15.6, 'F', 90))
+    BB_NETS[_u] = {'1': _ch + '_OUT', '2': _ch + '_S2N', '3': 'VREF', '4': 'GND',
+                   '5': _ch + '_SIN', '6': _ch + '_S1N', '7': _ch + '_S1O', '8': '3V3_A'}
+BB_PARTS += [
+    # one SPDT mode switch per channel (TS5A3157, SOT-23-6), next to the CW node
+    ('U5', 'SOT-23-6', 'TS5A3157 (I mode switch)', BB_X['I'] - 6.5, 21.9, 'F', 0),
+    ('C301', C04, '100nF', BB_X['I'] - 6.0, 18.9, 'F', 0),
+    ('U10', 'SOT-23-6', 'TS5A3157 (Q mode switch)', BB_X['Q'] + 6.5, 21.9, 'F', 0),
+    ('C305', C04, '100nF', BB_X['Q'] + 6.0, 18.9, 'F', 0),
+    ('U6', 'SOT-23-6', 'ADA4807-1 (VREF buffer)', 39.6, 15.6, 'F', 0),
+    ('R301', R04, '10k', 38.9, 19.0, 'F', 90),
+    ('R302', R04, '10k', 40.3, 19.0, 'F', 90),
+    ('C302', C04, '1uF', 39.6, 12.9, 'F', 0),
+    ('C303', C04, '100nF', 39.6, 11.5, 'F', 0),
+    ('FB2', 'L_0603_1608Metric', 'Ferrite 3V3_A', 39.6, 9.9, 'F', 0),
+    ('C304', C06, '10uF', 39.6, 8.3, 'F', 0),
+]
+BB_NETS.update({
+    # TS5A23157: 1 IN1, 2 NO1, 3 GND, 4 NO2, 5 IN2, 6 COM2, 7 NC2, 8 V+, 9 NC1, 10 COM1
+    # IN high (FMCW) = COM-NO: NO = 33 kHz path, NC = 20 Hz path. Switch 1 = I, 2 = Q.
+    # TS5A3157 (DBV): 1 NO, 2 GND, 3 NC, 4 COM, 5 V+, 6 IN; IN high (FMCW) = COM-NO
+    'U5': {'1': 'I_FMB', '2': 'GND', '3': 'I_CWN', '4': 'I_SIN', '5': '3V3_A', '6': 'MODE_SEL'},
+    'U10': {'1': 'Q_FMB', '2': 'GND', '3': 'Q_CWN', '4': 'Q_SIN', '5': '3V3_A', '6': 'MODE_SEL'},
+    'C301': {'1': '3V3_A', '2': 'GND'}, 'C305': {'1': '3V3_A', '2': 'GND'},
+    # ADA4807-1 (SOT-23-6): 1 OUT, 2 V-, 3 +IN, 4 -IN, 5 DISABLE (high = on), 6 V+
+    'U6': {'1': 'VREF', '2': 'GND', '3': 'VREF_DIV', '4': 'VREF', '5': '3V3_A', '6': '3V3_A'},
+    'R301': {'1': '3V3_A', '2': 'VREF_DIV'}, 'R302': {'1': 'VREF_DIV', '2': 'GND'},
+    'C302': {'1': 'VREF_DIV', '2': 'GND'}, 'C303': {'1': '3V3_A', '2': 'GND'},
+    'FB2': {'1': '3V3_RF', '2': '3V3_A'}, 'C304': {'1': '3V3_A', '2': 'GND'},
+})
+
+# ---- digital (bottom side): STM32F723VET6 (LQFP-100 with the USB-HS PHY) and its parts
+J1X = 9.5                         # USB-C moved next to the MCU's USB-HS pins (PB14/PB15)
+DIG_PARTS = [
+    ('C401', C04, '100nF', 34.9, 14.7, 'B'), ('C413', C04, '100nF', 34.9, 9.95, 'B'),
+    ('C410', C04, '100nF', 34.9, 8.75, 'B'), ('C409', C04, '1uF', 36.6, 8.0, 'B'),
+    ('C414', C04, '12pF', 38.7, 13.05, 'B'), ('C415', C04, '12pF', 38.7, 11.45, 'B'),
+    ('C402', C04, '100nF', 32.6, 2.2, 'B'), ('C407', C04, '2.2uF', 20.6, 2.0, 'B'),
+    ('C403', C04, '100nF', 17.6, 2.0, 'B'),
+    ('C411', C04, '2.2uF', 14.6, 10.4, 'B'), ('C412', C04, '100nF', 14.6, 11.6, 'B'),
+    ('R401', R04, '3k0 1%', 14.6, 12.8, 'B'), ('C408', C04, '2.2uF', 14.6, 16.2, 'B'),
+    ('C404', C04, '100nF', 14.6, 17.4, 'B'),
+    ('R402', R04, '10k', 28.2, 22.2, 'B'), ('C405', C04, '100nF', 31.2, 22.2, 'B'),
+    ('C406', C06, '4.7uF', 23.0, 22.2, 'B'),
+    ('R403', R04, '5k1', 10.3, 12.4, 'B'), ('R404', R04, '5k1', 8.3, 11.2, 'B'),
+]
+_D = '3V3_D'
+DIG_NETS = {
+    'U7': {'6': _D, '11': _D, '27': _D, '50': _D, '75': _D, '100': _D, '54': _D,
+           '10': 'GND', '26': 'GND', '49': 'GND', '74': 'GND', '99': 'GND', '19': 'GND',
+           '20': '3V3_A', '21': '3V3_A', '12': 'HSE_IN', '13': 'HSE_OUT', '14': 'NRST',
+           '22': 'ADC_I', '33': 'ADC_Q', '25': 'PLL_MUXOUT', '28': 'PLL_LE', '29': 'PLL_CLK',
+           '31': 'PLL_DATA', '32': 'PLL_CE', '34': 'PLL_TXDATA', '35': 'TX_ON', '36': 'MODE_SEL', '48': 'VCAP1', '73': 'VCAP2', '53': 'REXT', '55': 'V12PHY',
+           '56': 'USB_DM', '57': 'USB_DP', '72': 'SWDIO', '76': 'SWCLK', '89': 'SWO',
+           '94': 'BOOT0'},
+    'Y2': {'1': 'HSE_IN', '3': 'HSE_OUT', '2': 'GND', '4': 'GND'},
+    'J2': {'1': _D, '2': 'SWDIO', '3': 'NRST', '4': 'SWCLK', '5': 'GND', '6': 'SWO'},
+    'C401': {'1': _D, '2': 'GND'}, 'C413': {'2': 'NRST', '1': 'GND'},
+    'C410': {'1': '3V3_A', '2': 'GND'}, 'C409': {'1': '3V3_A', '2': 'GND'},
+    'C414': {'1': 'HSE_IN', '2': 'GND'}, 'C415': {'1': 'HSE_OUT', '2': 'GND'},
+    'C402': {'1': _D, '2': 'GND'}, 'C407': {'1': 'VCAP1', '2': 'GND'},
+    'C403': {'1': _D, '2': 'GND'}, 'C411': {'1': 'V12PHY', '2': 'GND'},
+    'C412': {'1': _D, '2': 'GND'}, 'R401': {'1': 'REXT', '2': 'GND'},
+    'C408': {'1': 'VCAP2', '2': 'GND'}, 'C404': {'1': _D, '2': 'GND'},
+    'R402': {'1': 'BOOT0', '2': 'GND'}, 'C405': {'1': _D, '2': 'GND'},
+    'C406': {'1': _D, '2': 'GND'},
+    'R403': {'1': 'CC1', '2': 'GND'}, 'R404': {'2': 'CC2', '1': 'GND'},
+}
+NEW_REFS = {r[0] for r in BB_PARTS + DIG_PARTS} | {'U7', 'Y2', 'J2', 'U9', 'C32', 'C33', 'Y1', 'C8', 'C9'}
+
 
 # ---- extra parts: ref, footprint, value, x, y, side, rot (floorplan frame)
 CX, CY = CHIP_C
@@ -288,7 +423,6 @@ def c(dx, dy):
     return (round(CX + dx, 4), round(CY + dy, 4))
 
 
-C04, R04, C06 = 'C_0402_1005Metric', 'R_0402_1005Metric', 'C_0603_1608Metric'
 EXTRA_PARTS = [
     ('C1', C04, '1uF', *c(-1.45, 2.9), 'F', 90),
     ('R3', R04, '0R (VCC_PTAT = 0 V: DIV/16)', *c(-0.5, 2.9), 'F', 90),
@@ -301,9 +435,9 @@ EXTRA_PARTS = [
     ('C6', C04, '100pF', 54.9, 15.75, 'F', 0),
     ('C7', C04, '100pF', 55.2, 17.6, 'F', 0),
     ('C10', C04, '100nF', 55.0, 13.3, 'F', 0),
-    ('C8', C04, '100pF', 65.0, 13.0, 'F', 0),
+    ('C8', C04, '100pF', 60.2, 12.6, 'F', 0),
     ('C12', C04, '100nF', 63.0, 19.2, 'F', 0),
-    ('C9', C04, '100nF', 66.0, 19.1, 'F', 0),
+    ('C9', C04, '100nF', 67.4, 15.6, 'F', 0),
     ('R24', R04, '5k1 (RSET)', 58.45, 20.4, 'F', 90),
     ('C21', C04, 'TBD (loop filter)', 57.2, 24.1, 'F', 90),
     ('R21', R04, 'TBD (loop filter)', 59.5, 22.5, 'F', 0),
@@ -312,10 +446,10 @@ EXTRA_PARTS = [
     ('C23', C04, 'TBD (loop filter)', 54.72, 24.1, 'F', 90),
     # power, bottom side (L4)
     ('C20', C06, '10uF', 59.0, 7.6, 'B', 0),
-    ('C30', C04, '1uF', 67.0, 7.0, 'B', 0),
+    ('C30', C04, '1uF', 69.4, 7.6, 'B', 0),
     ('C31', C04, '1uF', 59.6, 10.6, 'B', 0),
-    ('C32', C04, '1uF', 74.0, 7.0, 'B', 0),
-    ('C33', C04, '1uF', 66.6, 10.6, 'B', 0),
+    ('C32', C04, '1uF', 42.6, 3.4, 'B', 90),
+    ('C33', C04, '1uF', 36.2, 5.2, 'B', 0),
 ]
 
 PART_NETS = {
@@ -333,7 +467,7 @@ PART_NETS = {
     'Y1': {'2': 'GND', '3': 'REF', '4': '3V3_RF'},      # 1 = E/D, not connected
     'FB1': {'2': 'VBUS', '1': 'VBUS_F'},
     'U8': {'1': 'VBUS_F', '2': 'GND', '3': 'VBUS_F', '5': '3V3_RF'},
-    'U9': {'1': 'VBUS_F', '2': 'GND', '3': 'VBUS_F', '5': '3V3_D'},
+    'U9': {'1': 'VBUS', '2': 'GND', '3': 'VBUS', '5': '3V3_D'},
     'C1': {'1': '3V3_RF', '2': 'GND'}, 'R3': {'1': 'VCC_PTAT', '2': 'GND'},
     'R1': {'1': 'R_TUNE', '2': 'GND'}, 'C2': {'2': '3V3_RF', '1': 'GND'},
     'C6': {'1': 'DIV_OUT', '2': 'DIV_AC'}, 'C7': {'1': 'GND', '2': 'RFINB'},
@@ -343,8 +477,9 @@ PART_NETS = {
     'C21': {'1': 'CP', '2': 'GND'}, 'R21': {'1': 'CP', '2': 'LF_Z'}, 'C22': {'1': 'LF_Z', '2': 'GND'},
     'R22': {'2': 'CP', '1': 'V_TUNE'}, 'C23': {'1': 'V_TUNE', '2': 'GND'},
     'TP1': {'1': 'IFI'}, 'TP3': {'1': 'TX_ON'}, 'TP2': {'1': 'IFQ'}, 'C20': {'2': 'VBUS_F', '1': 'GND'}, 'C30': {'2': 'VBUS_F', '1': 'GND'},
-    'C31': {'1': '3V3_RF', '2': 'GND'}, 'C32': {'2': 'VBUS_F', '1': 'GND'},
+    'C31': {'1': '3V3_RF', '2': 'GND'}, 'C32': {'2': 'VBUS', '1': 'GND'},
     'C33': {'1': '3V3_D', '2': 'GND'},
+    **BB_NETS, **DIG_NETS,
     'ANT1': {'1': 'RF_RX'},
     'ANT2': {'1': 'RF_TX'},
 }
@@ -356,19 +491,17 @@ PARTS = [   # ref, footprint, value, x, y, side
     ('U1', 'BGT24LTR11N16_TSNP-16-9', 'BGT24LTR11N16', *CHIP_C, 'F'),
     # --- top face (L1), analog / RF strip: PLL, TCXO, baseband
     ('U2', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'ADF4159 (LFCSP-24, verify EP)', 52.0 + DX, 16.5, 'F'),
-    ('Y1', 'Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'TCXO 50MHz', 63.0 + DX, 18.5, 'F'),
-    ('U3', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (I)', 34.0 + DX, 16.5, 'F'),
-    ('U4', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (Q)', 42.0 + DX, 16.5, 'F'),
-    ('U5', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (I)', 34.0 + DX, 10.5, 'F'),
-    ('U6', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (Q)', 42.0 + DX, 10.5, 'F'),
+    ('Y1', 'Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'TCXO 50MHz', 67.4, 13.2, 'F'),
+    *BB_PARTS,
     # --- bottom face (L4), everything digital: MCU, USB, power (nothing under the arrays)
     ('U7', 'LQFP-100_14x14mm_P0.5mm', 'STM32F723VET6', 18.0 + DX, 12.0, 'B'),
-    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', 'HSE crystal', 29.0 + DX, 8.0, 'B'),
-    ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 70.0 + DX, 16.0, 'B'),
-    ('J1', 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'USB-C', W / 2 + 2.0, 3.675, 'B'),
+    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', '25MHz (HSE)', 35.95, 12.25, 'B'),
+    ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 8.0, 19.5, 'B'),
+    ('J1', 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'USB-C', J1X, 3.675, 'B'),
+    *DIG_PARTS,
     ('FB1', 'L_0603_1608Metric', 'Ferrite VBUS', 49.0 + DX, 6.0, 'B'),
-    ('U8', 'SOT-23-5', 'TLV75733P 3V3_RF', 56.0 + DX, 9.0, 'B'),
-    ('U9', 'SOT-23-5', 'TLV75733P 3V3_D', 63.0 + DX, 9.0, 'B'),
+    ('U8', 'SOT-23-5', 'TLV75733P 3V3_RF', 65.6, 9.0, 'B'),
+    ('U9', 'SOT-23-5', 'TLV75733P 3V3_D', 39.0, 3.8, 'B'),
     # --- electrical parts around U1 / PLL / power (positions: see electrical())
     *EXTRA_PARTS,
     # --- mounting (through hole)
@@ -454,6 +587,19 @@ def poly(pts):
     return ' '.join('(xy %g %g)' % k(x, y) for x, y in pts)
 
 
+# L3 (In2.Cu) under the MCU / USB corner is a 3V3_D power island instead of GND: the MCU
+# supply pins drop straight into it with one via each (L2 stays a solid GND reference)
+ZONE_3V3D = [(12.6, 0.6), (39.2, 0.6), (39.2, 7.0), (36.6, 7.0), (36.6, 23.4), (6.0, 23.4),
+             (6.0, 15.4), (12.6, 15.4)]
+
+
+def power_island():
+    return ('\t(zone (net %d) (net_name "3V3_D") (layer "In2.Cu") (uuid "%s") (name "IN3_3V3_D") '
+            '(hatch edge 0.5) (priority 1) (connect_pads (clearance 0.2)) (min_thickness 0.2) '
+            '(filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) '
+            '(polygon (pts %s)))\n' % (NETS['3V3_D'], uid(), poly(ZONE_3V3D)))
+
+
 def gnd_plane(layer, name):
     m = 0.3
     pts = [(m, m), (W - m, m), (W - m, H - m), (m, H - m)]
@@ -489,13 +635,13 @@ TRACKS, VIAS = [], []        # (p0, p1, width, layer) / (x, y): obstacles for st
 
 
 def segment(p0, p1, w, net, layer='F.Cu'):
-    TRACKS.append((p0, p1, w, layer))
+    TRACKS.append((p0, p1, w, layer, net))
     return ('\t(segment (start %g %g) (end %g %g) (width %g) (layer "%s") (net %d) '
             '(uuid "%s"))\n' % (*k(*p0), *k(*p1), w, layer, net, uid()))
 
 
 def via(p, net=1):
-    VIAS.append(tuple(p))
+    VIAS.append((p[0], p[1], net))
     return ('\t(via (at %g %g) (size %g) (drill %g) (layers "F.Cu" "B.Cu") (net %d) '
             '(uuid "%s"))\n' % (*k(*p), VIA[0], VIA[1], net, uid()))
 
@@ -578,13 +724,13 @@ def electrical():
     o += vi((54.72, 21.4), 'V_TUNE')
     # --- TX_ON stub (to the MCU in the next step), IF lines to test points ---------------
     o += trk('TX_ON', F, [P('U1', 5), c(-1.6, -1.55), P('TP3', 1)])
-    o += trk('GND', B, [(42.88, 6.78), P('J1', 'A12')], 0.3)         # J1 shield pegs -> GND
-    o += trk('GND', B, [(51.52, 6.78), P('J1', 'A1')], 0.3)
+    o += trk('GND', B, [(J1X - 4.32, 6.78), P('J1', 'A12')], 0.3)    # J1 shield pegs -> GND
+    o += trk('GND', B, [(J1X + 4.32, 6.78), P('J1', 'A1')], 0.3)
     o += trk('IFQ', F, [P('U1', 6), c(-0.5, -10.0), c(-2.8, -12.3), P('TP2', 1)])
     o += trk('IFI', F, [P('U1', 7), c(0.0, -11.0), c(-1.0, -12.0), P('TP1', 1)])
     # --- DIV_OUT: 50 ohm microstrip to the ADF4159 RFIN --------------------------------
     o += trk('DIV_OUT', F, [P('U1', 8), c(0.5, -1.7)], 0.25)
-    o += trk('DIV_OUT', F, [c(0.5, -1.7), (CX + 0.5, 19.5), (53.8, 19.5), (53.8, 15.75),
+    o += trk('DIV_OUT', F, [c(0.5, -1.7), (CX + 0.5, 25.8), (53.8, 25.8), (53.8, 15.75),
                             P('C6', 1)], 0.35)
     o += trk('DIV_AC', F, [P('C6', 2), P('U2', 5)], 0.25)
     o += trk('RFINB', F, [P('U2', 4), (56.5, 16.25), (56.5, 17.6), P('C7', 2)])
@@ -613,23 +759,64 @@ def electrical():
     o += trk('3V3_RF', F, [P('U2', 18), (61.8, 17.75), (61.8, 19.2), (61.8, 20.3)], 0.25)
     o += trk('3V3_RF', F, [(61.8, 19.2), P('C12', 1)], 0.25)
     o += trk('GND', F, [P('C12', 2), (64.2, 19.2)]) + vi((64.2, 19.2), 'GND')
-    o += vi((61.8, 20.3), '3V3_RF')
-    o += trk('3V3_RF', B, [(61.8, 20.3), (61.8, 11.5)], 0.4)
+    # north supply pins fed over the top on L1 and down the U1 3V3 lane: a feed on L4 east
+    # of U2 would close the SPI pins (13-17) in a pocket
+    o += trk('3V3_RF', F, [(61.8, 20.3), (63.4, 20.3), (63.4, 26.6), (47.5, 26.6)], 0.3)
+    o += vi((47.5, 26.6), '3V3_RF')
+    o += trk('3V3_RF', B, [(47.5, 26.6), (c(-3.7, 0)[0], 26.6)], 0.3)
+    # --- PLL control bus U2 -> MCU, hand-laid on L1 ----------------------------------------
+    # U2 side: TXDATA (pin 12) and pins 13-17 leave as nested L's; CLK and DATA swap with one
+    # L4 hop so that the bus order matches the MCU pins (hardware SPI1: PA5 SCK, PA7 MOSI).
+    # The bus runs west along the bottom of the strip (y 3.1-5.35) and drops onto the MCU
+    # dog-bone vias of pins 28/29/31/32/34; MUXOUT ends on PA3 (pin 25, east side).
+    o += trk('PLL_TXDATA', F, [P('U2', 12), (60.45, 13.9), (61.85, 12.5), (61.85, 5.35),
+                               (27.2, 5.35), (27.2, 2.1)])
+    o += trk('PLL_CE', F, [P('U2', 13), (62.3, 15.25), (62.3, 4.9), (28.2, 4.9), (28.2, 2.9)])
+    o += trk('PLL_CLK', F, [P('U2', 14), (62.9, 15.75), (62.9, 14.2), (63.5, 13.6), (63.5, 4.0),
+                            (29.7, 4.0), (29.7, 2.1)])
+    o += trk('PLL_DATA', F, [P('U2', 15), (63.5, 16.25), (63.5, 15.0)]) + vi((63.5, 15.0), 'PLL_DATA')
+    o += trk('PLL_DATA', B, [(63.5, 15.0), (62.9, 13.2)]) + vi((62.9, 13.2), 'PLL_DATA')
+    o += trk('PLL_DATA', F, [(62.9, 13.2), (62.9, 4.45), (28.7, 4.45), (28.7, 2.1)])
+    o += trk('PLL_LE', F, [P('U2', 16), (64.1, 16.75), (64.1, 3.55), (30.2, 3.55), (30.2, 2.9)])
+    o += trk('PLL_MUXOUT', F, [P('U2', 17), (64.7, 17.25), (64.7, 3.1), (34.4, 3.1)])
+    o += vi((34.4, 3.1), 'PLL_MUXOUT')
+    o += trk('PLL_MUXOUT', B, [(34.4, 3.1), (34.4, 6.0), P('U7', 25)])
     # --- TCXO and reference clock ---------------------------------------------------------
-    o += trk('3V3_RF', F, [(61.8, 20.3), (69.0, 20.3), (69.0, 19.5)], 0.25)
-    o += trk('3V3_RF', F, [P('C9', 2), (66.48, 20.3)], 0.25)
-    o += trk('GND', F, [P('C9', 1), (65.52, 18.1)]) + vi((65.52, 18.1), 'GND')
-    o += trk('REF', F, [P('Y1', 3), (72.3, 19.325), (72.3, 13.0), P('C8', 2)])
-    o += trk('REF_AC', F, [P('C8', 1), (58.95, 13.0), P('U2', 9)])
+    # TCXO Y1 sits south-east of U2 on L1: REF, REF_AC and its supply are autorouted
     # --- power chain on L4: USB-C VBUS -> ferrite -> 2 LDOs -> 3V3_RF trunk ----------------
-    o += trk('VBUS', B, [P('J1', 'B4'), (44.8, 8.6), (49.6, 8.6), P('J1', 'A4')], 0.4)
-    o += trk('VBUS', B, [(49.6, 8.6), (54.0, 8.6), (54.0, 6.0), P('FB1', 2)], 0.4)
-    o += trk('VBUS_F', B, [P('FB1', 1), (72.6, 6.0)], 0.4)
+    # VBUS: both pad pairs up to vias, joined on L1 (so CC and D+/D- can leave on L4),
+    # then along the bottom edge on L1 to the ferrite next to the LDOs
+    xl, xr = P('J1', 'B4')[0], P('J1', 'A4')[0]
+    # (vias well north of the pads, so D+/D- and CC have room to hop between layers)
+    o += trk('VBUS', B, [P('J1', 'B4'), (xl, 13.8)], 0.4) + vi((xl, 13.8), 'VBUS')
+    o += trk('VBUS', B, [P('J1', 'A4'), (xr, 13.8)], 0.4) + vi((xr, 13.8), 'VBUS')
+    o += trk('VBUS', F, [(xl, 13.8), (16.2, 13.8), (16.2, 1.0), (54.0, 1.0)], 0.4)
+    # USB-C D+/D- pad pairs (A6/B6, A7/B7): D+ joined on L1 through two vias, D- over it on L4
+    o += trk('USB_DP', B, [P('J1', 'B6'), (8.65, 8.6)]) + vi((8.65, 8.6), 'USB_DP')
+    o += trk('USB_DP', B, [P('J1', 'A6'), (9.8, 8.6)]) + vi((9.8, 8.6), 'USB_DP')
+    o += trk('USB_DP', F, [(8.65, 8.6), (9.8, 8.6)])
+    o += trk('USB_DM', B, [P('J1', 'A7'), (9.25, 9.3), (10.33, 9.3), (10.33, 7.9), P('J1', 'B7')])
+    o += trk('USB_DM', B, [(10.33, 9.3), (10.33, 9.6)]) + vi((10.33, 9.6), 'USB_DM')
+    # MCU south row (PLL SPI, TX_ON, MODE_SEL): dog-bone vias in two staggered rows, so a
+    # route can never box a pin in; the SPI leaves eastwards on L1 towards the ADF4159
+    for pn, row in ((28, 0), (29, 1), (31, 1), (32, 0), (34, 1), (35, 0), (36, 1)):
+        net = PART_NETS['U7'][str(pn)]
+        x_ = P('U7', pn)[0]
+        yv = 2.9 if row == 0 else 2.1
+        o += trk(net, B, [P('U7', pn), (x_, yv)]) + vi((x_, yv), net)
+    # ADC_Q on PC5 (pin 33): via under the MCU body, straight up to the Q channel
+    o += trk('ADC_Q', B, [P('U7', 33), (P('U7', 33)[0], 5.8)]) + vi((P('U7', 33)[0], 5.8), 'ADC_Q')
+    # CC1 / CC2 to their 5k1 pull-downs inside the VBUS fork
+    o += trk('CC1', B, [P('J1', 'A5'), (10.75, 8.15), (11.1, 8.5), (11.1, 12.4), P('R403', 1)])
+    o += trk('CC2', B, [P('J1', 'B5'), (7.75, 11.2), P('R404', 2)])
+    o += vi((54.0, 1.0), 'VBUS')
+    o += trk('VBUS', B, [(54.0, 1.0), (54.0, 6.0), P('FB1', 2)], 0.4)
+    o += trk('VBUS_F', B, [P('FB1', 1), (P('U8', 1)[0] + 1.2625, 6.0)], 0.4)
     o += trk('VBUS_F', B, [P('C20', 2), (P('C20', 2)[0], 6.0)], 0.3)
     o += trk('GND', B, [P('C20', 1), (P('C20', 1)[0] + 0.9, P('C20', 1)[1])], 0.3)
     o += vi((P('C20', 1)[0] + 0.9, P('C20', 1)[1]), 'GND')
     for u, dxu, cin, cout, outnet in (('U8', 0.0, 'C30', 'C31', '3V3_RF'),
-                                      ('U9', 7.0, 'C32', 'C33', '3V3_D')):
+                                      ):
         x_in = P(u, 1)[0]
         tie = x_in + 1.2625
         o += trk('VBUS_F', B, [P(u, 1), (tie, P(u, 1)[1]), (tie, P(u, 3)[1]), P(u, 3)], 0.3)
@@ -659,14 +846,151 @@ def rf_pour():
             '(polygon (pts %s)))\n' % (uid(), GAP_GCPW, poly(pts)))
 
 
+def autoroute(max_pass=int(__import__('os').environ.get('ROUTE_PASSES', 5))):
+    """Route every net that the hand-placed copper leaves open (router.py), after giving
+    each GND pad of the new parts its own via to the IN2/IN3 planes. Nets that fail are
+    moved to the front of the order and the whole job is routed again (rip-up by restart).
+    The result is cached in .route_cache.pkl, keyed by the inputs and router.py."""
+    import hashlib
+    import pickle
+    import time
+    t0 = time.time()
+    key = hashlib.sha1(repr(([sorted((k_, sorted(v) if isinstance(v, set) else v) for k_, v in p.items()) for p in PADLIST], TRACKS, VIAS, sorted(NEW_REFS),
+                             (HERE / 'router.py').read_text(),
+                             __import__('inspect').getsource(_route_pass))).encode()).hexdigest()
+    cache = HERE / '.route_cache.pkl'
+    if cache.exists():
+        ck, res = pickle.loads(cache.read_bytes())
+        if ck == key:
+            print('autoroute: cached result')
+            return _emit(*res)
+    first = []
+    for k_ in range(max_pass):
+        tracks, vias, failed, n_esc = _route_pass(first)
+        print('autoroute pass %d: %d tracks, %d vias, %.0f s, failed: %s'
+              % (k_ + 1, len(tracks), len(vias), time.time() - t0, failed or 'none'))
+        if not failed:
+            break
+        first = failed + [n for n in first if n not in failed]
+    res = (tracks, vias, failed, n_esc)
+    cache.write_bytes(pickle.dumps((key, res)))
+    return _emit(*res)
+
+
+def _emit(tracks, vias, failed, n_esc):
+    o = ''
+    for a, b, w, L, net in tracks:
+        o += segment(a, b, w, net, 'F.Cu' if L == 0 else 'B.Cu')
+    for x, y, net in vias:
+        o += via((x, y), net)
+    print('autoroute: %d GND escapes, %d tracks, %d vias, failed: %s'
+          % (n_esc, len(tracks), len(vias), failed or 'none'))
+    return o
+
+
+def _route_pass(first):
+    import router as rt
+    cx0, cx1 = RX_C[0] + 13.3, TX_C[0] - 13.3
+    R = rt.Router(W, H, allowed=[(0.3, 0.3, W - 0.3, LF_H + 3.6, (0, 1)),
+                                 (cx0 + 0.3, LF_H + 3.6, cx1 - 0.3, CY - 2.4, (0, 1))], clearance=0.13)
+    R.thru = np.zeros((R.ny, R.nx), bool)
+    R.add_edge(0.3)
+    lay = {'F': 0, 'B': 1}
+    for pd in PADLIST:
+        net = NETS[pd['net']] if pd['net'] else -1
+        Ls = [lay[L] for L in sorted(pd['layers'])]
+        if pd['kind'] == 'np_thru_hole':
+            R.add_circle(pd['x'], pd['y'], pd['w'] + 0.1, (0, 1), -1, pad=True)
+            continue
+        if pd['shape'] == 'circle':
+            R.add_circle(pd['x'], pd['y'], pd['w'], Ls, net, pad=True)
+        else:
+            R.add_rect(pd['x'], pd['y'], pd['w'], pd['h'], Ls, net, pad=True)
+        if len(Ls) == 2 and net > 0:
+            R.thru[R._iy(pd['y']), R._ix(pd['x'])] = True
+    for a, b, w, layer, net in TRACKS:
+        R.add_track(a, b, w, lay[layer[0]], net)
+    for x, y, net in VIAS:
+        R.add_circle(x, y, VIA[0], (0, 1), net)
+        R.thru[R._iy(y), R._ix(x)] = True
+    # J1 body sits on L4: no tracks under it
+    R.allow[1, :R._iy(6.6), R._ix(J1X - 5.0):R._ix(J1X + 5.0)] = False
+    # 1) GND pads of the new parts: short stub + via each
+    gnd = NETS['GND']
+    n_esc = 0
+    for pd in PADLIST:
+        if pd['ref'] in NEW_REFS and pd['net'] == 'GND' and len(pd['layers']) == 1:
+            L = lay[next(iter(pd['layers']))]
+            n_esc += R.escape_to_via(gnd, pd['x'], pd['y'], L)
+    # 3V3_D: every supply pad gets its own via down to the L3 power island
+    for pd in PADLIST:
+        if pd['net'] == '3V3_D' and len(pd['layers']) == 1:
+            L = lay[next(iter(pd['layers']))]
+            n_esc += R.escape_to_via(NETS['3V3_D'], pd['x'], pd['y'], L)
+    R.freeze()
+    # 2) signal and supply nets, short ones first (USB first: most constrained)
+    def width(n):
+        return 0.25 if n.startswith(('3V3', 'VBUS', 'USB')) else 0.15
+    NET_NAME = {v: k_ for k_, v in NETS.items()}
+    todo = {}
+    for pd in PADLIST:
+        if pd['net'] and pd['net'] not in ('GND', '3V3_D'):
+            todo.setdefault(pd['net'], []).append((pd['x'], pd['y']))
+    for a, b, w, layer, net in TRACKS:
+        name = NET_NAME[net]
+        if name in todo:
+            todo[name] += [a, b]
+    order = sorted(todo, key=lambda n: (n not in first, first.index(n) if n in first else 0,
+                                        not n.startswith('USB'),
+                                        n not in ('3V3_A', 'VREF', 'VREF_DIV'),
+                                        (max(p[0] for p in todo[n]) - min(p[0] for p in todo[n]))
+                                        + (max(p[1] for p in todo[n]) - min(p[1] for p in todo[n]))))
+    failed = []
+    for n in order:
+        pts = todo[n]
+        bb = (min(p[0] for p in pts) - 6, min(p[1] for p in pts) - 6,
+              max(p[0] for p in pts) + 6, max(p[1] for p in pts) + 6)
+        if not R.route_net(NETS[n], width(n), bb):
+            failed.append(n)
+    # rip-up and reroute: free the nets routed around the stuck island, route the failed
+    # net first, then the ripped ones again (whole board, cheaper vias)
+    NAME = {v: k_ for k_, v in NETS.items()}
+    rounds = {}
+    queue = list(failed)
+    failed = []
+    while queue:
+        n = queue.pop(0)
+        pts = todo[n]
+        bb = (min(p[0] for p in pts) - 10, min(p[1] for p in pts) - 10,
+              max(p[0] for p in pts) + 10, max(p[1] for p in pts) + 10)
+        if R.route_net(NETS[n], width(n), bb, via_cost=0.6):
+            continue
+        k_ = rounds[n] = rounds.get(n, 0) + 1
+        if k_ > 4:
+            failed.append(n)
+            continue
+        near = set()
+        for x_, y_ in R.fail_islands[NETS[n]]:
+            near |= R.nets_near(x_, y_, 1.0 + 0.8 * k_)
+        victims = [NAME[v] for v in near if v != NETS[n] and NAME[v] not in ('GND',)]
+        print('   rip-up for %s (round %d): %s' % (n, k_, victims), flush=True)
+        R.rip([NETS[v] for v in victims])
+        queue = [n] + [v for v in queue if v not in victims and v != n] + victims
+    failed = sorted(set(failed))
+    for n in failed:
+        print('   stuck island of %s at (x, y, layer) = %s' % (n, R.fail_info.get(NETS[n], 'max_iter')))
+    return R.out_tracks, R.out_vias, failed, n_esc
+
+
 def lf_pour():
     """GND pour on L1 over the whole low-frequency strip (parts keep their clearance)."""
     m = 0.3
     pts = [(m, m), (W - m, m), (W - m, LF_H + 3.9), (m, LF_H + 3.9)]
-    return ('\t(zone (net 1) (net_name "GND") (layer "F.Cu") (uuid "%s") (name "L1_GND_LF") '
-            '(hatch edge 0.5) (priority 0) (connect_pads yes (clearance 0.2)) (min_thickness 0.2) '
-            '(filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) '
-            '(polygon (pts %s)))\n' % (uid(), poly(pts)))
+    return ''.join('\t(zone (net 1) (net_name "GND") (layer "%s") (uuid "%s") (name "%s_GND_LF") '
+                   '(hatch edge 0.5) (priority 0) (connect_pads yes (clearance 0.2)) '
+                   '(min_thickness 0.2) (filled_areas_thickness no) '
+                   '(fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts %s)))\n'
+                   % (layer, uid(), nm, poly(pts)) for layer, nm in (('F.Cu', 'L1'), ('B.Cu', 'L4')))
 
 
 def stitching(pitch=4.0, margin=0.65):
@@ -685,7 +1009,7 @@ def stitching(pitch=4.0, margin=0.65):
         L2 = (bx - ax) ** 2 + (by - ay) ** 2
         t = 0 if L2 == 0 else max(0, min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / L2))
         return math.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay))
-    pads = [v for d in PADS.values() for v in d.values()]
+    pads = [(p['x'], p['y'], p['w'] + (0.6 if p['kind'] == 'np_thru_hole' else 0), p['h'] + (0.6 if p['kind'] == 'np_thru_hole' else 0)) for p in PADLIST]
     out, n = '', 0
     cx0, cx1 = RX_C[0] + 13.3, TX_C[0] - 13.3
     yy = 2.0
@@ -704,7 +1028,7 @@ def stitching(pitch=4.0, margin=0.65):
                         ok = False
                         break
             if ok:
-                for a, b, w, _ in TRACKS:
+                for a, b, w, *_ in TRACKS:
                     if d_seg(xx, yy, a, b) < r + w / 2:
                         ok = False
                         break
@@ -745,11 +1069,13 @@ def board():
     s += gr_rect(0, 0, W, H, 'Edge.Cuts', 0.1)
     s += rf_routing()
     s += electrical()
+    s += autoroute()
     s += rf_pour()
     s += lf_pour()
     s += stitching()
     s += gnd_plane('In1.Cu', 'IN2_GND')
     s += gnd_plane('In2.Cu', 'IN3_GND')
+    s += power_island()
     for nm, c, side in (('KEEPOUT_ANT_RX', RX_C, +1), ('KEEPOUT_ANT_TX', TX_C, -1)):
         s += keepout(nm, c[0], c[1], ANT_HALF, ['F.Cu', 'B.Cu'], side)
     # zone documentation (Dwgs.User / Cmts.User)
@@ -778,13 +1104,13 @@ def project():
                  min_hole_clearance=0.2, min_copper_edge_clearance=0.3, min_silk_clearance=0.0,
                  min_connection=0.1, solder_mask_to_copper_clearance=0.0)
     classes = [
-        dict(name='Default', clearance=0.15, track_width=0.2, via_diameter=0.6, via_drill=0.3,
+        dict(name='Default', clearance=0.13, track_width=0.15, via_diameter=0.6, via_drill=0.3,
              diff_pair_width=0.315, diff_pair_gap=0.265, priority=2147483647),
         dict(name='RF50', clearance=0.185, track_width=0.315, via_diameter=0.6, via_drill=0.3,
              priority=0),
-        dict(name='USB_HS', clearance=0.2, track_width=0.315, via_diameter=0.6, via_drill=0.3,
+        dict(name='USB_HS', clearance=0.13, track_width=0.25, via_diameter=0.6, via_drill=0.3,
              diff_pair_width=0.315, diff_pair_gap=0.265, priority=1),
-        dict(name='Power', clearance=0.2, track_width=0.4, via_diameter=0.8, via_drill=0.4,
+        dict(name='Power', clearance=0.13, track_width=0.4, via_diameter=0.8, via_drill=0.4,
              priority=2),
         dict(name='MSL50', clearance=0.15, track_width=0.35, via_diameter=0.6, via_drill=0.3,
              priority=3),

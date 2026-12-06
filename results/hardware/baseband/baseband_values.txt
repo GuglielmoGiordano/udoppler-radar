@@ -1,0 +1,21 @@
+C1     220 pF
+C2     10 pF
+C_A    1.5 nF
+C_ADC  470 pF
+C_B    150 pF
+C_CW   470 nF
+C_F    6.8 pF
+R1     1 kΩ
+R2     6.8 kΩ
+R3     2.2 kΩ
+R_A    4.7 kΩ
+R_ADC  47 Ω
+R_B    47 kΩ
+R_CW   16 kΩ
+R_F    10 kΩ
+R_G    1 kΩ
+
+FMCW: gain 34.0 dB at 200 kHz, -3 dB 30.7 kHz ... 878 kHz
+CW:   gain 36.9 dB at 5 kHz,   -3 dB 19.6 Hz ... 697 kHz
+FMCW rejection of the 170 Hz leakage beat: 82 dB
+MFB design f0 903 kHz, Q 0.75
