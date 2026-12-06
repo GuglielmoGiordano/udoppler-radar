@@ -15,11 +15,11 @@ drawn from the real `RingArray4x4` geometry, so the sketch follows the antenna d
 
 | Item | Proposal |
 |---|---|
-| Size | **76 × 66 mm**, 4 × M3 holes in the corners, **double-sided assembly**: RF and analog on L1, all digital on L4 |
-| Zones | RF/antenna row on top (76 × 42 mm), low-frequency strip below (76 × 24 mm): analog on L1, digital on L4. Nothing on L4 under the arrays |
+| Size | **90.4 × 67.2 mm**, 4 × M3 holes in the corners, **double-sided assembly**: RF and analog on L1, all digital on L4 |
+| Zones | RF/antenna row on top (90.4 × 43 mm), low-frequency strip below (90.4 × 24 mm): analog on L1, digital on L4. Nothing on L4 under the arrays |
 | Arrays | Rx 4×4 · chip · Tx 4×4 on one horizontal line; phase centres 40 mm apart (3.2 λ) |
 | Edge gap | 14.4 mm = **1.16 λ** between the array edges (inside the 0.7–1.2 λ target) |
-| Ground margin | ≥ 5.2 mm (0.42 λ) from the outer patches to the board edge |
+| Frame | **1 λ (12.4 mm)** from the outer patches to the board edge on the free sides (left, right, top), so edge diffraction and surface-wave reflections stay small (was 5.2 mm = 0.42 λ). Below the arrays the ground (IN2) simply continues into the analog strip. Between the arrays the chip via fence stays ≥ 3 mm from both array edges |
 | Stackup | Multi-CB 4L-H01: RO4350B 168 µm / FR4 / RO4350B 168 µm, 4 layers, 1.55 mm |
 | Beam | broadside, out of L1; the USB cable leaves from the bottom edge, on the back side |
 
@@ -131,7 +131,7 @@ has no "FR4 zone": the split is only a placement rule. The digital parts go on t
 that MCU, USB and regulators sit behind two ground planes (IN2, IN3) from the PLL, the TCXO
 and the baseband input on the front. Nothing is placed on L4 under the arrays, which keeps
 the back of the antennas a clean ground. Cost: two reflow passes (fine for a hand-assembled
-prototype), and the board shrank from 72 to 66 mm.
+prototype); the strip is only 24 mm high.
 
 * **I/Q baseband** directly south of the chip, at the end of the corridor: IFI/IFQ are
   short, symmetric, and do not cross the arrays. 2 × ADA4807-2, 2 × TS5A23157, HPF/LPF.
@@ -154,7 +154,7 @@ prototype), and the board shrank from 72 to 66 mm.
 | # | Decision | Proposal |
 |---|---|---|
 | L-1 | Array pitch / edge gap | 40 mm / 1.16 λ (best isolation in the target range). 0.8 λ would save ~4 mm in width. |
-| L-2 | Assembly | **Decided 2026-12-06:** double-sided, digital on L4, 76 × 66 mm. |
+| L-2 | Assembly | **Decided 2026-12-06:** double-sided, digital on L4, 90.4 × 67.2 mm. |
 | L-3 | Surface finish / mask | Immersion silver, or ENIG if the fab only offers that (the nickel adds loss at 24 GHz); no solder mask on the RF zone. |
 | L-4 | 50 Ω interface | Retune the array input to 50 Ω so that chip match and array can be verified separately. |
 | L-5 | Tx pad part | **Deferred.** Thin-film chip attenuator rated ≥ 26 GHz or a printed resistive pad, added after the first Pt measurement (O-2). |

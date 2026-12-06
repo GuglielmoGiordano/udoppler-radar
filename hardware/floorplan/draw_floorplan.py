@@ -27,7 +27,7 @@ from patchsim.ring_array4x4 import RingArray4x4          # noqa: E402
 # ---------------------------------------------------------------- parameters (mm)
 LAM0 = 299.792458 / 24.125                  # free-space wavelength, 12.43 mm
 ARRAY_PITCH = 40.0                          # Tx-centre to Rx-centre distance
-EDGE_MARGIN = 5.2                           # ground margin array edge -> board edge (side)
+EDGE_MARGIN = 12.4                          # 1 lambda frame: array edge -> board edge (sides, top)
 TOP_MARGIN = 7.0                            # room for mounting holes above the arrays
 LF_H = 24.0                                 # height of the low-frequency strip
 CHIP = 2.5                                  # TSNP-16 body (check package drawing)
@@ -39,7 +39,7 @@ IN_PT = np.asarray(arr.input_point)          # (-0.67, -13.80) in the array fram
 
 W = ARRAY_PITCH + 2 * HALF + 2 * EDGE_MARGIN
 Y_RF = 42.0                                 # y of array centres (= KiCad board)
-H = 66.0                                    # board height (= KiCad board)
+H = 67.2                                    # board height (= KiCad board)
 XC = W / 2
 TX_C = np.array([XC + ARRAY_PITCH / 2, Y_RF])
 RX_C = np.array([XC - ARRAY_PITCH / 2, Y_RF])
@@ -92,6 +92,9 @@ def fence(ax, pts, pitch=1.0, **kw):
         ax.plot(q[:, 0], q[:, 1], 'o', ms=1.3, color=kw.get('color', '#2c3e50'), zorder=4)
 
 
+DX = (W - 76.0) / 2                          # LF-strip parts were laid out for 76 mm
+
+
 def main():
     fig = plt.figure(figsize=(15, 12.6))
     gs = fig.add_gridspec(2, 2, width_ratios=[2.05, 1], height_ratios=[1.05, 1],
@@ -129,7 +132,7 @@ def main():
     ax.plot([RX_IN[0], cx - CHIP / 2], [cy, cy], color='#f1c40f', lw=1.4, zorder=5)
     ax.plot([cx + CHIP / 2, TX_IN[0]], [cy, cy], color='#f1c40f', lw=1.4, zorder=5)
     # via fence around the chip area, open where the two RF lines leave
-    gx0, gx1 = cx - 5.5, cx + 5.5
+    gx0, gx1 = cx - 4.2, cx + 4.2           # fence stays >= 3 mm from the array edges
     gy0, gy1 = cy - 4.0, cy + 4.0
     fence(ax, [(gx0, cy + 1.0), (gx0, gy1), (gx1, gy1), (gx1, cy + 1.0)])
     fence(ax, [(gx0, cy - 1.0), (gx0, gy0), (gx1, gy0), (gx1, cy - 1.0)])
@@ -181,15 +184,15 @@ def main():
 
     def bb(x, y, w, h, t, fc, fs=6.6):
         block(b, x, y, w, h, t, fc, fs)
-    bb(10.25, 4.25, 15.5, 15.5, 'MCU\nSTM32F723VET6\nLQFP-100 14×14\n2× ADC 2 MS/s · USB-HS PHY',
+    bb(10.25 + DX, 4.25, 15.5, 15.5, 'MCU\nSTM32F723VET6\nLQFP-100 14×14\n2× ADC 2 MS/s · USB-HS PHY',
        '#d5f5e3', 6.8)
-    bb(26.7, 6.6, 3.7, 2.9, 'HSE', '#d5f5e3', 5.8)
-    bb(66.5, 14.0, 7.0, 4.0, 'SWD\nTag-Connect', '#eaecee', 5.8)
+    bb(26.7 + DX, 6.6, 3.7, 2.9, 'HSE', '#d5f5e3', 5.8)
+    bb(66.5 + DX, 14.0, 7.0, 4.0, 'SWD\nTag-Connect', '#eaecee', 5.8)
     bb(W / 2 + 2.0 - 5.3, 0, 10.6, 7.9, 'USB-C\n(HS pair)', '#e8daef')
-    bb(48.0, 5.4, 2.0, 1.2, 'FB', '#fadbd8', 5.0)
-    bb(54.5, 7.5, 3.0, 3.0, 'LDO\nRF', '#fadbd8', 5.2)
-    bb(61.5, 7.5, 3.0, 3.0, 'LDO\nD', '#fadbd8', 5.2)
-    b.text(52.5, 17.5, 'decoupling, reset, USB ESD\nand 3V3 pours on this face', fontsize=6.5,
+    bb(48.0 + DX, 5.4, 2.0, 1.2, 'FB', '#fadbd8', 5.0)
+    bb(54.5 + DX, 7.5, 3.0, 3.0, 'LDO\nRF', '#fadbd8', 5.2)
+    bb(61.5 + DX, 7.5, 3.0, 3.0, 'LDO\nD', '#fadbd8', 5.2)
+    b.text(52.5 + DX, 17.5, 'decoupling, reset, USB ESD\nand 3V3 pours on this face', fontsize=6.5,
            color='w', ha='center', zorder=6)
     for hx, hy in [(3.5, 3.5), (W - 3.5, 3.5)]:
         b.add_patch(Circle((hx, hy), 1.6, fc='#bdc3c7', ec='k', lw=0.5, zorder=4))

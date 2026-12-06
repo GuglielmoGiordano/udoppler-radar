@@ -52,15 +52,15 @@
 		(pad_to_mask_clearance 0.05)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting (front yes) (back yes))
-		(aux_axis_origin 100 166)
+		(aux_axis_origin 100 167.2)
 	)
 	(net 0 "")
 	(net 1 "GND")
 	(net 2 "VBUS")
 	(footprint "udoppler:ANT_4x4_RX_BLACKBOX"
 		(layer "F.Cu")
-		(uuid "59c37023-64e7-4f10-b80f-04ab8cf97882")
-		(at 118 124)
+		(uuid "041e088d-ea67-4048-ad5b-f202a3f93a9b")
+		(at 125.2 125.2)
 		(descr "RX 4x4 CP patch array (ring-fed 2x2 SR sub-arrays, RingArray4x4 v2), BLACK BOX: courtyard and 50 ohm port only. Geometry export from patchsim later.")
 		(tags "antenna array 24GHz")
 		(property "Reference" "ANT1" (at 0 -15.5 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
@@ -81,8 +81,8 @@
 	)
 	(footprint "udoppler:ANT_4x4_TX_BLACKBOX"
 		(layer "F.Cu")
-		(uuid "ecfab9ea-bf47-4fc4-9fdc-e77df7678472")
-		(at 158 124)
+		(uuid "e2448e72-488f-46bc-8027-0cae61c8973a")
+		(at 165.2 125.2)
 		(descr "TX 4x4 CP patch array (ring-fed 2x2 SR sub-arrays, RingArray4x4 v2), BLACK BOX: courtyard and 50 ohm port only. Geometry export from patchsim later.")
 		(tags "antenna array 24GHz")
 		(property "Reference" "ANT2" (at 0 -15.5 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
@@ -103,8 +103,8 @@
 	)
 	(footprint "udoppler:BGT24LTR11N16_TSNP-16-9"
 		(layer "F.Cu")
-		(uuid "b00f9664-3fe2-48d2-9ddb-9e5071bd3ed4")
-		(at 138 123.33)
+		(uuid "88a4b160-3cf3-4aa1-ad89-e0364e54e81d")
+		(at 145.2 124.53)
 		(descr "Infineon BGT24LTR11N16 24 GHz transceiver, TSNP-16-9 2.4x2.4 mm. Datasheet V1.33 Fig. 3/5. Centre pad assumed GND (not named in the datasheet). RF launch/matching per UG133248, to be redone for 0.168 mm RO4350B.")
 		(tags "radar 24GHz TSNP BGT24")
 		(property "Reference" "U1" (at 0 -2.2 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
@@ -157,8 +157,8 @@
 	)
 	(footprint "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm"
 		(layer "F.Cu")
-		(uuid "422c0afc-60f7-4773-a699-8c719eea6115")
-		(at 152 149.5)
+		(uuid "806ac9a3-6cec-46bb-81d5-1cae7728262b")
+		(at 159.2 150.7)
 		(descr "QFN, 24 Pin (https://www.alldatasheet.com/datasheet-pdf/pdf/1159021/ALFA/AS3330.html)")
 		(tags "QFN NoLead")
 		(property "Reference" "U2"
@@ -674,8 +674,8 @@
 	)
 	(footprint "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm"
 		(layer "F.Cu")
-		(uuid "fa0a94db-034f-4c32-8448-850ac0d46a32")
-		(at 163 147.5)
+		(uuid "c35b38b3-41c0-4d06-81d3-69d5618f9332")
+		(at 170.2 148.7)
 		(descr "Abracon ASE, Miniature Crystal Clock Oscillator, 3.2x2.5mm package, SMD, http://www.abracon.com/Oscillators/ASEseries.pdf")
 		(tags "SMD SMT crystal oscillator")
 		(property "Reference" "Y1"
@@ -813,8 +813,8 @@
 	)
 	(footprint "Package_SO:MSOP-8_3x3mm_P0.65mm"
 		(layer "F.Cu")
-		(uuid "3fd1c49f-d5af-4680-906b-f2fd52426498")
-		(at 134 149.5)
+		(uuid "ce7c5def-02e5-4f2f-a883-0dfe13e65cd7")
+		(at 141.2 150.7)
 		(descr "MSOP, 8 Pin (https://www.jedec.org/system/files/docs/mo-187F.pdf variant AA)")
 		(tags "MSOP SO")
 		(property "Reference" "U3"
@@ -1113,8 +1113,8 @@
 	)
 	(footprint "Package_SO:MSOP-8_3x3mm_P0.65mm"
 		(layer "F.Cu")
-		(uuid "e05a4d3e-12f7-48b7-9bfc-2a31bf8438b7")
-		(at 142 149.5)
+		(uuid "c45b29b2-2131-4072-b605-664a6801362a")
+		(at 149.2 150.7)
 		(descr "MSOP, 8 Pin (https://www.jedec.org/system/files/docs/mo-187F.pdf variant AA)")
 		(tags "MSOP SO")
 		(property "Reference" "U4"
@@ -1413,8 +1413,8 @@
 	)
 	(footprint "Package_SO:MSOP-10_3x3mm_P0.5mm"
 		(layer "F.Cu")
-		(uuid "cf9918a1-1e6b-4c3e-b168-1c7909ea2ea1")
-		(at 134 155.5)
+		(uuid "fbb08715-ccc6-4882-b929-7bda14108512")
+		(at 141.2 156.7)
 		(descr "MSOP, 10 Pin (JEDEC MO-187 variation BA, 0.85mm body thickness, https://www.jedec.org/system/files/docs/mo-187F.pdf)")
 		(tags "MSOP SO TSSOP-10_3x3mm_P0.5mm")
 		(property "Reference" "U5"
@@ -1725,8 +1725,8 @@
 	)
 	(footprint "Package_SO:MSOP-10_3x3mm_P0.5mm"
 		(layer "F.Cu")
-		(uuid "a48b1005-eac8-4a3f-a95c-51a6118c94f5")
-		(at 142 155.5)
+		(uuid "19e5c549-cab5-4084-b8b1-2939e72fe059")
+		(at 149.2 156.7)
 		(descr "MSOP, 10 Pin (JEDEC MO-187 variation BA, 0.85mm body thickness, https://www.jedec.org/system/files/docs/mo-187F.pdf)")
 		(tags "MSOP SO TSSOP-10_3x3mm_P0.5mm")
 		(property "Reference" "U6"
@@ -2037,8 +2037,8 @@
 	)
 	(footprint "Package_QFP:LQFP-100_14x14mm_P0.5mm"
 		(layer "B.Cu")
-		(uuid "c789b013-076f-40c3-b1f7-15ba87b7f530")
-		(at 118 154 180)
+		(uuid "a26d3ad9-059c-49b0-a52f-e4cf2dfa3f1d")
+		(at 125.2 155.2 180)
 		(descr "LQFP, 100 Pin (https://www.nxp.com/docs/en/package-information/SOT407-1.pdf)")
 		(tags "LQFP QFP")
 		(property "Reference" "U7"
@@ -2979,8 +2979,8 @@
 	)
 	(footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 		(layer "B.Cu")
-		(uuid "dd5c7e8f-3bfc-4d35-9788-e196bbd9334a")
-		(at 129 158 180)
+		(uuid "4d1dd179-9520-4eb3-9172-7ded297b6f78")
+		(at 136.2 159.2 180)
 		(descr "SMD3225/4, Crystal, 3.2x2.5mm package, SMD, http://www.txccrystal.com/images/pdf/7m-accuracy.pdf")
 		(property "Reference" "Y2"
 			(at 0 2.45 180)
@@ -3107,8 +3107,8 @@
 	)
 	(footprint "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical"
 		(layer "B.Cu")
-		(uuid "b47245dc-f75d-426d-8933-a3f8429b8854")
-		(at 170 150 180)
+		(uuid "ca7bb3f8-d2a9-4ada-a59f-ee725797b6b2")
+		(at 177.2 151.2 180)
 		(descr "Tag-Connect programming header; http://www.tag-connect.com/Materials/TC2030-IDC-NL.pdf")
 		(tags "tag connect programming header pogo pins")
 		(property "Reference" "J2"
@@ -3334,8 +3334,8 @@
 	)
 	(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
 		(layer "B.Cu")
-		(uuid "94407432-9d38-4a9a-85ee-fe3a0a5fdded")
-		(at 140 162.325 180)
+		(uuid "0123ce24-f847-4666-9591-10dfd3699672")
+		(at 147.2 163.525 180)
 		(descr "USB 2.0 Type C Receptacle, GCT, 16P, top mounted, horizontal, 5A: https://gct.co/files/drawings/usb4105.pdf")
 		(tags "USB C Type-C Receptacle SMD USB 2.0 16P 16C USB4105-15-A USB4105-15-A-060 USB4105-15-A-120 USB4105-GF-A USB4105-GF-A-060 USB4105-GF-A-120")
 		(property "Reference" "J1"
@@ -3643,8 +3643,8 @@
 	)
 	(footprint "Inductor_SMD:L_0603_1608Metric"
 		(layer "B.Cu")
-		(uuid "e054bb77-9d58-413c-92f9-ff328f4f54e5")
-		(at 149 160 180)
+		(uuid "a7123e8a-09c4-4825-81bb-2c5c2536fc29")
+		(at 156.2 161.2 180)
 		(descr "Inductor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "inductor")
 		(property "Reference" "FB1"
@@ -3755,8 +3755,8 @@
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-5"
 		(layer "B.Cu")
-		(uuid "1513e7a6-edf2-4942-b772-7c7d4d3f8409")
-		(at 156 157 180)
+		(uuid "ca22e201-2f3f-4e9b-a990-43ce35900d66")
+		(at 163.2 158.2 180)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U8"
@@ -4082,8 +4082,8 @@
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-5"
 		(layer "B.Cu")
-		(uuid "04fd37f9-fe9b-4295-9938-b98b725e57d4")
-		(at 163 157 180)
+		(uuid "b9cd0259-12f8-47e6-be91-e9dea81f0c29")
+		(at 170.2 158.2 180)
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U9"
@@ -4409,8 +4409,8 @@
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 		(layer "F.Cu")
-		(uuid "1b688472-737d-4482-8084-e715f1573740")
-		(at 103.5 162.5)
+		(uuid "452364f5-f409-4f32-88b5-04e2a190aad0")
+		(at 103.5 163.7)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H1"
@@ -4552,8 +4552,8 @@
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 		(layer "F.Cu")
-		(uuid "5d3790ec-0a0a-42c3-a796-235f13ae00ca")
-		(at 172.5 162.5)
+		(uuid "0684dad1-bb56-42c8-b789-78b15b12bbda")
+		(at 186.9 163.7)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H2"
@@ -4695,7 +4695,7 @@
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 		(layer "F.Cu")
-		(uuid "a8931df9-2774-4bff-8941-7548151994b9")
+		(uuid "00469a01-57ba-42ca-aeda-33bb1bc3f3d1")
 		(at 103.5 103.5)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
@@ -4838,8 +4838,8 @@
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 		(layer "F.Cu")
-		(uuid "2a73fd10-1d21-4dfb-8584-8a22e5b96f60")
-		(at 172.5 103.5)
+		(uuid "7e65d502-eeff-4636-a2e0-5d3fe124537d")
+		(at 186.9 103.5)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H4"
@@ -4979,21 +4979,21 @@
 		)
 		(embedded_fonts no)
 	)
-	(gr_rect (start 100 100) (end 176 166) (stroke (width 0.1) (type solid)) (fill no) (layer "Edge.Cuts") (uuid "2edbc502-972f-4af6-ac4c-719f04be0828"))
-	(zone (net 1) (net_name "GND") (layer "In1.Cu") (uuid "65c4ddb4-5b1f-47ca-b141-6940a9fe9cf0") (name "IN2_GND") (hatch edge 0.5) (priority 0) (connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 100.3 165.7) (xy 175.7 165.7) (xy 175.7 100.3) (xy 100.3 100.3))))
-	(zone (net 1) (net_name "GND") (layer "In2.Cu") (uuid "2884e46d-f260-4a92-a5cf-e3cf4481eddd") (name "IN3_GND") (hatch edge 0.5) (priority 0) (connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 100.3 165.7) (xy 175.7 165.7) (xy 175.7 100.3) (xy 100.3 100.3))))
-	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "26bc2cc4-ee3d-48a0-a622-58a6bc2a7b5a") (name "KEEPOUT_ANT_RX") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 104 138) (xy 131.3 138) (xy 131.3 110) (xy 104 110))))
-	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "1100cfa9-edbd-414f-b4c9-0e6bd6268400") (name "KEEPOUT_ANT_TX") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 144.7 138) (xy 172 138) (xy 172 110) (xy 144.7 110))))
-	(gr_line (start 100 142) (end 176 142) (stroke (width 0.2) (type dash)) (layer "Dwgs.User") (uuid "0c8e9d23-2391-4331-9623-d7742c51b5b0"))
-	(gr_rect (start 132.6 101) (end 143.4 141.5) (stroke (width 0.1) (type solid)) (fill no) (layer "Dwgs.User") (uuid "a08a023c-4e63-449f-a4c5-407a184f90a9"))
-	(gr_text "SERVICE CORRIDOR" (at 138 103 0) (layer "Dwgs.User") (uuid "dd66a287-9fb0-4f19-88ab-59c4b3f7aa7a") (effects (font (size 0.8 0.8) (thickness 0.12))))
-	(gr_text "RF / ANTENNA ZONE" (at 112 140.5 0) (layer "Dwgs.User") (uuid "9e8731fc-1f71-489c-a6f6-8e0bcc29b35e") (effects (font (size 1 1) (thickness 0.15))))
-	(gr_text "LOW-FREQUENCY STRIP: top = analog, bottom (L4) = all digital" (at 112 143.5 0) (layer "Dwgs.User") (uuid "583b48c5-be56-4fe5-b323-9bba7bec3387") (effects (font (size 1 1) (thickness 0.15))))
-	(gr_text "FAB NOTES (v0)" (at 100 172 0) (layer "Cmts.User") (uuid "e5413f23-28cc-4985-9a01-b700618622dd") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "Multi-CB 4L-H01 hybrid, 1.55 mm, symmetric:" (at 100 174 0) (layer "Cmts.User") (uuid "3c3aa772-ebee-4186-a1df-c985ae38eb20") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "L1 Cu 18+plating 35um | RO4350B 168um | IN2 GND 18um | PP 1080+2116 200um" (at 100 176 0) (layer "Cmts.User") (uuid "42c86858-b9c4-43b3-a563-15526ff713a9") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "FR4 core 710um | PP 200um | IN3 GND 18um | RO4350B 168um | L4 35um" (at 100 178 0) (layer "Cmts.User") (uuid "6e3b73d3-0a83-435a-a655-e81ae1899516") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "Impedance control +-10 pct on L1: 50R MSL 0.35, GCPW 0.315/0.185, 90R diff 0.315/0.265" (at 100 180 0) (layer "Cmts.User") (uuid "db5dc27f-5f5a-47b8-b9ce-06e8f443bcb4") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
-	(gr_text "No solder mask over the antenna zone. Finish ENIG or immersion silver." (at 100 182 0) (layer "Cmts.User") (uuid "0dc237a2-1d25-426e-b47a-66cbc95a5965") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_rect (start 100 100) (end 190.4 167.2) (stroke (width 0.1) (type solid)) (fill no) (layer "Edge.Cuts") (uuid "49d86e52-630b-4b3b-bb15-30b96799ed3a"))
+	(zone (net 1) (net_name "GND") (layer "In1.Cu") (uuid "d495f21c-5024-461c-9232-e539155af1a4") (name "IN2_GND") (hatch edge 0.5) (priority 0) (connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 100.3 166.9) (xy 190.1 166.9) (xy 190.1 100.3) (xy 100.3 100.3))))
+	(zone (net 1) (net_name "GND") (layer "In2.Cu") (uuid "cb3437b8-2ac8-4101-aae8-2ee6dfbfc667") (name "IN3_GND") (hatch edge 0.5) (priority 0) (connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 100.3 166.9) (xy 190.1 166.9) (xy 190.1 100.3) (xy 100.3 100.3))))
+	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "a1077130-7b18-491d-90a2-c99c2c14d39f") (name "KEEPOUT_ANT_RX") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 111.2 139.2) (xy 138.5 139.2) (xy 138.5 111.2) (xy 111.2 111.2))))
+	(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (uuid "4e9c391a-0675-425c-a8ff-adad28d87c2b") (name "KEEPOUT_ANT_TX") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 151.9 139.2) (xy 179.2 139.2) (xy 179.2 111.2) (xy 151.9 111.2))))
+	(gr_line (start 100 143.2) (end 190.4 143.2) (stroke (width 0.2) (type dash)) (layer "Dwgs.User") (uuid "bf949bcb-5a66-480e-9911-7ed994f0a553"))
+	(gr_rect (start 139.8 101) (end 150.6 142.7) (stroke (width 0.1) (type solid)) (fill no) (layer "Dwgs.User") (uuid "9ad3bbed-a2bc-43ec-88c0-a81843d1a389"))
+	(gr_text "SERVICE CORRIDOR" (at 145.2 103 0) (layer "Dwgs.User") (uuid "ac6fcef8-e433-41aa-8637-2fae3465a365") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(gr_text "RF / ANTENNA ZONE" (at 112 141.7 0) (layer "Dwgs.User") (uuid "b3def280-4f9a-4109-bab9-ef73a69e1bd9") (effects (font (size 1 1) (thickness 0.15))))
+	(gr_text "LOW-FREQUENCY STRIP: top = analog, bottom (L4) = all digital" (at 112 144.7 0) (layer "Dwgs.User") (uuid "c91c98a9-3111-4f28-a6d9-1d3b1fce2116") (effects (font (size 1 1) (thickness 0.15))))
+	(gr_text "FAB NOTES (v0)" (at 100 173.2 0) (layer "Cmts.User") (uuid "8ef831d8-92ba-41fd-8566-1b397e053d1b") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "Multi-CB 4L-H01 hybrid, 1.55 mm, symmetric:" (at 100 175.2 0) (layer "Cmts.User") (uuid "e3cbc5c1-3086-44d8-90b9-046a65a86b29") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "L1 Cu 18+plating 35um | RO4350B 168um | IN2 GND 18um | PP 1080+2116 200um" (at 100 177.2 0) (layer "Cmts.User") (uuid "829f5df0-c74b-4610-acd6-5d077bb9ccce") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "FR4 core 710um | PP 200um | IN3 GND 18um | RO4350B 168um | L4 35um" (at 100 179.2 0) (layer "Cmts.User") (uuid "c723fb9d-f15f-468f-b61b-9c22d924d463") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "Impedance control +-10 pct on L1: 50R MSL 0.35, GCPW 0.315/0.185, 90R diff 0.315/0.265" (at 100 181.2 0) (layer "Cmts.User") (uuid "4149ab7f-5df5-417a-88be-05b42476908f") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
+	(gr_text "No solder mask over the antenna zone. Finish ENIG or immersion silver." (at 100 183.2 0) (layer "Cmts.User") (uuid "f5df2313-0377-4d31-8933-cec673433c73") (effects (font (size 1 1) (thickness 0.15)) (justify left)))
 	(embedded_fonts no)
 )

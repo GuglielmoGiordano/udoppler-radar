@@ -28,8 +28,8 @@ HERE = Path(__file__).resolve().parent
 NAME = 'udoppler-radar'
 
 # ---------------------------------------------------------------- board geometry (mm)
-W, H = 76.0, 66.0                  # board outline (top margin keeps the M3 screws ~8 mm
-                                   # from the outer patches)
+W, H = 90.4, 67.2                  # board outline: 1 lambda (12.4 mm) of frame around the
+                                   # arrays on the free sides (left, right, top)
 LF_H = 24.0                        # height of the low-frequency strip (analog + all digital)
 ARRAY_PITCH = 40.0                 # Tx centre - Rx centre
 Y_RF = 42.0                        # array centre line
@@ -38,6 +38,7 @@ PORT = (13.804, 0.670)             # array input relative to array centre (RingA
                                    # Tx rotated -90 deg, Rx mirrored): Tx at (-13.8,+0.67)
 ANT_HALF = 14.0                    # black-box courtyard half size
 CHIP_C = (W / 2, Y_RF + PORT[1])   # RX (pin 3) and TX (pin 11) sit on the chip axis
+DX = (W - 76.0) / 2                # LF-strip parts were placed for a 76 mm board: centre them
 X0, Y0 = 100.0, 100.0              # board origin on the KiCad sheet
 
 
@@ -238,20 +239,20 @@ PARTS = [   # ref, footprint, value, x, y, side
     ('ANT2', 'ANT_4x4_TX_BLACKBOX', 'ANT Tx 4x4', *TX_C, 'F'),
     ('U1', 'BGT24LTR11N16_TSNP-16-9', 'BGT24LTR11N16', *CHIP_C, 'F'),
     # --- top face (L1), analog / RF strip: PLL, TCXO, baseband
-    ('U2', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'ADF4159 (LFCSP-24, verify EP)', 52.0, 16.5, 'F'),
-    ('Y1', 'Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'TCXO 50MHz', 63.0, 18.5, 'F'),
-    ('U3', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (I)', 34.0, 16.5, 'F'),
-    ('U4', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (Q)', 42.0, 16.5, 'F'),
-    ('U5', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (I)', 34.0, 10.5, 'F'),
-    ('U6', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (Q)', 42.0, 10.5, 'F'),
+    ('U2', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'ADF4159 (LFCSP-24, verify EP)', 52.0 + DX, 16.5, 'F'),
+    ('Y1', 'Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'TCXO 50MHz', 63.0 + DX, 18.5, 'F'),
+    ('U3', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (I)', 34.0 + DX, 16.5, 'F'),
+    ('U4', 'MSOP-8_3x3mm_P0.65mm', 'ADA4807-2 (Q)', 42.0 + DX, 16.5, 'F'),
+    ('U5', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (I)', 34.0 + DX, 10.5, 'F'),
+    ('U6', 'MSOP-10_3x3mm_P0.5mm', 'TS5A23157 (Q)', 42.0 + DX, 10.5, 'F'),
     # --- bottom face (L4), everything digital: MCU, USB, power (nothing under the arrays)
-    ('U7', 'LQFP-100_14x14mm_P0.5mm', 'STM32F723VET6', 18.0, 12.0, 'B'),
-    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', 'HSE crystal', 29.0, 8.0, 'B'),
-    ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 70.0, 16.0, 'B'),
+    ('U7', 'LQFP-100_14x14mm_P0.5mm', 'STM32F723VET6', 18.0 + DX, 12.0, 'B'),
+    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', 'HSE crystal', 29.0 + DX, 8.0, 'B'),
+    ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 70.0 + DX, 16.0, 'B'),
     ('J1', 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'USB-C', W / 2 + 2.0, 3.675, 'B'),
-    ('FB1', 'L_0603_1608Metric', 'Ferrite VBUS', 49.0, 6.0, 'B'),
-    ('U8', 'SOT-23-5', 'TLV75733P 3V3_RF', 56.0, 9.0, 'B'),
-    ('U9', 'SOT-23-5', 'TLV75733P 3V3_D', 63.0, 9.0, 'B'),
+    ('FB1', 'L_0603_1608Metric', 'Ferrite VBUS', 49.0 + DX, 6.0, 'B'),
+    ('U8', 'SOT-23-5', 'TLV75733P 3V3_RF', 56.0 + DX, 9.0, 'B'),
+    ('U9', 'SOT-23-5', 'TLV75733P 3V3_D', 63.0 + DX, 9.0, 'B'),
     # --- mounting (through hole)
     ('H1', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', 3.5, 3.5, 'F'),
     ('H2', 'MountingHole_3.2mm_M3_Pad_Via', 'M3', W - 3.5, 3.5, 'F'),
