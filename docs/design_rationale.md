@@ -31,7 +31,7 @@ the same physics (range + rotor micro-Doppler) at a fraction of the price.
 | Classification | drone vs bird | micro-Doppler features (sideband spacing/bandwidth) from the STFT pipeline |
 | Field of view | fixed ~30–60° sector | the self-designed patch array's beamwidth (no scanning — see trade-off below) |
 | Update rate | ~10–30 Hz | short chirp trains, streamed over USB |
-| Cost (BOM) | ~€100–150 | BGT24LTR11 (~€8) + commodity MCU/PLL + FR4/Rogers-hybrid PCB; **antenna is designed, not bought** |
+| Cost (BOM) | ~€100–150 | BGT24LTR11 (~€8) + commodity MCU/PLL + RO4350B RF layer; **antenna is designed, not bought** |
 | SWaP | small board, < 5 W, USB-powered | integrated 24 GHz transceiver + MCU, single PCB |
 
 *Range numbers are order-of-magnitude design goals; the full link budget
@@ -45,7 +45,7 @@ the same physics (range + rotor micro-Doppler) at a fraction of the price.
 - **24 GHz over lower bands.** Shorter wavelength means stronger micro-Doppler (wider rotor
   sidebands, better separability) and a physically small, high-gain antenna — a few cm.
 - **Custom patch array over an off-the-shelf module.** The antenna is the engineering
-  contribution: it is co-designed with the chip's RF feed in CST, which is where the gain,
+  contribution: it is co-designed with the chip's RF feed in full-wave openEMS (FDTD), which is where the gain,
   beamwidth and Tx–Rx isolation (the CW/FMCW leakage bottleneck) are won or lost.
 - **BGT24LTR11 transceiver.** Sold as a bare chip with published reference design data, so
   the radiating element can be *mine* on my own PCB — unlike a sealed module (CDM324) that
@@ -63,9 +63,10 @@ This design picks **low cost + useful range in a sector**, and accepts a **fixed
 (no electronic scanning). Other honest caveats, kept visible rather than hidden:
 
 - **Short range** (~hundreds of metres), driven by the small drone RCS and low transmit power.
-- **FR4 is lossy at 24 GHz** — the feed loss is budgeted explicitly; a Rogers RF layer
-  mitigates it (hybrid stackup).
-- **No VNA** — the antenna and matching are validated by EM simulation (CST) and by *radar
+- **Laminate loss at 24 GHz** — FR4 was rejected for the RF layer; even on RO4350B the thin
+  substrate costs ~2.7 dB in feed and patch losses, budgeted explicitly in
+  [antenna_design.md](antenna_design.md).
+- **No VNA** — the antenna and matching are validated by EM simulation (openEMS) plus a Monte Carlo fabrication-yield study and by *radar
   function* (does it detect / range a target?), not by measured S-parameters.
 
 The value of the project is the **complete, working chain built from scratch** — and
