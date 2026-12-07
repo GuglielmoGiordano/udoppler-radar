@@ -270,8 +270,13 @@ class SRSubArrayModel(PatchModel):
 
         # ---- NF2FF box in the air, half-way between board and PML -------------------
         g = c.margin / 2
+        # Frequency-domain dumps on the AR grid of axial_ratio() (f0 ± 0.75 GHz, 61 points,
+        # f0 included): the time-domain box dumps reached >8 GB on the 4x4 (20 M cells)
+        # and filled the disk (2026-12-04). CalcNF2FF must then ask for these frequencies.
+        self.nf2ff_freqs = np.linspace(c.f0 - 0.75e9, c.f0 + 0.75e9, 61)
         self.nf2ff = self.fdtd.CreateNF2FFBox(start=[bx0 - g, by0 - g, -g],
-                                             stop=[bx1 + g, by1 + g, s.h + g])
+                                             stop=[bx1 + g, by1 + g, s.h + g],
+                                             frequency=self.nf2ff_freqs)
 
         # ---- optional frequency-domain field planes (coupling / current plots) ----
         if self.dump_fields:
