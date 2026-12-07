@@ -44,7 +44,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FEEDS = {'corporate': SRSubArray, 'ring': RingSRSubArray, 'ring4x4': RingArray4x4}
 
 
-def main(mode='full', d=7.5, feed='corporate', show=True, tag='', **geom):
+def main(mode='full', d=7.5, feed='corporate', show=True, tag='', fields=False, **geom):
     # the corporate run keeps its original folders so earlier results stay valid
     sub = ('' if feed == 'corporate' else '_' + feed) + ('_' + tag if tag else '')
     base = 'array_4x4' if feed == 'ring4x4' else 'subarray_2x2'
@@ -59,7 +59,8 @@ def main(mode='full', d=7.5, feed='corporate', show=True, tag='', **geom):
                 'sub_kw': {k: geom[k] for k in ('z_in', 'len_in') if k in geom}}
     sr = FEEDS[feed](d=d, **geom).build(verbose=True)
     model = SRSubArrayModel(sr, sim_path=SIM_PATH,
-                            min_cell=0.02 if feed == 'corporate' else 0.03).build()
+                            min_cell=0.02 if feed == 'corporate' else 0.03,
+                            dump_fields=fields).build()
     model.plot_geometry(os.path.join(OUT_DIR, 'geometry_mesh.png'))
     if mode == 'preview':
         if show:
@@ -116,6 +117,8 @@ if __name__ == '__main__':
     ap.add_argument('--zin', type=float, default=None,
                     help='ring only: input section impedance, ohm (default from ring_impedances)')
     ap.add_argument('--lin', type=float, default=None, help='ring only: input section length, mm')
+    ap.add_argument('--fields', action='store_true',
+                    help='dump E (substrate, air) and J (copper) planes at 24.0/24.125/24.25 GHz')
     ap.add_argument('--tag', default='', help='suffix for the output/sim folders of a variant')
     g = ap.add_mutually_exclusive_group()
     g.add_argument('--preview', action='store_true', help='geometry + mesh only')
@@ -125,4 +128,4 @@ if __name__ == '__main__':
     if a.feed in ('ring', 'ring4x4'):
         geom.update(z_in=a.zin, len_in=a.lin)
     main('preview' if a.preview else 'postproc' if a.postproc else 'full', a.d, a.feed,
-         tag=a.tag, **geom)
+         tag=a.tag, fields=a.fields, **geom)

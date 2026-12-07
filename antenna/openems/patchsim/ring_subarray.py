@@ -43,6 +43,22 @@ from .sr_subarray import SRSubArray, Section, check_sr_phasing  # noqa: F401
 
 RING_ORDER = ('BL', 'TL', 'TR', 'BR')          # taps along the ring, input first
 
+# Ring retuned for the real patch loads. The patches-alone 4-port run
+# (patch_ports_openems.py, L 3.108) gave ~37+j6 Ω active impedance at the transformer
+# ends instead of 50 Ω, which starved the ring end (BR −9 dB). Ring segments, tap
+# transformers and input section re-solved with the circuit model loaded by the
+# measured coupled patch matrix, impedances limited to 35..95 Ω (0.1 mm lines).
+# v1 (2026-11-30): 35/43.1/45.1, taps 78.6/95/65.2, input 36.6.
+# v2 (2026-12-01): circuit calibrated on the feed-alone full-wave run of v1 (mesh-fixed,
+# 5400df6): fitted per-segment excess +7/−15/+6° and tap impedance factors
+# 0.90/0.74/0.91 (narrow taps behave lower-Z than drawn), then re-solved. Calibrated
+# prediction at f0: shares −5.5/−5.3/−6.9/−6.7 dB (v1: −5.2/−4.6/−7.1/−8.2).
+# v3 (2026-12-01): input section only, from the full-wave Zin of v2 (61+j18 Ω at f0,
+# max −13.8 dB in band): de-embedded to the ring node, re-matched with one section
+# 37.5 Ω x 2.356 mm (~118°). Ideal-line prediction ≤ −30 dB in 24.0-24.25 GHz.
+# v3 not verified in full-wave yet: pass z_in=37.5, len_in=2.356 to try it.
+ZACT_TUNED = dict(z_seg=(35.6, 38.3, 45.3), z_tap=(95.0, 95.0, 72.6), z_in=35.0)   # v2
+
 
 def ring_impedances(z_seg=(40.0, 48.0, 62.0), z_patch=50.0, z0=50.0):
     """Equal 4-way split of the series ring.
@@ -121,13 +137,16 @@ def tangent_entry(node, start, r_max, s_min):
 
 @dataclass
 class RingSRSubArray(SRSubArray):
-    z_seg: tuple = (40.0, 48.0, 62.0)
+    z_seg: tuple = None             # ring λ/4 segments (None → tuned set, see `loads`)
+    loads: str = 'zact'             # 'zact': ZACT_TUNED for unset z_seg/z_tap/z_in;
+                                    # '50': equal-split design for matched 50 Ω loads
     x_in: float = None              # x of the 50 Ω input line (None → 1.0, or auto with arcs)
     n_arc: int = 24                 # points per ring arc
     ring_r: float = None            # None → arcs of (90° − ring_excess_deg) of mean line
     ring_excess_deg: float = None   # extra phase per ring segment from the tap junctions
                                     # (None → 9° with arc_bends, measured; 0 otherwise)
     z_in: float = None              # input section impedance (None → ring_impedances() value)
+    z_tap: tuple = None             # tap λ/4 impedances (None → ring_impedances() for 50 Ω loads)
     len_in: float = None            # its length, mm (None → λg/4)
     arc_bends: bool = True          # curved routing (no 90° corners); False → old straight taps
     r_bend: float = 0.5             # 50 Ω arc into each patch transformer, mm (≈1.4 W)
@@ -139,9 +158,17 @@ class RingSRSubArray(SRSubArray):
 
     def __post_init__(self):
         super().__post_init__()
+        if self.loads == 'zact':
+            for k, v in ZACT_TUNED.items():
+                if getattr(self, k) is None:
+                    setattr(self, k, v)
+        elif self.z_seg is None:
+            self.z_seg = (40.0, 48.0, 62.0)
         self.z_in_t, self.z_taps = ring_impedances(self.z_seg)
         if self.z_in is not None:       # full-wave correction of the input match
             self.z_in_t = self.z_in
+        if self.z_tap is not None:      # retuned for the real (active) patch loads
+            self.z_taps = [float(z) for z in self.z_tap]
         self.w_seg = [msl_width(z, self.h, self.eps_r) for z in self.z_seg]
         self.w_taps = [msl_width(z, self.h, self.eps_r) for z in self.z_taps]
         self.w_in_t = msl_width(self.z_in_t, self.h, self.eps_r)
@@ -320,8 +347,10 @@ class RingSRSubArray(SRSubArray):
 
     # ---------------------------------------------------------------------------
     def circuit(self, f, z_patch=50.0):
-        """ABCD model of the ring with matched patch lines. Returns (S11, V) with V
-        the complex voltages at the four patch edges (ring order)."""
+        """ABCD model of the ring. Returns (S11, V) with V the complex voltages at the
+        four transformer ends (ring order). z_patch: load at each transformer end,
+        one value for all or one per tap (e.g. full-wave active impedances)."""
+        zl = np.broadcast_to(np.asarray(z_patch, complex), (4,))
         by = {s.name: s for s in self.sections}
 
         def abcd(sec):
@@ -340,7 +369,7 @@ class RingSRSubArray(SRSubArray):
         taps = []
         for k, n in enumerate(RING_ORDER):
             secs = ([by[n + '_tapq']] if k < 3 else []) + [by[n + '_50']]
-            taps.append(through(secs, z_patch))
+            taps.append(through(secs, zl[k]))
         zn = [None] * 4
         tr = [None] * 3
         zn[3] = taps[3][0]

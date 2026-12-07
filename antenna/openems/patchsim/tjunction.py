@@ -97,9 +97,12 @@ class TJunctionModel:
         xs = graded_lines([-xj, -w / 2, -ws / 2, 0, ws / 2, w / 2, xj], fine)
         ys = np.concatenate([graded_lines([y_j - 0.3, y_j, 0, w / 2], fine),
                              graded_lines([Y + t.port_len, y_s, y_j - 0.3], 0.1)])
-        mesh.AddLine('x', np.concatenate([xs, np.linspace(X - t.port_len, X, 9),
-                                          np.linspace(-X, -X + t.port_len, 9), [bx0, bx1]]))
-        mesh.AddLine('y', np.concatenate([ys, np.linspace(Y, Y + t.port_len, 9), [by0, by1]]))
+        # round + unique: the port linspace and the graded lines share end points that
+        # differ by ~1e-15 mm, which otherwise leaves a zero-width cell (dt -> 1e-16 s)
+        uniq = lambda a: np.unique(np.round(np.asarray(a, dtype=float), 6))
+        mesh.AddLine('x', uniq(np.concatenate([xs, np.linspace(X - t.port_len, X, 9),
+                                               np.linspace(-X, -X + t.port_len, 9), [bx0, bx1]])))
+        mesh.AddLine('y', uniq(np.concatenate([ys, np.linspace(Y, Y + t.port_len, 9), [by0, by1]])))
         mesh.AddLine('z', np.linspace(0, s.h, c.sub_cells_z + 1))
         mesh.AddLine('z', [z_bot, z_top])
         mesh.SmoothMeshLines('x', c.sub_res(s.eps_r), c.growth)

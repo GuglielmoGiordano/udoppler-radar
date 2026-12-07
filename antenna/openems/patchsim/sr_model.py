@@ -32,14 +32,37 @@ from .sr_subarray import SRSubArray
 from . import mitre
 
 
-def merge_lines(lines, tol):
-    """Sorted unique lines, dropping any line closer than ``tol`` to the previous one."""
-    xs = np.sort(np.round(np.asarray(lines, float), 6))
-    out = [xs[0]]
-    for x in xs[1:]:
-        if x - out[-1] >= tol:
+def merge_lines(lines, tol, keep=()):
+    """Sorted unique lines, dropping any line closer than ``tol`` to one already kept.
+
+    ``keep``: lines that must survive (strip edges). They are placed first (merged
+    only below tol/3) and the other lines fill in around them. Without this a
+    0.1 mm strip next to a curved run could lose both edges to the arc vertices
+    and vanish from the FDTD grid (the 95 Ω TL tap did, 2026-12-01)."""
+    keep = np.sort(np.round(np.asarray(keep, float), 6))
+    out = []
+    for x in keep:
+        if not out or x - out[-1] >= tol / 3:
             out.append(x)
+    xs = np.sort(np.round(np.asarray(lines, float), 6))
+    if not out:
+        out = [xs[0]]
+    for x in xs:
+        k = np.searchsorted(out, x)
+        if (k == 0 or x - out[k - 1] >= tol) and (k == len(out) or out[k] - x >= tol):
+            out.insert(k, x)
     return np.array(out)
+
+
+def strip_edges(boxes, axis):
+    """Edges across the narrow side of each straight box (x for vertical strips,
+    y for horizontal ones), for ``merge_lines(keep=...)``."""
+    out = []
+    for x0, y0, x1, y1 in boxes:
+        vert = (y1 - y0) >= (x1 - x0)
+        if vert == (axis == 0):
+            out += [x0, x1] if axis == 0 else [y0, y1]
+    return out
 
 
 def segment_boxes(section, ext_start=0.0, ext_end=0.0):
@@ -118,7 +141,7 @@ class SRSubArrayModel(PatchModel):
 
     def __init__(self, sr=None, substrate=None, settings=None, sim_path=None,
                  board_margin=1.5, line_res=0.1, min_cell=0.02, port_len=1.5,
-                 curve_res=0.05, mitre_bends=True):
+                 curve_res=0.05, mitre_bends=True, dump_fields=False):
         self.sr = sr or SRSubArray()
         if not getattr(self.sr, 'sections', None):
             self.sr.build()
@@ -131,6 +154,7 @@ class SRSubArrayModel(PatchModel):
             board_margin, line_res, min_cell, port_len
         self.curve_res = curve_res
         self.mitre_bends = mitre_bends      # chamfer every 90° bend (Douville-James)
+        self.dump_fields = dump_fields      # E / J planes at the ISM frequencies
         self.mitred = []
         self.curved = []
         self.curved_boxes = []
@@ -219,12 +243,15 @@ class SRSubArrayModel(PatchModel):
             yb += list(py)
         xb += [bx0, bx1, self.x_in]
         yb += [by0, by1, self.y_ref]
-        xs = merge_lines(graded_lines(merge_lines(xb, self.min_cell), self.line_res), self.min_cell)
-        ys = merge_lines(graded_lines(merge_lines(yb, self.min_cell), self.line_res), self.min_cell)
+        kx, ky = strip_edges(boxes, 0), strip_edges(boxes, 1)
+        xs = merge_lines(graded_lines(merge_lines(xb, self.min_cell, kx), self.line_res),
+                         self.min_cell, kx)
+        ys = merge_lines(graded_lines(merge_lines(yb, self.min_cell, ky), self.line_res),
+                         self.min_cell, ky)
         # uniform lines along the port (MSL port needs >= 5 lines in its direction)
         port_ys = np.linspace(by0, port_y1, 13)
         ys = merge_lines(np.concatenate([ys[(ys < by0 - 1e-6) | (ys > port_y1 + 1e-6)], port_ys]),
-                         self.min_cell)
+                         self.min_cell, ky)
         pad = c.margin + c.pml_cells * c.air_res
         self.mesh.AddLine('x', np.concatenate([xs, [bx0 - pad, bx1 + pad]]))
         self.mesh.AddLine('y', np.concatenate([ys, [by0 - pad, by1 + pad]]))
@@ -245,6 +272,15 @@ class SRSubArrayModel(PatchModel):
         g = c.margin / 2
         self.nf2ff = self.fdtd.CreateNF2FFBox(start=[bx0 - g, by0 - g, -g],
                                              stop=[bx1 + g, by1 + g, s.h + g])
+
+        # ---- optional frequency-domain field planes (coupling / current plots) ----
+        if self.dump_fields:
+            fd = [24.0e9, c.f0, 24.25e9]
+            for name, typ, z in (('E_sub', 10, s.h / 2),        # E inside the substrate
+                                 ('E_air', 10, s.h + 0.05),      # fringing E just above
+                                 ('J_cu', 13, s.h)):            # surface current on copper
+                dmp = self.csx.AddDump(name, dump_type=typ, file_type=1, frequency=fd)
+                dmp.AddBox([bx0, by0, z], [bx1, by1, z])
 
         n = [len(self.mesh.GetLines(d)) for d in 'xyz']
         print('Mesh: %d x %d x %d = %.2f M cells' % (*n, np.prod(n) / 1e6))
