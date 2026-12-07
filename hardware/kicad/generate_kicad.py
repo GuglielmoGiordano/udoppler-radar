@@ -484,6 +484,8 @@ PART_NETS = {
     'ANT1': {'1': 'RF_RX'},
     'ANT2': {'1': 'RF_TX'},
 }
+NET_BY_ID = {v: k_ for k_, v in NETS.items()}
+U1_NETS = set(PART_NETS['U1'].values())
 
 # ref, footprint, value, x, y   (floorplan frame, mm) -- see hardware/floorplan.md
 PARTS = [   # ref, footprint, value, x, y, side
@@ -637,12 +639,35 @@ TRACKS, VIAS = [], []        # (p0, p1, width, layer) / (x, y): obstacles for st
 
 
 def segment(p0, p1, w, net, layer='F.Cu'):
+    if not _keep(net, [p0, p1]):
+        return ''
     TRACKS.append((p0, p1, w, layer, net))
     return ('\t(segment (start %g %g) (end %g %g) (width %g) (layer "%s") (net %d) '
             '(uuid "%s"))\n' % (*k(*p0), *k(*p1), w, layer, net, uid()))
 
 
+# What copper the board file gets: 'u1' = only the connections of U1 (RF lines to the
+# arrays, its pins to their parts, GND/fence copper in the corridor), every footprint and
+# net kept so the rest is routed by hand in KiCad; 'all' = also the hand-laid PLL bus,
+# power chain, stitching and the autorouter (UDR_ROUTING=all python generate_kicad.py).
+ROUTING = __import__('os').environ.get('UDR_ROUTING', 'u1')
+
+
+
+def _keep(net, pts):
+    if ROUTING == 'all':
+        return True
+    name = NET_BY_ID.get(net, net)
+    if name not in U1_NETS:
+        return False
+    if name in ('GND', '3V3_RF'):         # shared nets: only the copper around U1
+        return all(p[1] >= LF_H + 3.0 for p in pts)
+    return True
+
+
 def via(p, net=1):
+    if not _keep(net, [p]):
+        return ''
     VIAS.append((p[0], p[1], net))
     return ('\t(via (at %g %g) (size %g) (drill %g) (layers "F.Cu" "B.Cu") (net %d) '
             '(uuid "%s"))\n' % (*k(*p), VIA[0], VIA[1], net, uid()))
@@ -1072,7 +1097,7 @@ def board():
     s += gr_rect(0, 0, W, H, 'Edge.Cuts', 0.1)
     s += rf_routing()
     s += electrical()
-    s += autoroute()
+    s += autoroute() if ROUTING == 'all' else ''
     s += rf_pour()
     s += lf_pour()
     s += stitching()

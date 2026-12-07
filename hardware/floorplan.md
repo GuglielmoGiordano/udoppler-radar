@@ -246,7 +246,7 @@ mode switches (U5, U10) sit on the outer side, next to the CW node.
 * **TCXO.** Y1 moved east of U2; REF crosses the PLL bus on L4.
 * **Mounting holes.** The two south holes (H1, H2) are raised to y = 12.5 mm, because the
   USB-C receptacle now fills the south-west corner.
-* **Routing.** Everything without a hand-laid track is routed by `hardware/kicad/router.py`
+* **Routing.** (Only with `UDR_ROUTING=all`, see section 6.) Everything without a hand-laid track is routed by `hardware/kicad/router.py`
   (two layers, 0.05 mm grid, clearance-aware, rip-up and reroute). Signal tracks 0.15 mm,
   supplies 0.25 mm, clearance 0.13 mm (Multi-CB standard is 0.10 mm).
   `hardware/kicad/preview.py` draws the copper without KiCad.
@@ -277,6 +277,12 @@ two ground planes, but a review in KiCad is worth it.
 keep-out rule areas, all 106 footprints placed on L1 or L4), `udoppler-radar.kicad_dru` (RF width and gap
 rules) and the project library `udoppler.pretty` (BGT24LTR11N16, Tx/Rx antenna black boxes).
 There is no schematic yet: nets are assigned by the script (`PART_NETS`), and the U1, PLL and power connections are routed as described in section 3.
+
+**Routing mode (2026-12-07).** By default the generator now writes only the copper of U1
+(RF launches and fences, U1 pins to C1/C2/R1/R3, TX_ON/IF test points, DIV_OUT to C6,
+V_TUNE to the loop filter): every other part keeps its footprint and its nets, so the rest
+is routed by hand in KiCad (ratsnest). `UDR_ROUTING=all python3 hardware/kicad/generate_kicad.py`
+restores the full automatic routing of section 4.1 (DRC-clean at commit 297e74c).
 
 ## 7 · Next steps
 
