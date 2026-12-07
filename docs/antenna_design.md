@@ -74,7 +74,7 @@ low-cost RF laminate. The thin 0.168 mm core keeps a 50 Ω line at 0.37 mm, whic
 the transceiver's QFN pads and suppresses surface waves.
 
 - **Cost of thin:** the patch has a high Q. It loses about 1 dB in the dielectric
-  (section 7), and its CP bandwidth is narrow.
+  (section 8), and its CP bandwidth is narrow.
 - That narrow bandwidth is exactly why sequential rotation (below) was needed.
 
 ### Element: edge-fed, corner-truncated patch
@@ -103,7 +103,8 @@ practical losses. The 7.5 mm pitch is a compromise:
 
 ### Sequential rotation (SR), in two levels
 Each 2x2 sub-array rotates its patches by 0/90/180/270° and feeds them with matching
-phases. This does three things:
+phases. This is the sequential-rotation technique of Huang [1] and Hall et al. [2], [3]. With
+CP elements, as here, it mainly cleans up the residual AR of each element [6], [8]. This does three things:
 
 - the residual linear components of the four elements cancel, so the array AR is much
   better and much wider-band than the element's;
@@ -127,6 +128,22 @@ ring itself.
 
 The ring is more compact (shorter lines, less loss and spurious radiation) and its phase
 progression is inherently sequential.
+
+**How this relates to the literature.**
+
+- The principle (SR of CP patches) is the classic one [1]–[3], [6].
+- Ring- or loop-shaped "sequential-phase" feeds that tap four elements along one line
+  have been published by Lin and Lin [5], with uniform-width lines extendable to
+  2N x 2N, and by Li, Zhang and Feng [7], with a shorted loop feeding a 2x2 of
+  corner-truncated patches.
+- Evans, Gale and Sambell [4] showed for a 4x4 SR array that a series feed gives wider
+  impedance and AR bandwidth than a corporate one, which matches my 2x2 comparison.
+- My own contributions are:
+  - the **two-level** arrangement (2x2 rings fed by a central ring);
+  - **measuring and compensating the ring-junction phase excess** with a full-wave
+    feed-only model;
+  - designing the taps for the **active** patch impedance;
+  - all of it at 24 GHz on a 0.168 mm laminate.
 
 <p align="center">
   <img src="../results/antenna/feed/sr_subarray/layout_d7.50.png" width="380">
@@ -164,7 +181,53 @@ brute force. The workflow was:
   of error that sequential rotation absorbs.</em>
 </p>
 
-## 4. Results of the final 4x4 (v2b)
+## 4. Design path: how the design got here
+
+The final array is the result of about a dozen full-wave iterations. Each row below says
+what changed, the key full-wave numbers, and what it taught me.
+
+| # | Step | What changed | Full-wave result | Lesson |
+|---|---|---|---|---|
+| 1 | CP patch, probe fed | corner-truncated patch, L 3.124 mm, cut 0.30 mm, ideal probe | AR 0.36 dB, AR < 3 dB 24.05–24.20 GHz, S11 −12.9 dB, 6.6 dBic | the element works, but a probe needs a via in every patch |
+| 2 | Edge feed | microstrip into the patch edge, no matching | Zin 129 + j74 Ω, S11 −5 dB | the radiating edge is high-impedance: a transformer is needed |
+| 3 | + 94 Ω λ/4 transformer, 4 tuning runs | cut 0.33 → 0.27 mm, L 3.127 → 3.117 mm, transformer 2.45 → 2.24 mm | final: AR 0.13 dB, S11 −16.7 dB, 5.98 dBic | the cut sets the AR, L the centre frequency; on 0.168 mm the CP band is only ~150 MHz |
+| 4 | T-junction alone, 3-port | 5 variants of the λ/4 stub (33–38 Ω) | best: S11 −29.9 dB, 0.13 dB insertion loss, balanced | building blocks validated before using them in an array |
+| 5 | 2x2 SR, corporate feed | T-junctions + 90° delay lines [1]–[3] | S11 −12.5 dB, **AR 2.06 dB**, XPD 18.5 dB, 10.70 dBic | long delay lines → phase errors → poor AR |
+| 6 | 2x2 SR, series ring | taps on a ring, a quarter guided wavelength apart [5], [7] | S11 −13.4 dB, **AR 1.24 dB**, XPD 23.0 dB, 10.82 dBic | ring adopted: more compact and wider band, as [4] found for series vs corporate feeds |
+| 7 | Curved routing | 90° corners replaced by arcs | S11 −10.0 dB, AR 1.61 dB | field dumps showed the last patch on the ring starved (−9.7 dB instead of −6 dB): the ring had become electrically long |
+| 8 | Ring feed alone, 5-port | measured split and tap phases of the ring | tap phase error grew −13 / −21 / −31° along the ring | every ring junction adds ~9–10°; ring arcs shortened (r 1.05 mm) → errors ≤ 3° |
+| 9 | Shorter ring, patch L 3.108 mm | junction excess compensated, patch retuned in the array | S11 −11.3 dB, AR 0.87 dB, XPD 26.0 dB | AR fixed; matching still off |
+| 10 | Patches alone, 4-port | coupled patches as a 4-port model | coupling −17 to −25 dB; active Z ≈ 37 Ω, not 50 Ω | the ring must be designed for the **active** loads |
+| 11 | Taps re-solved for 37 Ω | new tap impedances | one 0.104 mm tap vanished in the feed-alone run (output −50 dB) | a mesh bug: narrow strips lost their mesh lines; fixed so strip edges always survive |
+| 12 | **v2: circuit calibrated on the feed-alone run** | ring re-solved with the measured junction phase and active loads | **S11 −14.5 dB, AR 0.87 dB, XPD 26.0 dB, 10.81 dBic** | **sub-array frozen** |
+| 13 | 4x4, two-level SR | four v2 sub-arrays on a central ring | first run lost: time-domain far-field dumps > 8 GB filled the disk | far field switched to frequency-domain dumps (tens of MB); disk watchdog added |
+| 14 | **4x4 v2b** | same design, rerun safely | **S11 −19.1 dB, AR 0.12 dB, 16.0 dBic** | final design → yield and loss studies |
+
+<p align="center">
+  <img src="../results/antenna/story/design_evolution.png" width="900"><br>
+  <em>Full-wave S11, axial ratio, cross-pol discrimination and gain of the six 2x2
+  sub-array iterations (steps 5–12), generated by
+  <code>results/antenna/story/make_evolution.py</code> from the runs' summary files.</em>
+</p>
+
+<p align="center">
+  <img src="../results/antenna/subarray_2x2_ring_arcs/fields/J_24.125GHz.png" width="420"><br>
+  <em>Surface current at 24.125 GHz on the curved-routing 2x2 (step 7): the field dumps
+  show the imbalance between the patches that led to the ring-only and patch-only
+  models.</em>
+</p>
+
+What generalizes:
+
+- **Model each block on its own before trusting the assembly.** Feed alone and patches
+  alone each revealed an effect the full assembly only hinted at: the junction phase
+  excess and the active impedance.
+- **Calibrate the circuit on full wave, then tune in the circuit.** Seconds instead of
+  hours per iteration, and the next full-wave run confirms it.
+- **Check the tools as well as the design.** A mesh artefact and a disk-filling dump
+  each cost a run.
+
+## 5. Results of the final 4x4 (v2b)
 
 <p align="center">
   <img src="../results/antenna/array_4x4_ring_v2b/s11_4x4.png" width="400">
@@ -184,7 +247,7 @@ brute force. The workflow was:
   - Recentring would mean +7 µm of patch length. That buys only +0.1–0.3 dB and is
     below the etching tolerance, so the design was frozen as is.
 
-## 5. Will the board that comes back from the fab work? (yield)
+## 6. Will the board that comes back from the fab work? (yield)
 
 Details: [`results/antenna/yield/README.md`](../results/antenna/yield/README.md).
 
@@ -227,7 +290,7 @@ Takeaways:
   out of the band, and **Dk is the dominant tolerance**.
 - The 13 dBic spec is consistent with both the yield and the EIRP limit.
 
-## 6. Link-budget consequence
+## 7. Link-budget consequence
 
 With 13 dBic Tx and Rx and the BGT24LTR11 at full power with no attenuator:
 
@@ -243,7 +306,7 @@ With 13 dBic Tx and Rx and the BGT24LTR11 at full power with no attenuator:
 Because the EIRP limit binds only the transmitter, the natural next step for range is a
 **larger receive array** (4x8 ≈ +2.5 dB, 8x8 ≈ +5 dB), not more Tx gain.
 
-## 7. Where the gain goes, and what I would change
+## 8. Where the gain goes, and what I would change
 
 A gain budget at 24.125 GHz, anchored on the full-wave run, with the feed losses split
 section by section by the circuit model:
@@ -275,7 +338,7 @@ than 0.1 dB each. If I did another iteration:
 2. **Put the transceiver right at the array input.** Up to +0.3 dB, at no design cost.
 3. **Shorter or wider lines in the central ring**: +0.1–0.15 dB.
 
-## 8. Limitations, stated plainly
+## 9. Limitations, stated plainly
 
 - **Simulation only so far.** There is no VNA, so the design will be validated on the
   board by radar function (detection, range), not by measured S-parameters.
@@ -301,3 +364,29 @@ python antenna/yield/yield_montecarlo.py --prepare
 python antenna/yield/yield_montecarlo.py --element embedded --band 24.05 24.25 --out-tag chirp
 python antenna/yield/feed_loss_breakdown.py
 ```
+
+## References
+
+1. J. Huang, "A technique for an array to generate circular polarization with linearly
+   polarized elements," *IEEE Trans. Antennas Propag.*, vol. AP-34, no. 9, pp. 1113–1124,
+   Sep. 1986, doi:10.1109/TAP.1986.1143953.
+2. P. S. Hall, J. S. Dahele, J. R. James, "Design principles of sequentially fed, wide
+   bandwidth, circularly polarised microstrip antennas," *IEE Proc. H*, vol. 136, no. 5,
+   pp. 381–389, Oct. 1989.
+3. P. S. Hall, "Application of sequential feeding to wide bandwidth, circularly polarised
+   microstrip patch arrays," *IEE Proc. H*, vol. 136, no. 5, pp. 390–398, Oct. 1989.
+4. H. Evans, P. Gale, A. Sambell, "Performance of 4 x 4 sequentially rotated patch antenna
+   array using series feed," *Electronics Letters*, vol. 39, no. 6, pp. 493–494, Mar. 2003,
+   doi:10.1049/el:20030296.
+5. S.-K. Lin, Y.-C. Lin, "A compact sequential-phase feed using uniform transmission lines
+   for circularly polarized sequential-rotation arrays," *IEEE Trans. Antennas Propag.*,
+   vol. 59, no. 7, pp. 2721–2724, Jul. 2011, doi:10.1109/TAP.2011.2152346.
+6. U. R. Kraft, "An experimental study on 2x2 sequential-rotation arrays with circularly
+   polarized microstrip radiators," *IEEE Trans. Antennas Propag.*, vol. 45, no. 10,
+   pp. 1459–1466, Oct. 1997.
+7. Y. Li, Z. Zhang, Z. Feng, "A sequential-phase feed using a circularly polarized shorted
+   loop structure," *IEEE Trans. Antennas Propag.*, vol. 61, no. 3, pp. 1443–1447,
+   Mar. 2013, doi:10.1109/TAP.2012.2227103.
+8. A. B. Smolders, U. Johannsen, "Axial ratio enhancement for circularly-polarized
+   millimeter-wave phased-arrays using a sequential rotation technique," *IEEE Trans.
+   Antennas Propag.*, vol. 59, no. 9, pp. 3465–3469, Sep. 2011.
