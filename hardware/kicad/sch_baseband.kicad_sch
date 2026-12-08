@@ -2,7 +2,7 @@
 	(version 20250114)
 	(generator "udoppler_generate_schematic")
 	(generator_version "1.0")
-	(uuid "5e743a35-e131-4efc-83d1-492d345d9987")
+	(uuid "f31df2c0-4d74-4f86-87a2-13d63e084a77")
 	(paper "A3")
 	(title_block
 		(title "Baseband: I-Q IF chain")
@@ -1311,7 +1311,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a0b58de1-ceaf-4ef3-b893-7443fa7f51c3")
+		(uuid "cbf95525-dea1-40f8-8070-b57af9a9d951")
 		(property "Reference" "U3"
 			(at 78.74 54.61 0)
 			(effects
@@ -1356,32 +1356,32 @@
 			)
 		)
 		(pin "8"
-			(uuid "9c00fd64-7915-4848-89b3-2b23b319d71f")
+			(uuid "012dcb5a-67f5-4bd3-8bcf-8cbef91202a0")
 		)
 		(pin "1"
-			(uuid "5ea358e3-5892-467c-be15-e98d822a1c1f")
+			(uuid "b0ba3ad4-e20a-4a79-9ec2-e234757f021b")
 		)
 		(pin "2"
-			(uuid "7c929e0b-16d0-4d8d-a40a-864aaa934ad6")
+			(uuid "1f815307-f2d9-455a-939f-37852c8cd726")
 		)
 		(pin "3"
-			(uuid "1290ed88-075d-4830-bb0f-c8d4cb506a9c")
+			(uuid "69bfabd7-999e-453f-b2f7-e5dd7d78f1cf")
 		)
 		(pin "5"
-			(uuid "4ea7988a-1a0c-486d-9fcf-be5df369731b")
+			(uuid "6bc11465-5a08-42fa-800b-75c5d854c6ee")
 		)
 		(pin "6"
-			(uuid "61713a34-aabe-495f-8f90-2035812077bf")
+			(uuid "bfafecf2-3e5d-4216-86d7-54a0c1e01709")
 		)
 		(pin "7"
-			(uuid "56ece9d7-b7a1-4cac-91af-4a00d25c3c33")
+			(uuid "af848b9b-dc3f-45ac-83bb-bab55fdefc00")
 		)
 		(pin "4"
-			(uuid "d6357fed-d123-46bc-8e04-6981f802d70c")
+			(uuid "23a40623-d109-4de1-a3a5-fced4ff26e0c")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "U3")
 					(unit 1)
 				)
@@ -1397,7 +1397,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c293b28f-e515-4f72-839c-6163274dbe1d")
+		(uuid "a20cdcd9-e7bf-4651-9d28-397b63af5f57")
 	)
 	(wire
 		(pts
@@ -1408,7 +1408,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2eb0140f-11af-4552-98b4-1eed6feee48c")
+		(uuid "a9434220-d327-45f6-b701-876940c450dd")
 	)
 	(global_label "I_OUT"
 		(shape passive)
@@ -1420,7 +1420,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3d9fba0b-14ec-4706-9401-e78eb08af1de")
+		(uuid "034b8d63-cd7e-423b-b9dc-646ec7f4cfc5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 63.5 58.42 0)
 			(effects
@@ -1440,7 +1440,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "92dbf517-5534-4ac3-8b7e-5fcd2533bbef")
+		(uuid "fc837634-944f-47be-9f16-9b3ddafd2d6d")
 	)
 	(global_label "I_S2N"
 		(shape passive)
@@ -1452,7 +1452,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3d59bcba-f5a8-4702-9931-a08049a08664")
+		(uuid "5038617a-1365-46c2-b748-0dfe25596518")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 63.5 60.96 0)
 			(effects
@@ -1472,7 +1472,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "53ace949-7d50-4c3d-add0-4a96c376f838")
+		(uuid "c8e1c89c-0558-44bc-9a04-6a0deae36254")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -1484,7 +1484,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8007413f-f672-4eda-b610-413e7d278fad")
+		(uuid "4aca414b-e1fd-4a4f-ad12-b26d7d14c88d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 63.5 63.5 0)
 			(effects
@@ -1504,7 +1504,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "85122cbc-6cf0-4989-8601-f3b457dc2b5f")
+		(uuid "812ffc2c-9f90-453b-b6b8-7f4754c88e1e")
 	)
 	(global_label "I_SIN"
 		(shape passive)
@@ -1516,7 +1516,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9df0ae7e-e349-4f43-a533-c3500dfd0483")
+		(uuid "6c7a244c-ce23-4362-ae49-cfba183fdf01")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 93.98 55.88 0)
 			(effects
@@ -1536,7 +1536,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7574a038-4995-45e4-89f5-52a39e0a598b")
+		(uuid "c491aa33-203f-445e-8492-b0015fd85a49")
 	)
 	(global_label "I_S1N"
 		(shape passive)
@@ -1548,7 +1548,7 @@
 			)
 			(justify left)
 		)
-		(uuid "194b2da6-949b-4053-93cd-17125f9495cd")
+		(uuid "c538b80f-18c7-4193-8c74-4ecd12a50ff5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 93.98 58.42 0)
 			(effects
@@ -1568,7 +1568,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a475e452-d60e-4454-bd41-3a8131384915")
+		(uuid "89a6133d-58ce-4a36-b687-05d8af87e24b")
 	)
 	(global_label "I_S1O"
 		(shape passive)
@@ -1580,7 +1580,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bef441ed-7296-47f3-bed5-5ad48cc0d289")
+		(uuid "a176a1d9-6492-41e1-a727-9b715ae18dcf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 93.98 60.96 0)
 			(effects
@@ -1600,7 +1600,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2e3bd555-759e-434a-9daa-085a615205ce")
+		(uuid "e591d2e8-d6cf-43e7-8042-f9750a9aae2a")
 	)
 	(symbol
 		(lib_id "udoppler:ADA4807-2")
@@ -1611,7 +1611,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "d7f2d295-5763-4ec8-85f5-e013924b1fbd")
+		(uuid "af06f062-6ff6-4c06-8f68-24846b46c94d")
 		(property "Reference" "U4"
 			(at 163.83 54.61 0)
 			(effects
@@ -1656,32 +1656,32 @@
 			)
 		)
 		(pin "8"
-			(uuid "d24e2054-fde0-46d5-8bb8-d3876d217abb")
+			(uuid "fa58e1e8-3b70-4ee9-bfdf-26ea6d173f9b")
 		)
 		(pin "1"
-			(uuid "613e4a15-560d-4903-a13d-b1e74dd5d7b4")
+			(uuid "0ff30300-fa45-40a5-8dd9-ee501ca3e622")
 		)
 		(pin "2"
-			(uuid "82ecc198-7886-427c-8b48-9d36b78eddcc")
+			(uuid "9dbe5206-937b-433b-a6f7-2905884a18a2")
 		)
 		(pin "3"
-			(uuid "8929ac60-3c47-4f9b-b50f-8808c6e82a96")
+			(uuid "62eca6ef-1956-4ee0-b8ed-5124ebe146d1")
 		)
 		(pin "5"
-			(uuid "cd9e3353-e796-4500-b1d4-ebc7cc0edbd3")
+			(uuid "57de2763-bb81-4a9c-b2d0-dec1d8c79d7b")
 		)
 		(pin "6"
-			(uuid "d41c13e5-dd73-4deb-8558-8e6492bc45a6")
+			(uuid "28366856-35a9-428a-9888-f3e3cd838a8a")
 		)
 		(pin "7"
-			(uuid "d546029f-e6df-4aaf-bac0-5172a4970338")
+			(uuid "4f362b44-2e46-4c3c-986c-90f2a52d4ef1")
 		)
 		(pin "4"
-			(uuid "db6841af-eb07-417d-9f9f-a03f7e1838d8")
+			(uuid "c68bebb7-ed09-4d4f-bea5-90548841b118")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "U4")
 					(unit 1)
 				)
@@ -1697,7 +1697,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b20ee37e-8b41-4fe1-86d2-0ea991c0c79b")
+		(uuid "4cb3650c-60db-4a2c-9fc7-396d58495c24")
 	)
 	(wire
 		(pts
@@ -1708,7 +1708,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "22ec4bb0-3c98-47ae-bfee-a233708f6884")
+		(uuid "7396a8ae-a78c-4c12-9a02-9d992e342fde")
 	)
 	(global_label "Q_OUT"
 		(shape passive)
@@ -1720,7 +1720,7 @@
 			)
 			(justify right)
 		)
-		(uuid "bb882e41-6240-470d-afff-bb2f50fe190b")
+		(uuid "60fddea2-2aa7-45c9-8517-415553538a7f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 148.59 58.42 0)
 			(effects
@@ -1740,7 +1740,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2b2e92b7-31ce-4aaa-a9a7-6b290b161363")
+		(uuid "37be959d-957e-408d-b0d5-b82670e3962d")
 	)
 	(global_label "Q_S2N"
 		(shape passive)
@@ -1752,7 +1752,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7ad87013-9379-421c-9c12-269e7f4832e5")
+		(uuid "edc6f888-cd73-43e8-860b-81d072cd809e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 148.59 60.96 0)
 			(effects
@@ -1772,7 +1772,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "497e47c4-19a3-4b5d-9428-337a4658957e")
+		(uuid "64c02e4e-4984-436f-b2ed-044353e48bb5")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -1784,7 +1784,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f8fe1c84-57c2-4266-bd6c-78a05f02b78b")
+		(uuid "693b9590-1780-4604-9b47-8d38b9fd0f53")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 148.59 63.5 0)
 			(effects
@@ -1804,7 +1804,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fa19bd84-ddac-409e-8579-8ec4f054d1c9")
+		(uuid "a4ea3503-6a57-4237-9d77-ded9644f3986")
 	)
 	(global_label "Q_SIN"
 		(shape passive)
@@ -1816,7 +1816,7 @@
 			)
 			(justify left)
 		)
-		(uuid "fecd24c5-409f-43d7-ae0f-3e507b0c5e45")
+		(uuid "478afdba-4f82-45e3-aef6-628303968975")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 179.07 55.88 0)
 			(effects
@@ -1836,7 +1836,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "849c9cb1-5166-4f31-bd8b-5d5c2be8a7b5")
+		(uuid "d24e12a0-bbfc-4625-808e-6d54ec1a88cd")
 	)
 	(global_label "Q_S1N"
 		(shape passive)
@@ -1848,7 +1848,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5fc6a578-77cd-46bf-9b90-06f262c77e54")
+		(uuid "1cae731e-d65d-427c-9942-90f701491c0d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 179.07 58.42 0)
 			(effects
@@ -1868,7 +1868,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f8bc9dfa-97a2-4bb8-9600-1cb01eae324f")
+		(uuid "092156f4-cdbc-41d5-ac42-adfb3aeb1e4b")
 	)
 	(global_label "Q_S1O"
 		(shape passive)
@@ -1880,7 +1880,7 @@
 			)
 			(justify left)
 		)
-		(uuid "389ca416-52a6-41dc-bc29-d4ce5482eee9")
+		(uuid "d97ef204-ce0d-49e9-8627-2d86d53be206")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 179.07 60.96 0)
 			(effects
@@ -1900,7 +1900,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b07a1825-afb8-4456-ba10-e0dfe442dc60")
+		(uuid "90494997-4d6f-404e-96ba-e1afd57d9416")
 	)
 	(symbol
 		(lib_id "udoppler:TS5A3157")
@@ -1911,7 +1911,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "fe05f89b-7fe4-48b0-87d1-7b979016fdc9")
+		(uuid "b748afcb-6f9e-4e33-a980-3c27c7410a04")
 		(property "Reference" "U5"
 			(at 246.38 57.15 0)
 			(effects
@@ -1956,26 +1956,26 @@
 			)
 		)
 		(pin "5"
-			(uuid "73b70808-9fc0-4e6a-bdfc-54cc1a2ddbb0")
+			(uuid "cce683fc-41de-4633-aadc-e8cbe4d8822f")
 		)
 		(pin "1"
-			(uuid "f57885a5-2456-4dbd-9fd2-9bd0a670a5b3")
+			(uuid "8acf93e7-b1b2-46f4-9896-ecae74d8054c")
 		)
 		(pin "3"
-			(uuid "223c3948-e7b4-4a41-be96-752398d67057")
+			(uuid "5e8c3184-e17d-4c73-a349-bf33a6ffc1fc")
 		)
 		(pin "4"
-			(uuid "02f8ebf0-ecfc-4626-86a9-4935ee979515")
+			(uuid "070e2d88-48d9-468b-9443-9e9dbfb27ed8")
 		)
 		(pin "6"
-			(uuid "0a5eb236-3019-497e-9aa6-f40caceab4a4")
+			(uuid "ae32ff31-cb53-4052-ae64-4394cb8e944b")
 		)
 		(pin "2"
-			(uuid "51e0eb31-554c-4496-8aa5-6251939084d0")
+			(uuid "bcaf7f13-0ef6-48e9-bf59-b0335df0e17f")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "U5")
 					(unit 1)
 				)
@@ -1991,7 +1991,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "379d3513-5558-4447-966d-7cc6f0d34ebc")
+		(uuid "aa8b1b60-e812-4391-a450-77f9b448f058")
 	)
 	(wire
 		(pts
@@ -2002,7 +2002,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "91785d8d-5830-4db1-b3be-29d0b714c3d3")
+		(uuid "ef83e6a6-4397-468d-9bdb-17647e35e350")
 	)
 	(global_label "I_FMB"
 		(shape passive)
@@ -2014,7 +2014,7 @@
 			)
 			(justify right)
 		)
-		(uuid "05565105-627b-4abf-a578-c579629749ca")
+		(uuid "17c6d8e5-db49-4dc6-bf1f-2be55db7008f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 233.68 60.96 0)
 			(effects
@@ -2034,7 +2034,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3639df3d-e8f5-4ea6-b556-bef0d30a3d64")
+		(uuid "7484f081-be5d-45b4-b43b-3f4b47edc7f2")
 	)
 	(global_label "I_CWN"
 		(shape passive)
@@ -2046,7 +2046,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b0c48042-7fb5-4120-a07d-24178d8784b6")
+		(uuid "96db6480-0b51-49ee-8bd6-4dda00b179df")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 233.68 63.5 0)
 			(effects
@@ -2066,7 +2066,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "83212523-d92a-49aa-8f14-0c0bc92cf4f2")
+		(uuid "1a5b7538-1132-4484-89ea-d4c6fd86d839")
 	)
 	(global_label "I_SIN"
 		(shape passive)
@@ -2078,7 +2078,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ba47e5ab-4ad9-4ac3-b531-64e548d078ac")
+		(uuid "d1a6d2c9-95ec-4461-80ea-ef78e75c59a6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 259.08 58.42 0)
 			(effects
@@ -2098,7 +2098,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "10e68877-dd22-4036-a3e2-4e623797f7e9")
+		(uuid "43e25631-fc3c-4f9f-aa71-b772bf52e44f")
 	)
 	(global_label "MODE_SEL"
 		(shape passive)
@@ -2110,7 +2110,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7db962b5-f26b-4169-9d14-30871b8a60a9")
+		(uuid "5e44d631-004e-4278-8dca-18545fc36090")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 259.08 60.96 0)
 			(effects
@@ -2130,7 +2130,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2e48a109-911d-4df7-9f74-f6252056b925")
+		(uuid "b6a4b4b3-1692-4023-8ed0-0d9d703e8191")
 	)
 	(symbol
 		(lib_id "udoppler:ADA4807-1")
@@ -2141,7 +2141,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f0188ee8-bf4b-4829-8bfb-879e109f01d7")
+		(uuid "b75f3a48-45b1-4c44-937f-612bc545d067")
 		(property "Reference" "U6"
 			(at 328.93 54.61 0)
 			(effects
@@ -2186,26 +2186,26 @@
 			)
 		)
 		(pin "5"
-			(uuid "c32313d2-af98-4064-9fd8-0a659d566284")
+			(uuid "548bae3c-694b-4be5-bc29-755998dbb72b")
 		)
 		(pin "6"
-			(uuid "8409882b-b183-48c5-9b37-11f68e75e533")
+			(uuid "d82c6247-658c-4c63-a78a-5f3cc150b9eb")
 		)
 		(pin "1"
-			(uuid "9efa3d70-32fb-419f-b059-36469c0b90c1")
+			(uuid "8b726e99-c694-4bb1-a0b3-657faa709d2f")
 		)
 		(pin "3"
-			(uuid "3a51ea18-d591-4f20-99f4-36d88c977916")
+			(uuid "41414c3b-6133-4baa-8230-7ff386a62b55")
 		)
 		(pin "4"
-			(uuid "e6768284-5a63-4eab-8d65-ba1d0deae4e9")
+			(uuid "27be9b55-1d2f-4dc5-bd78-6f826acd9b15")
 		)
 		(pin "2"
-			(uuid "ea848049-a265-48f0-962e-9286abd69ca5")
+			(uuid "c852a9ab-f1e8-40c7-bae9-b2e098f2eab7")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "U6")
 					(unit 1)
 				)
@@ -2221,7 +2221,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2ae8e4d8-32f4-4a5e-9b4f-0d5ace1665ab")
+		(uuid "07a62c76-398f-4117-beda-584c781f02ae")
 	)
 	(wire
 		(pts
@@ -2232,7 +2232,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fec52c9d-8987-49b1-8bf3-cedecc6f4bcf")
+		(uuid "20f06079-db7e-4374-a570-68cc5d1ce44f")
 	)
 	(wire
 		(pts
@@ -2243,7 +2243,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0eac46e2-2165-4e2e-9138-64a057987946")
+		(uuid "2dccc16e-8c5f-4b56-9459-f632ed7bc505")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -2255,7 +2255,7 @@
 			)
 			(justify right)
 		)
-		(uuid "514023a8-a39f-46a7-8d71-27d8f61dc8b6")
+		(uuid "10c6907a-dd34-4f38-95b2-67798afd5ea9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 313.69 60.96 0)
 			(effects
@@ -2275,7 +2275,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d7805d7a-9796-4f73-ac35-72a15ec36237")
+		(uuid "521fdd60-441a-410b-8dfa-ed9ddb34560e")
 	)
 	(global_label "VREF_DIV"
 		(shape passive)
@@ -2287,7 +2287,7 @@
 			)
 			(justify right)
 		)
-		(uuid "09d784dc-7089-46ae-9cde-fa9e34c868f2")
+		(uuid "74c636e8-076a-4b14-8baa-af0e77c21c99")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 313.69 63.5 0)
 			(effects
@@ -2307,7 +2307,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8909374b-7a32-489b-9480-de93c04a2771")
+		(uuid "e784b11a-c9cf-4ece-8e8f-03279252ca2e")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -2319,7 +2319,7 @@
 			)
 			(justify right)
 		)
-		(uuid "89f39c1e-f724-4c4f-ba78-4e9cc74f57e5")
+		(uuid "d9064ce2-72e3-4f72-abd9-9cc5d77141af")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 313.69 66.04 0)
 			(effects
@@ -2339,7 +2339,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f1e17379-e9da-433b-be74-753617cd6c80")
+		(uuid "7aac6737-b5b7-407b-be37-dc14a56533ba")
 	)
 	(symbol
 		(lib_id "udoppler:TS5A3157")
@@ -2350,7 +2350,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "bf3a67fa-f968-4d9a-9a66-2f01b143621e")
+		(uuid "f40d8450-45c8-41a0-8f12-2194129b4ca7")
 		(property "Reference" "U10"
 			(at 76.2 96.52 0)
 			(effects
@@ -2395,26 +2395,26 @@
 			)
 		)
 		(pin "5"
-			(uuid "cd2e74b4-e162-4bad-806c-00b0f09e5e93")
+			(uuid "4b74705f-e59c-435c-931e-da06a6d3f7d2")
 		)
 		(pin "1"
-			(uuid "fd1a376a-31fc-4598-b2bb-0b388afc6b5a")
+			(uuid "5623fc2a-9d68-44ab-8b17-3ae2e8430c2a")
 		)
 		(pin "3"
-			(uuid "fde52f7e-6937-4355-a00b-fc820deca8ea")
+			(uuid "c5e1bb55-f6cd-4e33-9d1e-a3a9f17a6755")
 		)
 		(pin "4"
-			(uuid "3f86d141-c0cc-4a89-b08f-fded5b924c95")
+			(uuid "a5db6764-7148-484a-9dd2-a095a3de9b77")
 		)
 		(pin "6"
-			(uuid "8a97ce89-0fe4-49cf-9de8-2e9fb3d69a03")
+			(uuid "93be0c75-35bc-44c5-8703-a1f758c5268f")
 		)
 		(pin "2"
-			(uuid "eb55d50c-4b70-461e-9001-0b2cac6fd6b2")
+			(uuid "fe0770cb-006a-4151-b8e5-e190126e8daa")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "U10")
 					(unit 1)
 				)
@@ -2430,7 +2430,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f41cd7bd-5f0e-49d9-b76a-edfe615b263b")
+		(uuid "6ccb90c6-e580-4c4d-81b0-53cfded69044")
 	)
 	(wire
 		(pts
@@ -2441,7 +2441,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "faa0699c-02bb-4b07-b636-74a2e81ec352")
+		(uuid "520889d0-9590-4ac0-8469-8d097ef04044")
 	)
 	(global_label "Q_FMB"
 		(shape passive)
@@ -2453,7 +2453,7 @@
 			)
 			(justify right)
 		)
-		(uuid "baa85eb0-67f0-4bab-a3f8-814fcf4b69cd")
+		(uuid "ccb263b1-6c50-4cab-81e6-b2b148de36df")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 63.5 100.33 0)
 			(effects
@@ -2473,7 +2473,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1e4a7a08-eb0a-4fef-9363-1b7fe2fdf252")
+		(uuid "b855e4f2-221b-4a11-914e-b1b2c72f472c")
 	)
 	(global_label "Q_CWN"
 		(shape passive)
@@ -2485,7 +2485,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c2d1937a-71e6-4a6b-828e-556524bac844")
+		(uuid "24299719-699e-465f-a922-f87840a48439")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 63.5 102.87 0)
 			(effects
@@ -2505,7 +2505,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dc478737-7b0c-46e6-85d1-7bbddf679c0a")
+		(uuid "06312756-48ac-408f-ade7-69484b1db8a3")
 	)
 	(global_label "Q_SIN"
 		(shape passive)
@@ -2517,7 +2517,7 @@
 			)
 			(justify left)
 		)
-		(uuid "82a6547f-a41f-4087-8ceb-321ce0591d60")
+		(uuid "847fdf52-6377-464a-af76-baa9121d37ca")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 88.9 97.79 0)
 			(effects
@@ -2537,7 +2537,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "61805842-7801-4067-9eec-1d8c17062ff0")
+		(uuid "15949d9c-329a-4614-9230-335641f7de82")
 	)
 	(global_label "MODE_SEL"
 		(shape passive)
@@ -2549,7 +2549,7 @@
 			)
 			(justify left)
 		)
-		(uuid "54bc99a2-8a87-490b-a0d1-3536437c71ea")
+		(uuid "7a18ba33-a6c9-4fd3-8a24-f83117e55f2a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 88.9 100.33 0)
 			(effects
@@ -2569,7 +2569,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c446f979-b3bc-46fb-9061-5f0d647e7c03")
+		(uuid "ccd3ea51-73b6-4b6e-9d14-2e8e992cc23a")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2580,7 +2580,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "47476a62-4930-4a23-b711-e607a395033e")
+		(uuid "e0cfd045-39eb-4c9a-a10b-c7a240c88ea9")
 		(property "Reference" "C101"
 			(at 50.8 127.0 90)
 			(effects
@@ -2625,14 +2625,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4a6f5939-1258-4207-b8bd-d447ebf7e422")
+			(uuid "da89f235-26ca-4f35-ad6d-3e38a0a5a2ee")
 		)
 		(pin "2"
-			(uuid "ff5d551d-5fd3-4f85-9471-0b4dc3772852")
+			(uuid "5e8cac89-9e87-489f-8a4e-bd682b340bc9")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C101")
 					(unit 1)
 				)
@@ -2648,7 +2648,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eb3a1784-e0d4-411a-8a7e-e6a71d67451c")
+		(uuid "093548fc-a769-4049-9d28-9b92a18ea955")
 	)
 	(global_label "IFI"
 		(shape passive)
@@ -2660,7 +2660,7 @@
 			)
 			(justify right)
 		)
-		(uuid "0247170a-cdd4-42e5-8049-3fdc00c2ade9")
+		(uuid "2ff5e62f-b52d-4b7e-9bfb-77d8f0eeb75e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 44.45 130.81 0)
 			(effects
@@ -2680,7 +2680,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b5441805-65b5-437d-8ba8-5ebba680133b")
+		(uuid "3387285d-438d-43f2-8084-9cf3b4f6b0d4")
 	)
 	(global_label "I_CWN"
 		(shape passive)
@@ -2692,7 +2692,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9ad20961-9b41-4ed1-8003-7142187f219d")
+		(uuid "a33f56a4-cf01-49ba-96d3-9237ad789cde")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 57.15 130.81 0)
 			(effects
@@ -2712,7 +2712,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "3a0487ea-f17d-41c1-9af4-49ed97a1ce4f")
+		(uuid "87d1fd6e-2692-40fd-9c7f-8db80f726d22")
 		(property "Reference" "C102"
 			(at 106.68 127.0 90)
 			(effects
@@ -2757,14 +2757,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "9641cad1-baa5-4f52-a131-d9b174b37339")
+			(uuid "e008b2b6-fcb6-4db1-9862-cf6af72cdd10")
 		)
 		(pin "2"
-			(uuid "57cf035f-2340-4548-a1ec-80dcd1b378c0")
+			(uuid "287e2a02-a07c-4687-8eb1-8dc09530acd3")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C102")
 					(unit 1)
 				)
@@ -2780,7 +2780,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "da66a83d-0687-4495-8403-599b2adba60c")
+		(uuid "31bd9a82-f376-4b33-a6bb-4949d0ae8f45")
 	)
 	(global_label "IFI"
 		(shape passive)
@@ -2792,7 +2792,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cc24968d-fa0b-40a4-8e75-4b7e6c6f2e72")
+		(uuid "fd888457-4593-44e8-ab6c-ceb12b84e00c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 100.33 130.81 0)
 			(effects
@@ -2812,7 +2812,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1dcb2508-1ea3-405f-a71a-bb3b53156e62")
+		(uuid "0c7629f8-9853-4a2e-a265-79cf2e8d490d")
 	)
 	(global_label "I_FMA"
 		(shape passive)
@@ -2824,7 +2824,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f09dab8f-a5a5-4a24-b139-f5a1d737734a")
+		(uuid "30f354cd-e66f-416f-af42-738e3016ab0d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 113.03 130.81 0)
 			(effects
@@ -2844,7 +2844,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "e1827f01-2da2-4503-995a-d9a6a407f971")
+		(uuid "aa873493-7cac-4d0f-a6d0-b8f224f5c96e")
 		(property "Reference" "C103"
 			(at 162.56 127.0 90)
 			(effects
@@ -2889,14 +2889,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "b0f02c5f-c025-40c5-b392-1d18a64b75d2")
+			(uuid "e89e914c-0f74-487d-a058-a4bfc7381888")
 		)
 		(pin "2"
-			(uuid "88432bb1-48ee-4912-9468-38a397a31ad1")
+			(uuid "4eeb8604-5f5f-4858-9a8a-38fc274c6a46")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C103")
 					(unit 1)
 				)
@@ -2912,7 +2912,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e15669e4-2269-4937-8d76-a061c0b0b55f")
+		(uuid "ca1ddd4f-1978-4757-bdc8-6b540818693e")
 	)
 	(global_label "I_FMA"
 		(shape passive)
@@ -2924,7 +2924,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8d0f8de6-ec47-4281-9ebc-5038f9b51baf")
+		(uuid "3deae1ab-f530-4899-b02a-eadbf00f8fb2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 156.21 130.81 0)
 			(effects
@@ -2944,7 +2944,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1428e29b-32d5-4c19-8fe4-5e92604eee4b")
+		(uuid "4d9d615d-bbc4-4c0d-bc91-e50a247927c2")
 	)
 	(global_label "I_FMB"
 		(shape passive)
@@ -2956,7 +2956,7 @@
 			)
 			(justify left)
 		)
-		(uuid "37d49a14-5451-40d2-94ef-04805e99e0c6")
+		(uuid "232cf51f-a6fa-47d1-a69a-cd795c835cd9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 168.91 130.81 0)
 			(effects
@@ -2976,7 +2976,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a82db192-2a26-499d-b99a-a628cf5cd042")
+		(uuid "360652af-5b1c-43ee-9e0c-f82a19227937")
 		(property "Reference" "C104"
 			(at 218.44 127.0 90)
 			(effects
@@ -3021,14 +3021,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "b4d8f942-eeba-4e50-8b1f-5cf1816d46da")
+			(uuid "ef3ded5a-0307-4497-a072-5b47faf8e121")
 		)
 		(pin "2"
-			(uuid "81ad19b9-9001-44b0-a689-d1a129c52f2a")
+			(uuid "aa605f87-9df6-4d9f-8c40-7660b2672ab8")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C104")
 					(unit 1)
 				)
@@ -3044,7 +3044,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1ad217b7-f06f-4bcf-b81b-f33d763ed312")
+		(uuid "6260a522-bcdb-4271-a4c9-f1666470285d")
 	)
 	(global_label "I_S1N"
 		(shape passive)
@@ -3056,7 +3056,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5b316b77-6997-4e00-965b-9d146412d67b")
+		(uuid "411bb939-9036-4944-b276-bdeb1fb46c65")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 212.09 130.81 0)
 			(effects
@@ -3076,7 +3076,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf260d34-c41c-4f69-9507-86ef76cdca9a")
+		(uuid "c8a21a5b-8e26-43e8-af6b-4c8424cff4c0")
 	)
 	(global_label "I_S1O"
 		(shape passive)
@@ -3088,7 +3088,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b5fd5c90-5887-4f5e-bf71-6c011e78c3b3")
+		(uuid "30bf024b-5f6a-46fa-b0b3-993f1942d947")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 224.79 130.81 0)
 			(effects
@@ -3108,7 +3108,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a0139d8d-f645-4ccf-90ad-4b41e9b9e614")
+		(uuid "90425551-faf3-495e-95ec-8a46003ab0d2")
 		(property "Reference" "C105"
 			(at 274.32 127.0 90)
 			(effects
@@ -3153,14 +3153,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "aa2d2de2-7199-45a1-8cc6-613cd5406cc7")
+			(uuid "8effcf9f-f3f1-4090-a9c4-ea367b9da391")
 		)
 		(pin "2"
-			(uuid "480429de-cd10-47c5-b617-7e26df55c858")
+			(uuid "9d3333d4-70ac-437d-aefd-ebedc60d8bc2")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C105")
 					(unit 1)
 				)
@@ -3176,7 +3176,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f5f8775-00d8-4683-86bc-c31b9d56ccc0")
+		(uuid "195b3ea6-2115-4fcd-8126-d56a0921e8da")
 	)
 	(wire
 		(pts
@@ -3187,7 +3187,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a1c7095c-18c2-44a6-982f-9761c220a06f")
+		(uuid "77198e2f-6d99-457a-91ec-fd50522dbb3b")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3198,7 +3198,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f1a586a0-2616-4708-ae8d-2f315cf73f72")
+		(uuid "ca09627a-042a-4601-8827-86a9b66e20d1")
 		(property "Reference" "C106"
 			(at 330.2 127.0 90)
 			(effects
@@ -3243,14 +3243,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ff24c4b1-99ed-4185-812c-7656b7d0921c")
+			(uuid "b65246a6-47fb-46ae-8d18-5a104e382973")
 		)
 		(pin "2"
-			(uuid "fee82791-3a53-4007-bc6b-bd74193df6d6")
+			(uuid "73586be1-7944-4354-8156-497e128755d7")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C106")
 					(unit 1)
 				)
@@ -3266,7 +3266,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "55a7aabe-80c4-4f89-83dc-1ec988fcae97")
+		(uuid "3fb47191-3e64-4b75-8e65-20a7d4682f41")
 	)
 	(global_label "I_S2N"
 		(shape passive)
@@ -3278,7 +3278,7 @@
 			)
 			(justify right)
 		)
-		(uuid "608fdd72-6f1b-4c95-90e6-1e73f135d149")
+		(uuid "d846f7bb-d83a-44fe-a6cc-02c608d20851")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 323.85 130.81 0)
 			(effects
@@ -3298,7 +3298,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d659b6ff-ad0d-4e29-b39f-6fc3c9e0d341")
+		(uuid "8f017280-d58c-4df4-8b62-c36a1f77af38")
 	)
 	(global_label "I_OUT"
 		(shape passive)
@@ -3310,7 +3310,7 @@
 			)
 			(justify left)
 		)
-		(uuid "075f51b9-5bb0-41dd-8fae-b6ae9e790395")
+		(uuid "0c45fee0-d128-4520-b5f3-e113debac5c1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 336.55 130.81 0)
 			(effects
@@ -3330,7 +3330,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f4c9b12d-1ed6-43f3-aada-fae89a3dc318")
+		(uuid "74e59d86-02ec-4815-bbeb-77d9abfdc8da")
 		(property "Reference" "C107"
 			(at 386.08 127.0 90)
 			(effects
@@ -3375,14 +3375,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "3e0ce23f-17f0-4c98-a712-bdedec8826d8")
+			(uuid "26096ec8-4bc7-4f8b-ba1c-b52f82064cdf")
 		)
 		(pin "2"
-			(uuid "d94c7f32-a8ee-4be2-b27c-f75d69db3095")
+			(uuid "bf0ff2e2-8c63-46ac-baef-a0f364b4a8ce")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C107")
 					(unit 1)
 				)
@@ -3398,7 +3398,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d97dae93-10a0-4c9d-87c0-c140f3a4d35d")
+		(uuid "e2a5a4e6-27c3-4ddd-bc6c-267e5721ef2c")
 	)
 	(global_label "I_X"
 		(shape passive)
@@ -3410,7 +3410,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3d0fe915-490d-4c52-8ad7-818a2b7bc7a5")
+		(uuid "92320e91-7e4d-4e62-abe2-d5942aa83282")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 379.73 130.81 0)
 			(effects
@@ -3430,7 +3430,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "71ae234a-3aea-4e52-b452-1ed9757b72bf")
+		(uuid "fcd8b0be-2191-4d98-b7a0-68eb2f3212f4")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3441,7 +3441,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f7508d2c-4e6f-4b6e-b447-75d0be688b60")
+		(uuid "1616dee5-dffe-4f9c-8378-3f5a11bd2dc8")
 		(property "Reference" "C108"
 			(at 50.8 144.78 90)
 			(effects
@@ -3486,14 +3486,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "cbb638ca-d501-4870-951a-4a4ed5be4de8")
+			(uuid "4d90f860-6618-4361-b10b-223e307804ee")
 		)
 		(pin "2"
-			(uuid "b2fa60b1-134f-4275-96d0-030b9c1898e5")
+			(uuid "259bc273-41b8-4df5-9bbb-01bfc1960e59")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C108")
 					(unit 1)
 				)
@@ -3509,7 +3509,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2f70d624-1c6e-43fe-8c54-0de801dbe321")
+		(uuid "29a3ed4b-f73b-4f9d-9b40-dc721201578c")
 	)
 	(global_label "ADC_I"
 		(shape passive)
@@ -3521,7 +3521,7 @@
 			)
 			(justify right)
 		)
-		(uuid "721ff444-34bd-4e46-b8e2-3b045a20dafa")
+		(uuid "6067a7f4-4368-40bb-a1ac-3852b45e21bc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 44.45 148.59 0)
 			(effects
@@ -3541,7 +3541,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6d6cdaf6-786e-41c7-8719-266bab54e2bb")
+		(uuid "c5e2d8d2-2cad-4e80-9dcc-341381178919")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3552,7 +3552,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "8cac5f68-348e-4533-81ca-f41d4b2b2cc4")
+		(uuid "a8d4567d-f064-4298-b842-500a3e9ce593")
 		(property "Reference" "C201"
 			(at 106.68 144.78 90)
 			(effects
@@ -3597,14 +3597,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "549a3803-ea70-4488-8ceb-9e5efa6ec8f0")
+			(uuid "ca857998-6393-4587-8150-75ee8c741920")
 		)
 		(pin "2"
-			(uuid "671cadf7-6cdb-4837-adde-de6e5f7de013")
+			(uuid "a6069640-6e88-4e95-8925-605a7b0af016")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C201")
 					(unit 1)
 				)
@@ -3620,7 +3620,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "843acbcc-d4eb-4c5a-b16d-823bc19dbf69")
+		(uuid "d215dd67-d65c-430a-aca2-214e0032dd78")
 	)
 	(global_label "IFQ"
 		(shape passive)
@@ -3632,7 +3632,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2b55269c-be4f-4438-bea7-314486918a5e")
+		(uuid "9ae18118-12a6-47c7-a020-1bb97f72a5d7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 100.33 148.59 0)
 			(effects
@@ -3652,7 +3652,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "98c1685d-3be8-4a15-a1e0-07c421f97d27")
+		(uuid "163943c1-2e4d-4c4d-831a-cd823ac17308")
 	)
 	(global_label "Q_CWN"
 		(shape passive)
@@ -3664,7 +3664,7 @@
 			)
 			(justify left)
 		)
-		(uuid "af5621bf-66ac-424b-9bbf-5fa4a5fba0da")
+		(uuid "52591c2b-710a-4729-ab07-404f90bbec48")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 113.03 148.59 0)
 			(effects
@@ -3684,7 +3684,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "40153e92-dd17-45ef-a818-ea7eae429b06")
+		(uuid "05e3f087-f955-44d8-a1dd-a1e3d15a20dc")
 		(property "Reference" "C202"
 			(at 162.56 144.78 90)
 			(effects
@@ -3729,14 +3729,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ffcd902a-0ae5-4ba3-b455-1a28b1a36f76")
+			(uuid "2d5729cf-62e7-47b4-abea-581d7936c178")
 		)
 		(pin "2"
-			(uuid "1356a432-41fe-45f1-8b95-a5b1d76bc561")
+			(uuid "c4387feb-f3a1-4cbd-a20a-6d478891592c")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C202")
 					(unit 1)
 				)
@@ -3752,7 +3752,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "42b4a2f2-e9db-4ed4-a146-17895e6cbad1")
+		(uuid "708be001-39c7-47a5-92de-c345a908f2f3")
 	)
 	(global_label "IFQ"
 		(shape passive)
@@ -3764,7 +3764,7 @@
 			)
 			(justify right)
 		)
-		(uuid "eb37b5d4-1750-4d42-a315-d069b5c47e19")
+		(uuid "ca7b8bf1-da69-471e-a890-ed8a663a1f04")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 156.21 148.59 0)
 			(effects
@@ -3784,7 +3784,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4067b479-6c29-4b66-b1b2-9f85a910d20f")
+		(uuid "865825d6-fb25-4d2d-9200-1887a9b6b228")
 	)
 	(global_label "Q_FMA"
 		(shape passive)
@@ -3796,7 +3796,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d973b61e-83a1-429f-a365-49e617a53b06")
+		(uuid "b90af2a9-af54-4694-9094-a7cda510a434")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 168.91 148.59 0)
 			(effects
@@ -3816,7 +3816,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "04b635d9-34dc-4077-a0b4-a97b6d835568")
+		(uuid "5f670a8c-d1c3-4cf5-bbda-e4352abc0a22")
 		(property "Reference" "C203"
 			(at 218.44 144.78 90)
 			(effects
@@ -3861,14 +3861,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "588c9a6c-60a8-42d2-9d24-4009a83ef905")
+			(uuid "8e5bd221-049a-46af-bec2-68436597b47f")
 		)
 		(pin "2"
-			(uuid "fdfb7636-38db-4016-8010-96b93fabc986")
+			(uuid "8d3beb1e-84d1-464b-8b5c-2a154f03e885")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C203")
 					(unit 1)
 				)
@@ -3884,7 +3884,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bfc4abbb-608f-46e2-83a0-cccfd922a74a")
+		(uuid "4eadcb57-a69b-465b-a77a-4c373929c24f")
 	)
 	(global_label "Q_FMA"
 		(shape passive)
@@ -3896,7 +3896,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6f569ef6-287a-4040-9114-dc1cf094ab6f")
+		(uuid "7d500cc8-9134-49cb-82b6-b5d4bef570e8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 212.09 148.59 0)
 			(effects
@@ -3916,7 +3916,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "24f64a49-3fe5-4a98-bbfd-82baca7ed881")
+		(uuid "f99fc593-bf24-4f9d-8b17-76de528add58")
 	)
 	(global_label "Q_FMB"
 		(shape passive)
@@ -3928,7 +3928,7 @@
 			)
 			(justify left)
 		)
-		(uuid "fd23c6c3-3c28-4d50-b071-3e592ccb93da")
+		(uuid "a72c8f9b-87fd-42c7-b388-96638a1ac7cc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 224.79 148.59 0)
 			(effects
@@ -3948,7 +3948,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "7dce7131-5a8a-4c31-8477-3c2baa793a61")
+		(uuid "30b75a91-02f3-4715-be6e-19dd1c270e44")
 		(property "Reference" "C204"
 			(at 274.32 144.78 90)
 			(effects
@@ -3993,14 +3993,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "c8d69ba9-2ee7-4cbc-8510-4b4ddbd955a5")
+			(uuid "21ed0972-67a2-4263-a7c0-e368c80acabc")
 		)
 		(pin "2"
-			(uuid "d2005926-f295-49db-b8bf-3360bfb1f25c")
+			(uuid "87bdf9bf-39aa-4742-8411-3631ac3c5383")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C204")
 					(unit 1)
 				)
@@ -4016,7 +4016,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d9f45c86-98b2-43a3-9686-195386fb8aef")
+		(uuid "53eec7df-5720-48da-a3bc-190b670847d6")
 	)
 	(global_label "Q_S1N"
 		(shape passive)
@@ -4028,7 +4028,7 @@
 			)
 			(justify right)
 		)
-		(uuid "727e3891-c30c-4c36-90bd-598063a53e02")
+		(uuid "8a95fdb9-9a5e-4c02-9922-250a100f9d05")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 267.97 148.59 0)
 			(effects
@@ -4048,7 +4048,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eb35c822-abc6-4b9f-998e-f89a559368d3")
+		(uuid "7f1b32ee-ec89-4bff-bd0c-d481eeb36374")
 	)
 	(global_label "Q_S1O"
 		(shape passive)
@@ -4060,7 +4060,7 @@
 			)
 			(justify left)
 		)
-		(uuid "2c877d99-fb39-4c54-b354-f3fba355e826")
+		(uuid "74cf8120-ac1f-4263-8885-6c77b1058915")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 280.67 148.59 0)
 			(effects
@@ -4080,7 +4080,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "06ec10c1-5506-4538-91f2-490e7642ef30")
+		(uuid "e093a878-bde1-4013-b055-76b17c77c096")
 		(property "Reference" "C205"
 			(at 330.2 144.78 90)
 			(effects
@@ -4125,14 +4125,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "d32034e5-ad3e-4369-b980-040f20663faa")
+			(uuid "177c45e1-c2b2-4975-b0e4-8b518d049940")
 		)
 		(pin "2"
-			(uuid "a53aedc7-1b79-415e-aac4-d0b4e0c4a74b")
+			(uuid "32fa3474-94d4-4f4c-887f-b1c5014c8b3a")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C205")
 					(unit 1)
 				)
@@ -4148,7 +4148,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6c9177b0-94de-4a09-aee7-aaca44127479")
+		(uuid "1e83e073-1a0f-4731-b24d-3beed5fceaf5")
 	)
 	(wire
 		(pts
@@ -4159,7 +4159,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "38377721-932c-450f-8206-b578bbb6bcdc")
+		(uuid "d3c6c29e-3922-4882-9aa3-9c632aba072a")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4170,7 +4170,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "46b12d9a-30b4-47c8-8310-d57ded5aa377")
+		(uuid "0dfdda42-7caa-48ba-9c9d-8ff50c92180a")
 		(property "Reference" "C206"
 			(at 386.08 144.78 90)
 			(effects
@@ -4215,14 +4215,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "f30d451c-5a6b-4ed3-b5f2-7ac1c409d34e")
+			(uuid "2e1f3064-68f5-4bf3-8377-919c94c0a791")
 		)
 		(pin "2"
-			(uuid "2f10088c-75eb-4a46-88e4-52fc2ae6ba27")
+			(uuid "3ab5ccaa-906a-45ca-8d65-227cd2e78b0a")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C206")
 					(unit 1)
 				)
@@ -4238,7 +4238,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "28a8591d-49da-45bc-842c-151e862017da")
+		(uuid "3c23f9d8-13e6-4318-8444-716d78f70307")
 	)
 	(global_label "Q_S2N"
 		(shape passive)
@@ -4250,7 +4250,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5cbc0dac-6058-4f6a-8470-370ab697450c")
+		(uuid "15fb060b-fec9-4f6f-b3cf-3b7b49c312f3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 379.73 148.59 0)
 			(effects
@@ -4270,7 +4270,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fb2b8742-20bb-40cd-9e1f-130847585b7d")
+		(uuid "5b82f794-f460-4cc4-9efa-a7e8844cafd2")
 	)
 	(global_label "Q_OUT"
 		(shape passive)
@@ -4282,7 +4282,7 @@
 			)
 			(justify left)
 		)
-		(uuid "237a242f-7269-4b39-a049-c8eb54400887")
+		(uuid "f3572fda-5f34-49f6-bc9c-e30d29d4fb3a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 392.43 148.59 0)
 			(effects
@@ -4302,7 +4302,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "ab37f005-47d9-4924-ba34-3ef9d96b7767")
+		(uuid "832ac73a-7713-4591-bb66-fe8678610542")
 		(property "Reference" "C207"
 			(at 50.8 162.56 90)
 			(effects
@@ -4347,14 +4347,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "acd650a7-7a34-4569-bdc3-0a588d1316be")
+			(uuid "e50ada9b-175b-46fe-92c5-73f5b063219c")
 		)
 		(pin "2"
-			(uuid "c4df4f0c-7197-4b3d-b7ec-06284d261d93")
+			(uuid "36fb71ce-fd8a-4c81-abe6-be65d2ef765f")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C207")
 					(unit 1)
 				)
@@ -4370,7 +4370,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "70e4ba96-7c39-42dd-809d-64031a3c93b7")
+		(uuid "27e761d2-d6e8-46a0-b4b0-8212b4f6d1c6")
 	)
 	(global_label "Q_X"
 		(shape passive)
@@ -4382,7 +4382,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c32989a1-0bc1-46b1-a053-60c0219d032e")
+		(uuid "64998a78-e32a-4f56-91f0-2d2767fdb39e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 44.45 166.37 0)
 			(effects
@@ -4402,7 +4402,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a1bcc303-2389-4637-8e7d-437e5269eb9c")
+		(uuid "32d11172-de8e-4ae3-adca-4d490c5e7e07")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4413,7 +4413,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "80baf3c8-df7c-4b23-8064-e70469b13c70")
+		(uuid "b5f0a38f-45ca-4144-bf30-c9e0ab8f8c56")
 		(property "Reference" "C208"
 			(at 106.68 162.56 90)
 			(effects
@@ -4458,14 +4458,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "61ead1c9-6204-4038-bc84-018c31750c77")
+			(uuid "0c01a8d3-88a1-48a5-a084-99f83be29d3d")
 		)
 		(pin "2"
-			(uuid "ac758696-1939-4666-8e8c-0939b92f01a3")
+			(uuid "c77b9c37-12b7-4ccf-9d72-1041ec0dd40b")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C208")
 					(unit 1)
 				)
@@ -4481,7 +4481,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9cdcfad2-677c-4a57-8ac5-9f5db2cff2af")
+		(uuid "d486ed3c-7d48-4597-b173-3714ceb0657f")
 	)
 	(global_label "ADC_Q"
 		(shape passive)
@@ -4493,7 +4493,7 @@
 			)
 			(justify right)
 		)
-		(uuid "546ed0a2-9e06-40bc-b13f-f6ab071f2701")
+		(uuid "9e5bb4c8-b90a-4b74-8413-aea56f2fcc55")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 100.33 166.37 0)
 			(effects
@@ -4513,7 +4513,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e807dd22-8e20-4bb6-a702-1d64e37a211a")
+		(uuid "a222ba80-206d-485d-9a6b-235fb28dea3e")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4524,7 +4524,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "1b0e0db3-8c40-4d90-9221-e52b70083358")
+		(uuid "c8ca9a51-b790-4646-ac34-3c837ac5742b")
 		(property "Reference" "C301"
 			(at 162.56 162.56 90)
 			(effects
@@ -4569,14 +4569,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "73745c52-7edc-4cb5-8fcb-a62b0decc464")
+			(uuid "58cdc295-b6e4-4c9f-ab1e-748b7ef24693")
 		)
 		(pin "2"
-			(uuid "e554c094-e70a-43a5-9ee3-963a8e5b3060")
+			(uuid "411273f3-9c54-4d3b-bfbb-2cb149a05731")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C301")
 					(unit 1)
 				)
@@ -4592,7 +4592,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7b3827c9-aa71-4d5b-962c-555e34ba5a57")
+		(uuid "397fb7cd-8e66-4905-882b-10c5edf676d5")
 	)
 	(wire
 		(pts
@@ -4603,7 +4603,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "07d2426e-9b2c-4cef-8b2a-2316529b670e")
+		(uuid "c3faff50-0b99-4de3-a0af-50963595c8c0")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4614,7 +4614,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "2bdba17b-e943-4598-bf76-07f0f1dd6647")
+		(uuid "2b7f3cbe-3144-42e2-9e97-ed7af8549d25")
 		(property "Reference" "C302"
 			(at 218.44 162.56 90)
 			(effects
@@ -4659,14 +4659,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "c1d4c9b6-32e4-4e7c-a2bc-4cf350b2e20a")
+			(uuid "c79bb40f-ddd1-4061-8a71-20d86121cda9")
 		)
 		(pin "2"
-			(uuid "311e3ba9-c6c3-45e5-a500-3f727784ce71")
+			(uuid "6e3d3d5a-d2a3-4858-b221-7e995c87e611")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C302")
 					(unit 1)
 				)
@@ -4682,7 +4682,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fa1813f1-8137-4f1f-8d26-776e445c5ef9")
+		(uuid "a5d006a5-1bbf-4342-914d-7e034f6fe758")
 	)
 	(global_label "VREF_DIV"
 		(shape passive)
@@ -4694,7 +4694,7 @@
 			)
 			(justify right)
 		)
-		(uuid "aa0f3ccc-d886-4e87-bddd-e688f2b06f90")
+		(uuid "38d706d0-e351-4390-a82e-43593e13faab")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 212.09 166.37 0)
 			(effects
@@ -4714,7 +4714,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d3abd74a-4f2b-4a1f-bd31-0ea2e49a2b9b")
+		(uuid "9660c384-42cd-4381-89f7-ba1ac97501bf")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4725,7 +4725,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "0e5a670d-13f8-419c-beb7-ff451c2588f1")
+		(uuid "97805d76-4eee-45ea-9af0-9b089e205eaf")
 		(property "Reference" "C303"
 			(at 274.32 162.56 90)
 			(effects
@@ -4770,14 +4770,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "47abdbf4-6543-4add-8a6f-e3f706bbb6d7")
+			(uuid "2b52126c-fd63-462e-a886-53099db3c867")
 		)
 		(pin "2"
-			(uuid "1f6f08e8-5462-4d5a-9b5d-4dab6c8c2cfd")
+			(uuid "ab2ac9c5-95cb-4b2b-958e-4c577632d160")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C303")
 					(unit 1)
 				)
@@ -4793,7 +4793,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1b10ddd9-5e8a-4f1b-a083-5406dfcdab1b")
+		(uuid "1580f4fc-1f40-4908-978a-a2487838504b")
 	)
 	(wire
 		(pts
@@ -4804,7 +4804,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a053e728-5188-477b-9dba-4f96e93a4860")
+		(uuid "45f50b43-c8d8-4a42-82b9-371068c640e4")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4815,7 +4815,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "d9daa818-ee38-4258-b04a-44de68d8856f")
+		(uuid "0222235d-8522-438e-96e0-f0dbabd0aba3")
 		(property "Reference" "C304"
 			(at 330.2 162.56 90)
 			(effects
@@ -4860,14 +4860,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "43188d30-adc6-4acd-bb75-0fcf63eeb415")
+			(uuid "f65721b8-103c-469e-bf16-dd2b5b78db3c")
 		)
 		(pin "2"
-			(uuid "f71e6a08-212d-463b-8c54-2cfc88d1f5e4")
+			(uuid "acc848ec-8ebd-4508-aca2-59631c1fb9cc")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C304")
 					(unit 1)
 				)
@@ -4883,7 +4883,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9d2abc1c-b7d9-4678-a62b-42738d4c32b9")
+		(uuid "59548bc9-95a0-4806-a58a-a10d5a21bcd5")
 	)
 	(wire
 		(pts
@@ -4894,7 +4894,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a857b98c-7153-4f46-9b80-f2019de7448d")
+		(uuid "b083fb28-bae7-4900-b121-90073d558b35")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4905,7 +4905,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "66309f20-bbf4-4d70-b5df-1f68b42d7e74")
+		(uuid "fc6d4cc5-5cde-4fb5-bbd5-00fc7d262f0e")
 		(property "Reference" "C305"
 			(at 386.08 162.56 90)
 			(effects
@@ -4950,14 +4950,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "bb1a5fee-2373-4dae-a6f2-4f53cef6bf74")
+			(uuid "c27b1475-a6db-4cbb-8771-585f8502fc94")
 		)
 		(pin "2"
-			(uuid "a6cbb8f9-d4c2-49a5-af19-6109ac5c0863")
+			(uuid "72c29bff-a2b4-4bd2-b5a0-7b162973485c")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "C305")
 					(unit 1)
 				)
@@ -4973,7 +4973,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "99aab652-ea43-4e78-bd7e-ddbc080b8852")
+		(uuid "d0f0815b-7735-4e3a-8eb2-de76ead8b5cd")
 	)
 	(wire
 		(pts
@@ -4984,7 +4984,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0d12b3a8-03fa-4289-b4d4-aabe9a774230")
+		(uuid "46776c8f-bb86-4648-a198-2f17912c2551")
 	)
 	(symbol
 		(lib_id "Device:FerriteBead")
@@ -4995,7 +4995,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b512648d-3d26-4991-b147-06b00fedc7ad")
+		(uuid "b0acec93-4ab7-4f08-b2b9-70f42d03b5ed")
 		(property "Reference" "FB2"
 			(at 50.8 180.34 90)
 			(effects
@@ -5040,14 +5040,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "449c18d5-deef-46e7-bef4-ebcadd8c3ad2")
+			(uuid "fa5c69dd-a008-4913-bd81-929b65a908ed")
 		)
 		(pin "2"
-			(uuid "b7aacd65-a1a5-49dc-94b3-d2a376a3cc0e")
+			(uuid "dec074f2-a7cc-4f52-a405-beb62e2956ba")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "FB2")
 					(unit 1)
 				)
@@ -5063,7 +5063,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a9f46495-ef96-4e57-a752-a25e58d6465b")
+		(uuid "06ba0cca-6ac1-4255-af7c-c7c0de1ef392")
 	)
 	(wire
 		(pts
@@ -5074,7 +5074,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8c5985ed-6946-42a0-8247-9cd631e59f79")
+		(uuid "6ea54796-b00c-4874-b268-c21914e34987")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5085,7 +5085,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "bffb1b3f-90b0-4ec0-a3a1-aba078d27fd2")
+		(uuid "a4984f97-55c4-4d98-9c7f-eb8e2f4cb7ff")
 		(property "Reference" "R101"
 			(at 106.68 180.34 90)
 			(effects
@@ -5130,14 +5130,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "0225177f-48ac-42c1-935c-2d28341a40ab")
+			(uuid "82281a06-bc72-4a0e-8ade-ad42117a0314")
 		)
 		(pin "2"
-			(uuid "27008c69-ce16-4b84-ae37-1f93cbad2880")
+			(uuid "add3dac6-3bca-49c7-bfa1-43bea643d4b5")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R101")
 					(unit 1)
 				)
@@ -5153,7 +5153,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "186080f9-6fea-4b6c-abad-2bb37ced00b5")
+		(uuid "09b38f99-f056-414b-a48f-202311a42915")
 	)
 	(global_label "I_CWN"
 		(shape passive)
@@ -5165,7 +5165,7 @@
 			)
 			(justify right)
 		)
-		(uuid "36d4abfd-ac78-45d1-939d-195a1b008ad6")
+		(uuid "8b8dc02b-3ea8-472c-af3a-3c1800e8dd76")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 100.33 184.15 0)
 			(effects
@@ -5185,7 +5185,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "586cfa11-214a-4058-bc00-27f2db053fdc")
+		(uuid "95ac8306-7b28-453d-ac82-64bb739f8d74")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -5197,7 +5197,7 @@
 			)
 			(justify left)
 		)
-		(uuid "247d1409-330f-497b-ae3a-572ad2bfb835")
+		(uuid "51375f75-83b6-48f7-b438-c3ee0b120d15")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 113.03 184.15 0)
 			(effects
@@ -5217,7 +5217,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "2fef1a8a-d134-489a-9678-a77aae9ad30f")
+		(uuid "94e2def6-8148-45e1-a9c0-df1b7ccc0f26")
 		(property "Reference" "R102"
 			(at 162.56 180.34 90)
 			(effects
@@ -5262,14 +5262,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ab90c730-2815-443c-ae53-f74ab47da627")
+			(uuid "df4af4b1-a526-41da-bf83-bd164d05bbfc")
 		)
 		(pin "2"
-			(uuid "65b35180-db25-4bfd-a30f-f0d9a3cf3c0d")
+			(uuid "a897e160-68e4-4470-9474-ee07dcbb34bb")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R102")
 					(unit 1)
 				)
@@ -5285,7 +5285,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c406a30b-508b-449f-93bc-0b9dbc725b25")
+		(uuid "961a6459-3d78-4be4-b692-60e7d3ef8483")
 	)
 	(global_label "I_FMA"
 		(shape passive)
@@ -5297,7 +5297,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f089d01c-d244-4f78-ae7a-ed16dca4007e")
+		(uuid "36b53044-2e32-4f3f-b79c-cf7d99dc38a5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 156.21 184.15 0)
 			(effects
@@ -5317,7 +5317,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ef34a748-cd3d-4cda-be5d-0cedf467fe00")
+		(uuid "f752ab22-9fb2-490e-b30c-5e325c46e085")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -5329,7 +5329,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bc7a4de1-277e-4799-8b02-0a08f071fca2")
+		(uuid "8c327393-92f3-4daf-b051-eab8c069665f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 168.91 184.15 0)
 			(effects
@@ -5349,7 +5349,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "64c3804f-0ea1-4277-84a8-41f4a3b0bae4")
+		(uuid "8bd7982c-6e8b-4be7-b601-b761c18d8375")
 		(property "Reference" "R103"
 			(at 218.44 180.34 90)
 			(effects
@@ -5394,14 +5394,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "84a17f9b-7ef2-4a32-8a85-c32a31bd3f22")
+			(uuid "4bae6c26-990d-40f5-9577-e03b532c6f89")
 		)
 		(pin "2"
-			(uuid "c84bc657-eae8-489c-9342-78e073e84cf6")
+			(uuid "9aed4dff-c2fa-4595-b0db-cda4f711a4d6")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R103")
 					(unit 1)
 				)
@@ -5417,7 +5417,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9c189c61-6d9b-4097-9753-fd3aa764d060")
+		(uuid "8ebfb2f1-c677-4846-8a74-3595594adec6")
 	)
 	(global_label "I_FMB"
 		(shape passive)
@@ -5429,7 +5429,7 @@
 			)
 			(justify right)
 		)
-		(uuid "48a6b897-0aa2-4750-a6b1-5f1eff038129")
+		(uuid "b915aca2-4077-4504-a570-90884cd34749")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 212.09 184.15 0)
 			(effects
@@ -5449,7 +5449,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a65e5dda-170b-4708-b0f2-ce8c414750a7")
+		(uuid "b9456d5d-80fe-41d6-ae5f-6c2a4b77e7cc")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -5461,7 +5461,7 @@
 			)
 			(justify left)
 		)
-		(uuid "43025443-5ed7-4a52-ba6d-f63af04c9515")
+		(uuid "44af637f-910f-4cce-b554-9bccc972b7a3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 224.79 184.15 0)
 			(effects
@@ -5481,7 +5481,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a6868f96-1bea-46e5-9dae-affe11fdad73")
+		(uuid "9f65c9d7-9a2e-4b44-b580-e7f951fac466")
 		(property "Reference" "R104"
 			(at 274.32 180.34 90)
 			(effects
@@ -5526,14 +5526,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "403c5ea0-1b57-4d8a-9769-c0a49e88809d")
+			(uuid "df51571f-5728-45b4-8693-7a9184a53491")
 		)
 		(pin "2"
-			(uuid "b8121318-14d3-4e5e-8564-2431b2d688a6")
+			(uuid "7ac37f41-eeb5-494c-abeb-79c98bc3cf97")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R104")
 					(unit 1)
 				)
@@ -5549,7 +5549,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e3b50cd0-dd6f-4a58-bf48-ff6108b74425")
+		(uuid "3d73b7c0-c0b9-4739-a219-123838833c4b")
 	)
 	(global_label "I_S1N"
 		(shape passive)
@@ -5561,7 +5561,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cd33b452-2758-4a5f-bd1e-5df20648a20e")
+		(uuid "44c4ba09-6841-4c78-9592-d2d0bbc796d0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 267.97 184.15 0)
 			(effects
@@ -5581,7 +5581,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6d1c6890-081d-457e-828b-193462f1748c")
+		(uuid "3117ca5c-8cd5-40a1-bd20-07ccd06c5de9")
 	)
 	(global_label "I_S1O"
 		(shape passive)
@@ -5593,7 +5593,7 @@
 			)
 			(justify left)
 		)
-		(uuid "0dd28b40-4699-4ac9-a910-8656faa50ba5")
+		(uuid "7a074d01-9fb1-4b78-a276-001a221349fe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 280.67 184.15 0)
 			(effects
@@ -5613,7 +5613,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b712106a-4225-47c6-9bf1-589f941877ec")
+		(uuid "9ce8d8e1-8c5c-4019-a7e6-9187f00f129d")
 		(property "Reference" "R105"
 			(at 330.2 180.34 90)
 			(effects
@@ -5658,14 +5658,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "1444b548-de0e-437e-ad80-a430d3c42147")
+			(uuid "9650ace3-c0fa-448e-a679-14d1d29dd9a1")
 		)
 		(pin "2"
-			(uuid "7015796a-7c2b-4c2e-9345-894235d7fc7a")
+			(uuid "bbd613cb-c6e9-48c3-9949-e71092343f5e")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R105")
 					(unit 1)
 				)
@@ -5681,7 +5681,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "63e095d9-2861-42b7-a6d6-876658769c21")
+		(uuid "c68d1e52-ebc5-4382-af1c-51cf14b509e0")
 	)
 	(global_label "I_S1N"
 		(shape passive)
@@ -5693,7 +5693,7 @@
 			)
 			(justify right)
 		)
-		(uuid "978e15db-0f86-491a-9948-8e819c0f7af8")
+		(uuid "aaaae9fe-6202-4f31-b0c6-c27e7cf09d1f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 323.85 184.15 0)
 			(effects
@@ -5713,7 +5713,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f3a15d80-23ad-44e6-8741-ef59bff80fa6")
+		(uuid "0bb7660c-4ec0-4152-903b-4f30cf606327")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -5725,7 +5725,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a8c32277-24ee-443e-8e39-ee11a8ac32e6")
+		(uuid "e0960451-915d-44b1-b518-a5786905b1aa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 336.55 184.15 0)
 			(effects
@@ -5745,7 +5745,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "10dc225a-9bdc-4aa6-9185-9dd804ee0e44")
+		(uuid "e926eb87-0dd0-458c-9c1d-05819a776bc7")
 		(property "Reference" "R106"
 			(at 386.08 180.34 90)
 			(effects
@@ -5790,14 +5790,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "43069c89-e351-4ef7-bfe6-150799733b06")
+			(uuid "a7f4f83d-9597-4273-9474-a83d1397b18e")
 		)
 		(pin "2"
-			(uuid "1413464b-a9a8-462d-a6a6-0f7de4d4d05f")
+			(uuid "6db6a0db-3d9d-4a3e-8b95-2683d219cdad")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R106")
 					(unit 1)
 				)
@@ -5813,7 +5813,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7abb957-0699-46ee-b7b9-8182c4da9f42")
+		(uuid "d9645740-6b7a-4ec3-96c7-48723091283b")
 	)
 	(global_label "I_S1O"
 		(shape passive)
@@ -5825,7 +5825,7 @@
 			)
 			(justify right)
 		)
-		(uuid "28b6424d-3a49-4574-af32-c7f2ff7a49a7")
+		(uuid "a186fe58-5b58-48e9-aee6-5d9eaf1dc79b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 379.73 184.15 0)
 			(effects
@@ -5845,7 +5845,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "87093b12-5bde-442e-9c96-f61ed333aa53")
+		(uuid "5ecc0126-f4ac-4563-8f0f-096e7633ea8d")
 	)
 	(global_label "I_X"
 		(shape passive)
@@ -5857,7 +5857,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b7db9bdd-f504-45cc-b578-99a3524673a8")
+		(uuid "763a2866-e364-4226-aa31-2a59ef3fb4a1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 392.43 184.15 0)
 			(effects
@@ -5877,7 +5877,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "370b215c-4dbc-4b6e-8cac-eeba86bbdea7")
+		(uuid "e0579acf-a385-4615-b53f-9ab880db89ae")
 		(property "Reference" "R107"
 			(at 50.8 198.12 90)
 			(effects
@@ -5922,14 +5922,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "5dffa573-fcd7-4272-bec6-f73f0f69f0cd")
+			(uuid "a3391f03-d7b5-402a-b332-da5e73672a86")
 		)
 		(pin "2"
-			(uuid "b01554c3-a38c-4116-ab56-203d50c0a6f0")
+			(uuid "d4e97450-d899-45f3-a304-f32951e9fd91")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R107")
 					(unit 1)
 				)
@@ -5945,7 +5945,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c1e6e8e8-6650-45fa-bb39-3f5c29c4defa")
+		(uuid "435afe9e-2058-47e8-ad07-4cb7a6b53a3b")
 	)
 	(global_label "I_X"
 		(shape passive)
@@ -5957,7 +5957,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6a342843-8f89-4f94-a275-bababd32125e")
+		(uuid "a412582e-d9f3-4326-ba8d-849e8bee1b0d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 44.45 201.93 0)
 			(effects
@@ -5977,7 +5977,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6e6c8c28-890f-4cd4-ae6d-5fb444fc6504")
+		(uuid "81a219c5-99d4-42b8-ad4d-36922ba175ad")
 	)
 	(global_label "I_OUT"
 		(shape passive)
@@ -5989,7 +5989,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3975f60b-dd4e-480d-b924-e78d120ab56d")
+		(uuid "48285700-acdc-4ac2-8acb-3660d9b9d8c1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 57.15 201.93 0)
 			(effects
@@ -6009,7 +6009,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "610b12ab-9b6b-420f-9b28-4b51ebeedb9d")
+		(uuid "59f47489-4f58-4968-969e-d60e0213734b")
 		(property "Reference" "R108"
 			(at 106.68 198.12 90)
 			(effects
@@ -6054,14 +6054,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "c901c0a0-449f-4497-976b-d1e988ec2b8b")
+			(uuid "2cf24318-5503-464b-8dac-b4968e0159f8")
 		)
 		(pin "2"
-			(uuid "4060756c-ae81-435a-8a52-da1f42ef0adf")
+			(uuid "cdb667a5-185e-43a6-bb18-39d1c1bc63df")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R108")
 					(unit 1)
 				)
@@ -6077,7 +6077,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c485f35e-03b7-45e2-b1b1-268698378528")
+		(uuid "6a640907-ea09-4cbb-bd8f-14badefda5cf")
 	)
 	(global_label "I_X"
 		(shape passive)
@@ -6089,7 +6089,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d50cd681-da64-4738-88e9-8bcfb17fc045")
+		(uuid "892eaecd-f91d-4c07-9901-cee819ce47c4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 100.33 201.93 0)
 			(effects
@@ -6109,7 +6109,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "20ba843a-bfc7-48fe-be16-618267c589af")
+		(uuid "6272566d-cb44-40af-b411-5ea9c0f0b379")
 	)
 	(global_label "I_S2N"
 		(shape passive)
@@ -6121,7 +6121,7 @@
 			)
 			(justify left)
 		)
-		(uuid "00f709d9-2f5d-473c-a545-6d9ad78b6449")
+		(uuid "f3b7366b-f4e4-42c0-934b-5514eb945519")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 113.03 201.93 0)
 			(effects
@@ -6141,7 +6141,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "617e8129-b3ce-4a95-a815-4b8ac955cf50")
+		(uuid "d20c16f3-8cda-4df8-8346-8880dcbb38fa")
 		(property "Reference" "R109"
 			(at 162.56 198.12 90)
 			(effects
@@ -6186,14 +6186,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "589bfc75-3286-4871-a9bd-89b2b47af2a6")
+			(uuid "109fe24a-d9db-4542-93b1-c24331e1ad1d")
 		)
 		(pin "2"
-			(uuid "4deda6d7-a6a8-4620-a6f2-54d07cfd221b")
+			(uuid "64a77ddd-94af-4e01-ab25-ddf66021928e")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R109")
 					(unit 1)
 				)
@@ -6209,7 +6209,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e51ac2ac-b34c-47de-813c-309642e3fe09")
+		(uuid "a6f0bce8-d276-4479-98a9-ef067a8aa352")
 	)
 	(global_label "I_OUT"
 		(shape passive)
@@ -6221,7 +6221,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1ddf0123-19e4-49e6-9a99-8a5b411b573c")
+		(uuid "124b9ccc-1890-423c-8b40-67d5528c8af7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 156.21 201.93 0)
 			(effects
@@ -6241,7 +6241,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "13320d3b-56a0-4732-b3a1-066effde6dde")
+		(uuid "1209a6e0-c500-4225-9f20-a36e3e9f245c")
 	)
 	(global_label "ADC_I"
 		(shape passive)
@@ -6253,7 +6253,7 @@
 			)
 			(justify left)
 		)
-		(uuid "25c775f1-b55b-4be5-b555-198e74411c83")
+		(uuid "02b3bad6-b66a-470b-8b16-4103bf04d77d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 168.91 201.93 0)
 			(effects
@@ -6273,7 +6273,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "0f60866d-3862-4a38-9a23-8459638c2bd3")
+		(uuid "980016c4-1b6b-47dd-851e-ccc3a09c7c60")
 		(property "Reference" "R201"
 			(at 218.44 198.12 90)
 			(effects
@@ -6318,14 +6318,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4ce14f1b-8831-433d-8572-06432df25958")
+			(uuid "af071b93-b170-4f67-97f6-f83e4e24d1c2")
 		)
 		(pin "2"
-			(uuid "d7ae6d54-0998-4f3b-b0b8-5787f4820462")
+			(uuid "ce3d4117-7508-45f5-a53d-5858276b3d9f")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R201")
 					(unit 1)
 				)
@@ -6341,7 +6341,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6adffc82-70b3-4b46-b2f5-851c8d1c9038")
+		(uuid "9a3de6ae-e955-40c6-b8ff-4caefe92f669")
 	)
 	(global_label "Q_CWN"
 		(shape passive)
@@ -6353,7 +6353,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e12b8f07-c32b-4ae0-8a4f-53bc0a507e0b")
+		(uuid "9a268011-8d2b-462f-bf4a-87b815899f41")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 212.09 201.93 0)
 			(effects
@@ -6373,7 +6373,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "31aab436-80b2-41f5-a75c-7d40f82ebdb4")
+		(uuid "e0544e9f-de62-49e7-9c65-b3b973aaad31")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -6385,7 +6385,7 @@
 			)
 			(justify left)
 		)
-		(uuid "878eba1c-2fca-465e-b19a-75e9a1d4e138")
+		(uuid "cf26569b-a770-438c-80e3-ae32877a61e5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 224.79 201.93 0)
 			(effects
@@ -6405,7 +6405,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "cd678b39-366f-4f97-856b-4323b0dedbd7")
+		(uuid "bdc89239-e9d4-487d-bedb-e054e318ffa4")
 		(property "Reference" "R202"
 			(at 274.32 198.12 90)
 			(effects
@@ -6450,14 +6450,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "849215eb-695a-4fc2-94b7-9a4f5bde748b")
+			(uuid "88f8da75-f299-4f87-9220-37ec62de2d4a")
 		)
 		(pin "2"
-			(uuid "265d9b91-b10e-404a-8b18-2b6f49555e91")
+			(uuid "077e51f6-439e-4442-8fdc-a9519a228891")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R202")
 					(unit 1)
 				)
@@ -6473,7 +6473,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dc9fc6ea-3202-4039-8598-21815a03df23")
+		(uuid "5db3a785-f642-4996-a658-d9109f6caa80")
 	)
 	(global_label "Q_FMA"
 		(shape passive)
@@ -6485,7 +6485,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9ed45ba3-d369-4e1a-b2e0-4e02049c06c9")
+		(uuid "d2f8f1a8-2f5a-46f1-9636-9aeec859f906")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 267.97 201.93 0)
 			(effects
@@ -6505,7 +6505,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c84fabc1-363a-4b68-8f29-0d6591f7fb4e")
+		(uuid "d10253e2-87a7-48b5-ad43-f48eb2e257c0")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -6517,7 +6517,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3dd7fb28-f2d5-4b28-8d76-45f693cb4e30")
+		(uuid "0eadbe34-44e1-4119-8b39-8ea151f1cc7a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 280.67 201.93 0)
 			(effects
@@ -6537,7 +6537,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "5490d887-499f-48ec-997c-3b53e54e9326")
+		(uuid "92bd4e15-ae54-40de-bcfd-3a55bdd6ce2b")
 		(property "Reference" "R203"
 			(at 330.2 198.12 90)
 			(effects
@@ -6582,14 +6582,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "149a2001-a60c-45ec-b9d8-d8ae4f6aeffb")
+			(uuid "adf38452-c7fd-45f8-865e-df32b3ad30d2")
 		)
 		(pin "2"
-			(uuid "cb83bcb4-3b3e-4186-8b85-0fe197558ade")
+			(uuid "7225abe6-b57e-48a1-8042-9dcb22fc1daa")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R203")
 					(unit 1)
 				)
@@ -6605,7 +6605,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f780906-5cdc-4ebc-be3c-999abfe46dfa")
+		(uuid "628c17d0-a8cf-4ab6-90ed-3724c3eb228c")
 	)
 	(global_label "Q_FMB"
 		(shape passive)
@@ -6617,7 +6617,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d5a93bc2-a345-472e-b558-c440c8c773a4")
+		(uuid "c7624c08-32d5-4340-b0c9-9159819f9b15")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 323.85 201.93 0)
 			(effects
@@ -6637,7 +6637,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7d2e8f3-cc33-4615-b5ad-36ae7ab023bc")
+		(uuid "6e11d651-8baf-4381-914d-eed081c36746")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -6649,7 +6649,7 @@
 			)
 			(justify left)
 		)
-		(uuid "429e44a0-9887-4464-a3ed-ff3f2780e45a")
+		(uuid "a512a087-2585-4b53-bcf3-1656350f5dd2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 336.55 201.93 0)
 			(effects
@@ -6669,7 +6669,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "bc91af62-f5fa-47be-8865-a4c9523a9410")
+		(uuid "15fa9123-ce4e-46a5-a403-b2212e016531")
 		(property "Reference" "R204"
 			(at 386.08 198.12 90)
 			(effects
@@ -6714,14 +6714,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "3a63a65c-8b6f-466f-953f-86594b552298")
+			(uuid "2a398399-5474-4fd3-83a8-a3974a7ca746")
 		)
 		(pin "2"
-			(uuid "2eb2dd45-69bf-46ff-88d6-b26e21de31ba")
+			(uuid "57492ed6-7b0e-42ee-ad26-6cd76435518f")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R204")
 					(unit 1)
 				)
@@ -6737,7 +6737,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e6ef203a-fdf6-4eef-aa20-463166ab7e99")
+		(uuid "d4345ff5-fd9f-412e-b560-853fd516bd43")
 	)
 	(global_label "Q_S1N"
 		(shape passive)
@@ -6749,7 +6749,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c33b42c2-4154-4911-9924-dae015f9f510")
+		(uuid "13cfcda6-f6d7-450b-b790-6876f36d3a74")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 379.73 201.93 0)
 			(effects
@@ -6769,7 +6769,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3bec4ad9-e737-4223-ba8e-302f9796f426")
+		(uuid "25159f78-21ea-4384-a63a-6ad370d24619")
 	)
 	(global_label "Q_S1O"
 		(shape passive)
@@ -6781,7 +6781,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7eddd24f-5582-40c5-953b-9048a2267d11")
+		(uuid "ff2674da-c837-4f2f-baf4-05db6ea717bf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 392.43 201.93 0)
 			(effects
@@ -6801,7 +6801,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "2e272ffc-91fa-4da7-b23f-ad3b220ca5a2")
+		(uuid "fca80056-5280-4502-b718-8a04fdd17468")
 		(property "Reference" "R205"
 			(at 50.8 215.9 90)
 			(effects
@@ -6846,14 +6846,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6e7c156-de22-4b58-bcec-30b17cb99488")
+			(uuid "627928ba-98a0-4e00-b996-cbe5714993d3")
 		)
 		(pin "2"
-			(uuid "b038697b-3efb-48eb-bc63-19a62f8ec672")
+			(uuid "aa6ed8cf-3cf9-42f6-93dc-a95bec15c34d")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R205")
 					(unit 1)
 				)
@@ -6869,7 +6869,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f1f8819b-36fb-4e47-8541-c51eba92e396")
+		(uuid "9e23219a-3881-47fa-b8f3-96eab1f981bd")
 	)
 	(global_label "Q_S1N"
 		(shape passive)
@@ -6881,7 +6881,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ca5ace45-2ba4-479f-b02f-2e53685cee62")
+		(uuid "2533261a-8627-4f61-89cd-a6474d95c7d1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 44.45 219.71 0)
 			(effects
@@ -6901,7 +6901,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eaff5ce9-101e-440b-9888-ccd14576b825")
+		(uuid "0a0e8324-df3e-49f2-b91a-736fc20c6e7a")
 	)
 	(global_label "VREF"
 		(shape passive)
@@ -6913,7 +6913,7 @@
 			)
 			(justify left)
 		)
-		(uuid "48c796f0-46c4-41cd-8c34-22e46d3869a3")
+		(uuid "af32aac1-f813-47a5-940f-6fd33a4b50a0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 57.15 219.71 0)
 			(effects
@@ -6933,7 +6933,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f12a0a40-b230-4535-a24c-b6ead7a56050")
+		(uuid "fb88befb-5e0a-4851-a199-6de517954795")
 		(property "Reference" "R206"
 			(at 106.68 215.9 90)
 			(effects
@@ -6978,14 +6978,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4e1cb130-f0d7-47f5-8fbf-609c17cdbd9f")
+			(uuid "40d10296-f856-439f-b0c8-d13218f91add")
 		)
 		(pin "2"
-			(uuid "98454681-c24d-4f38-b0eb-a6741eadc7e0")
+			(uuid "6482f815-a6d3-4cb3-8da6-996f2271cfdc")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R206")
 					(unit 1)
 				)
@@ -7001,7 +7001,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aa712662-ac87-4091-847b-bb6f188b297c")
+		(uuid "ca7b256d-65bf-413b-86d8-7f289f5ee989")
 	)
 	(global_label "Q_S1O"
 		(shape passive)
@@ -7013,7 +7013,7 @@
 			)
 			(justify right)
 		)
-		(uuid "da61ce24-90a2-4888-8449-f14987d65bbc")
+		(uuid "00ef166e-acf8-4360-8171-a9fcaa5a5dcd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 100.33 219.71 0)
 			(effects
@@ -7033,7 +7033,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "951ad69b-3259-4623-b804-f8ff6ad545db")
+		(uuid "1a657f02-f5d2-4fcf-8797-49253033653c")
 	)
 	(global_label "Q_X"
 		(shape passive)
@@ -7045,7 +7045,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5c1c11ef-949d-49cf-ac7f-3765e0ba59cb")
+		(uuid "5b14d9b4-cc72-40ae-9cf7-bb0fb865a602")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 113.03 219.71 0)
 			(effects
@@ -7065,7 +7065,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "fe3a2aa3-9d58-4fe8-b77c-725278fb49a9")
+		(uuid "b2968474-b2fc-4ef7-9e59-aabb15bad9bb")
 		(property "Reference" "R207"
 			(at 162.56 215.9 90)
 			(effects
@@ -7110,14 +7110,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "37897c5f-b567-47a8-b899-8f87373cbdc8")
+			(uuid "9553df60-9831-4dcf-9826-5721010e326a")
 		)
 		(pin "2"
-			(uuid "15009d14-6349-43ca-adbc-053aea26e9fa")
+			(uuid "60a4eefd-e147-4cc7-a438-3a7caaf2fad7")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R207")
 					(unit 1)
 				)
@@ -7133,7 +7133,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f78d292e-a801-4503-afba-843bd9b3ad4a")
+		(uuid "62b84e3c-e65f-4142-a609-765b9928e224")
 	)
 	(global_label "Q_X"
 		(shape passive)
@@ -7145,7 +7145,7 @@
 			)
 			(justify right)
 		)
-		(uuid "631800eb-797b-4905-b2de-df4a8ff8227a")
+		(uuid "1854a34d-b8f1-4ed0-9aa1-3f02c9a86f3c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 156.21 219.71 0)
 			(effects
@@ -7165,7 +7165,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9975b76e-bd1d-4064-8657-ea5641b73ccf")
+		(uuid "89f52476-55ec-4b64-b01d-9720dd122fb2")
 	)
 	(global_label "Q_OUT"
 		(shape passive)
@@ -7177,7 +7177,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a965bd99-ac95-478a-a3a8-e5e5c158c9e3")
+		(uuid "f4602c22-041c-430f-b4bf-afcec4a0d07f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 168.91 219.71 0)
 			(effects
@@ -7197,7 +7197,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "62534fd2-91a0-4e6c-a4ed-52ba045f5929")
+		(uuid "1fd0b207-5b5a-40fe-a142-66936725001f")
 		(property "Reference" "R208"
 			(at 218.44 215.9 90)
 			(effects
@@ -7242,14 +7242,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "7f2f0bbd-7fdc-4ab7-8657-17c5c64ffd28")
+			(uuid "e5c8fe3b-271b-4fa2-bf51-68be5250dd1a")
 		)
 		(pin "2"
-			(uuid "0473b502-68bd-43ea-a9d7-b198e4b205d6")
+			(uuid "ac905301-30f0-4b7b-b9e0-dfa638825452")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R208")
 					(unit 1)
 				)
@@ -7265,7 +7265,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ecd6905c-3404-4d71-b8c5-f7fffbd2d970")
+		(uuid "31d9fcc0-f1e6-4135-a1e8-910071fd1e92")
 	)
 	(global_label "Q_X"
 		(shape passive)
@@ -7277,7 +7277,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1f76b725-a6cc-4951-8c4b-219b023f324b")
+		(uuid "9caacb21-24c0-448e-b634-208e1afb23f0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 212.09 219.71 0)
 			(effects
@@ -7297,7 +7297,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1bab9fbb-4e4e-4004-8de5-99459ff8722f")
+		(uuid "1d17b93f-1baf-4bc1-877f-3b4d9c19bd01")
 	)
 	(global_label "Q_S2N"
 		(shape passive)
@@ -7309,7 +7309,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f96bf65a-68cb-412d-9111-1e2399cf49fe")
+		(uuid "8d0e10e9-9bbf-438f-a4a0-40773933d417")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 224.79 219.71 0)
 			(effects
@@ -7329,7 +7329,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "aaae1e5e-c69d-4809-840b-022802c80329")
+		(uuid "676b5674-710b-44bc-8ec8-5d4d8f557450")
 		(property "Reference" "R209"
 			(at 274.32 215.9 90)
 			(effects
@@ -7374,14 +7374,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "38ebd8a6-46f7-4bd2-b66c-78645d85e526")
+			(uuid "d84e21b2-f108-4e14-a9f9-fc1ce9e99092")
 		)
 		(pin "2"
-			(uuid "cfb6305f-de75-47cb-b39a-e0ea9095abc6")
+			(uuid "db5e73b2-855b-4fc6-ae02-f4f0e56e5402")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R209")
 					(unit 1)
 				)
@@ -7397,7 +7397,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "44e0e5d2-a02c-4169-985d-53058c95ba0f")
+		(uuid "7317fb3d-ae50-4301-aed7-dfa714c733c6")
 	)
 	(global_label "Q_OUT"
 		(shape passive)
@@ -7409,7 +7409,7 @@
 			)
 			(justify right)
 		)
-		(uuid "150b1eeb-a9e4-4477-81ad-01e4ffc8e2bf")
+		(uuid "44200eb8-a66c-4d18-9673-7dc3b94cfb7c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 267.97 219.71 0)
 			(effects
@@ -7429,7 +7429,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "11812817-e38b-4928-9a4e-c5f5f770561d")
+		(uuid "37a58014-9f91-42a4-b688-00caf3332659")
 	)
 	(global_label "ADC_Q"
 		(shape passive)
@@ -7441,7 +7441,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8ec9fefb-6d29-4eb6-879c-30c124b75088")
+		(uuid "2e6642c1-89bd-4f8c-85b9-cad48c9ecdc5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 280.67 219.71 0)
 			(effects
@@ -7461,7 +7461,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "c5cbac9a-c2a2-4893-8822-60cd9f1593da")
+		(uuid "b86f511d-e1ad-4224-95b4-3bf5331b129b")
 		(property "Reference" "R301"
 			(at 330.2 215.9 90)
 			(effects
@@ -7506,14 +7506,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "820df6b7-6d34-43b0-b77b-5f0b5933bc87")
+			(uuid "a9647936-1217-42dd-8145-c963a97be9fc")
 		)
 		(pin "2"
-			(uuid "a8d42fee-96e3-4095-9f24-d87940cb02bb")
+			(uuid "50098ebb-8368-4110-bdca-e9069f930476")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R301")
 					(unit 1)
 				)
@@ -7529,7 +7529,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a063afb8-2188-4fed-90b6-af3a71df5d49")
+		(uuid "a9d4241c-880d-455f-a75d-47172d821f9a")
 	)
 	(wire
 		(pts
@@ -7540,7 +7540,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "546e7e32-0f7d-41ff-aaac-4c0e3030b68f")
+		(uuid "54c4002f-8aac-4f77-b4fd-b228e46e4517")
 	)
 	(global_label "VREF_DIV"
 		(shape passive)
@@ -7552,7 +7552,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3746b9ee-29ea-4b1a-a12f-fa527ca231fc")
+		(uuid "2fd8bfd3-b094-4f90-9e5b-2fcc92d1bcf9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 336.55 219.71 0)
 			(effects
@@ -7572,7 +7572,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "056c7387-0b74-4eef-b0d9-c4fb40a2a437")
+		(uuid "e972c24f-39e4-48b1-96bc-b8f2162f1074")
 		(property "Reference" "R302"
 			(at 386.08 215.9 90)
 			(effects
@@ -7617,14 +7617,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "dda95eac-aa26-446c-a8f7-03d174e23603")
+			(uuid "6f9f02f7-f3ff-4209-a4fb-f1e2fa093c07")
 		)
 		(pin "2"
-			(uuid "1699e513-1e2b-4b3d-89ad-9e5b169a5b01")
+			(uuid "1a031b57-c621-4dd9-b48e-abda389a1875")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "R302")
 					(unit 1)
 				)
@@ -7640,7 +7640,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1567a1a8-3798-47f6-98e4-3853c60078bc")
+		(uuid "bc79735a-5149-4b4f-9686-8630ead23ba2")
 	)
 	(global_label "VREF_DIV"
 		(shape passive)
@@ -7652,7 +7652,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c516ec9d-0332-4920-990a-6c4c0e43bab3")
+		(uuid "d9338c7b-cca7-4efa-9a53-5efe784cab4b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 379.73 219.71 0)
 			(effects
@@ -7672,7 +7672,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b49ec6cd-27f1-4cd1-8b53-91077e12b361")
+		(uuid "8bf1bbf6-056d-41c7-9634-d2c8ab347ef1")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -7683,7 +7683,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "3aa70e62-78ff-467a-a150-de7a96c9bf00")
+		(uuid "24cd857a-63e1-4e71-99d1-d7270db050e7")
 		(property "Reference" "#PWR039"
 			(at 63.5 55.88 90)
 			(effects
@@ -7729,11 +7729,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "91519555-ee69-4f52-9962-89c793ce6b89")
+			(uuid "678caeed-11ac-43b6-a797-7d773122aadf")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR039")
 					(unit 1)
 				)
@@ -7749,7 +7749,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f8181e07-00e4-4364-bcf8-9b7d303fa512")
+		(uuid "610601eb-ff94-4df0-9795-c88486b1779b")
 		(property "Reference" "#PWR040"
 			(at 93.98 63.5 90)
 			(effects
@@ -7795,11 +7795,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "003517d6-6322-4534-8160-53b268b5a42f")
+			(uuid "b7aec530-a9b3-4416-b1b2-25abe67f4e56")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR040")
 					(unit 1)
 				)
@@ -7815,7 +7815,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "384c9cf8-c493-4c85-ab16-6b1dd7c00515")
+		(uuid "4ddce336-de66-4eb6-91ba-0df9d8586074")
 		(property "Reference" "#PWR041"
 			(at 148.59 55.88 90)
 			(effects
@@ -7861,11 +7861,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "21838d06-bfe8-404f-9b77-62e88fd320ce")
+			(uuid "b4093a92-91fc-41c6-84e2-287bbeface2f")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR041")
 					(unit 1)
 				)
@@ -7881,7 +7881,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "d6974f43-1466-41b2-84dc-cbc3e5081d62")
+		(uuid "40b56cf2-8b91-497b-ad00-ea47570ae8aa")
 		(property "Reference" "#PWR042"
 			(at 179.07 63.5 90)
 			(effects
@@ -7927,11 +7927,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "6c776e4b-e429-4289-bd82-1038e8e1f390")
+			(uuid "ca9f076e-b6a9-4535-a240-b4204911d260")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR042")
 					(unit 1)
 				)
@@ -7947,7 +7947,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "4ad570df-f2ea-4731-9cdb-5c58891c48c0")
+		(uuid "e15cda9c-e6c2-4361-b60a-7d106406a92e")
 		(property "Reference" "#PWR043"
 			(at 233.68 58.42 90)
 			(effects
@@ -7993,11 +7993,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "baf1ba93-27d7-4a3a-8503-fb0e44305abd")
+			(uuid "6653c804-eeab-4559-8fe4-54247c2ea41c")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR043")
 					(unit 1)
 				)
@@ -8013,7 +8013,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "83728420-7e46-4b8f-be40-85bf595c9647")
+		(uuid "d7f8f791-8c17-4741-a721-f622a0b057aa")
 		(property "Reference" "#PWR044"
 			(at 259.08 63.5 90)
 			(effects
@@ -8059,11 +8059,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "af28d451-4b07-46b9-a914-1ff21ecdb71c")
+			(uuid "060b3a1e-2367-4d14-8322-f6f44ac4b87a")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR044")
 					(unit 1)
 				)
@@ -8079,7 +8079,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "d68ec297-8456-4d48-a8d7-cc3df43ac8b6")
+		(uuid "6f57354a-f04d-4d1c-a29d-3c5d08dedfdd")
 		(property "Reference" "#PWR045"
 			(at 313.69 55.88 90)
 			(effects
@@ -8125,11 +8125,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "4983e29a-45f3-4e77-8037-b936adfc874e")
+			(uuid "083dce0d-4d1f-44d0-b5f6-0b542c444060")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR045")
 					(unit 1)
 				)
@@ -8145,7 +8145,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "70a1435b-39b4-473e-ab82-03be1a639864")
+		(uuid "0ee862d8-6c2e-4ada-9c94-970f4fb44375")
 		(property "Reference" "#PWR046"
 			(at 313.69 58.42 90)
 			(effects
@@ -8191,11 +8191,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b7879c2-53bd-46d0-9285-34d765cb0c67")
+			(uuid "3061945d-e48a-44c9-b714-9764c06d9f30")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR046")
 					(unit 1)
 				)
@@ -8211,7 +8211,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "ec0afdc5-690b-4732-936a-bf7e91be45df")
+		(uuid "4d9ae149-c800-4120-acca-13fbfe79aff5")
 		(property "Reference" "#PWR047"
 			(at 344.17 55.88 90)
 			(effects
@@ -8257,11 +8257,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "24579744-295f-4f56-b32a-6754dc686e7f")
+			(uuid "9185131b-22c3-4521-8d0a-b20294143719")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR047")
 					(unit 1)
 				)
@@ -8277,7 +8277,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "600c0a3c-c59a-432c-9e9c-d949b2932a3c")
+		(uuid "38847f54-f697-417a-859a-cd64b798688b")
 		(property "Reference" "#PWR048"
 			(at 63.5 97.79 90)
 			(effects
@@ -8323,11 +8323,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7cd3588e-4e52-4c5b-a71c-cc49b321f611")
+			(uuid "e8b0f237-d03e-44ac-a04e-75ec9baa2f94")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR048")
 					(unit 1)
 				)
@@ -8343,7 +8343,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f7d7cd7c-2050-45fa-890a-7db06173752c")
+		(uuid "1dd063aa-2815-47a8-b78d-f6da89674b8d")
 		(property "Reference" "#PWR049"
 			(at 88.9 102.87 90)
 			(effects
@@ -8389,11 +8389,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "dbb4d7ea-d9a3-4859-8f72-608fdb82a110")
+			(uuid "8bd52124-beb5-4bc4-a27c-baa98c071aaa")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR049")
 					(unit 1)
 				)
@@ -8409,7 +8409,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "2ffb9034-aac3-469b-b44c-1ad1549ae5ae")
+		(uuid "29a602b3-3b89-45fd-8ff5-d8820db671e0")
 		(property "Reference" "#PWR050"
 			(at 267.97 130.81 90)
 			(effects
@@ -8455,11 +8455,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "72a2cd12-f2c4-4e1a-be69-ea9b19716110")
+			(uuid "887fdf8d-3b9e-48c9-ab50-f9c19ee11e81")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR050")
 					(unit 1)
 				)
@@ -8475,7 +8475,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "33eb0499-47fb-4e1c-8bd1-51053e40e6c6")
+		(uuid "b72eea20-806f-46b6-97cd-b52c6d614f29")
 		(property "Reference" "#PWR051"
 			(at 280.67 130.81 90)
 			(effects
@@ -8521,11 +8521,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "acbf378a-8dc5-4715-bc6c-1974b5d4eb09")
+			(uuid "6758e483-6692-4b27-855d-dc6d29bf012e")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR051")
 					(unit 1)
 				)
@@ -8541,7 +8541,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "cf127c52-4d44-4e46-973e-5efdca778eeb")
+		(uuid "892b2293-a1f3-4a88-bcba-f2933c88faee")
 		(property "Reference" "#PWR052"
 			(at 392.43 130.81 90)
 			(effects
@@ -8587,11 +8587,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c440c61e-a0dd-4d23-ba8b-a7e101993e9d")
+			(uuid "4058ad97-a9ee-49a3-b197-ebdae48d61c3")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR052")
 					(unit 1)
 				)
@@ -8607,7 +8607,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "946bc6a7-13d6-4239-948a-58e90155071d")
+		(uuid "b48b99e3-69bf-4f44-81b8-1d33058d303d")
 		(property "Reference" "#PWR053"
 			(at 57.15 148.59 90)
 			(effects
@@ -8653,11 +8653,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b43ce807-d04d-41e2-946c-4f9adbc53cda")
+			(uuid "abefa2f4-ae84-4dd8-95f2-81f493fc0b88")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR053")
 					(unit 1)
 				)
@@ -8673,7 +8673,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "1065944f-90da-4d87-94a0-806a67541b2b")
+		(uuid "82136f47-79b0-462c-9c21-65684578c079")
 		(property "Reference" "#PWR054"
 			(at 323.85 148.59 90)
 			(effects
@@ -8719,11 +8719,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9616ed8-de19-48ae-8f5c-14bee2358cc5")
+			(uuid "3aae507c-7651-49b7-8f6d-6c74374f9af6")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR054")
 					(unit 1)
 				)
@@ -8739,7 +8739,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "5aebb683-0d73-49b7-b10d-f11bd968d573")
+		(uuid "dafaf2ad-a9b6-4e5f-baa2-410b7e64118b")
 		(property "Reference" "#PWR055"
 			(at 336.55 148.59 90)
 			(effects
@@ -8785,11 +8785,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "49d455ee-c07a-42c4-bc74-6df753863edd")
+			(uuid "49abc950-928f-4428-b793-28fa146b2af5")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR055")
 					(unit 1)
 				)
@@ -8805,7 +8805,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "708e74ca-3fdf-4bec-8acb-885a630c8b2e")
+		(uuid "e07ec585-dc62-4403-a5dd-ea0c399a76f1")
 		(property "Reference" "#PWR056"
 			(at 57.15 166.37 90)
 			(effects
@@ -8851,11 +8851,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "2fd1d1bb-f1d5-4460-b450-fc544768c290")
+			(uuid "f6b02567-4553-4656-9ce4-2999595ba28c")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR056")
 					(unit 1)
 				)
@@ -8871,7 +8871,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "0373e5b4-0c94-4d96-b77c-f6b8996956ae")
+		(uuid "1c7da8ab-c5a8-4b56-9290-1c11108e4a7f")
 		(property "Reference" "#PWR057"
 			(at 113.03 166.37 90)
 			(effects
@@ -8917,11 +8917,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "e003797d-5413-46d1-b774-3f970cbc1ec4")
+			(uuid "47b21ed0-8165-471a-93c3-8347ff912e10")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR057")
 					(unit 1)
 				)
@@ -8937,7 +8937,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "5187b8c4-91ff-4af7-9c28-d66fdd44a48a")
+		(uuid "7f884c6d-e712-4920-b20a-077f1e044437")
 		(property "Reference" "#PWR058"
 			(at 156.21 166.37 90)
 			(effects
@@ -8983,11 +8983,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "902f8909-4140-48b3-855a-afa0cd00ea52")
+			(uuid "45755387-f919-40c0-a614-455d952a2b31")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR058")
 					(unit 1)
 				)
@@ -9003,7 +9003,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "046cde71-1469-40ac-9f2d-1071390bda16")
+		(uuid "1a91befe-0ce8-44ad-94b2-4e85371d034c")
 		(property "Reference" "#PWR059"
 			(at 168.91 166.37 90)
 			(effects
@@ -9049,11 +9049,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "a059b512-2e59-4aa0-b5b2-338becc90438")
+			(uuid "14433fc3-7eb6-4822-8fd7-1f5d3050b7e7")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR059")
 					(unit 1)
 				)
@@ -9069,7 +9069,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "c99bac6b-d328-4639-aba9-ee7f9f1025e5")
+		(uuid "92b5a6fb-e51c-4ae3-b9be-a29fded72836")
 		(property "Reference" "#PWR060"
 			(at 224.79 166.37 90)
 			(effects
@@ -9115,11 +9115,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "e349caea-bab0-488d-9582-c0830ec374bb")
+			(uuid "85c9121b-b039-439d-9af2-75d19ba242b2")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR060")
 					(unit 1)
 				)
@@ -9135,7 +9135,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a2018b42-516a-4cdb-84d3-9695310ebefd")
+		(uuid "ed1558e0-f0c5-4d0a-a30b-66d9c0bdd41a")
 		(property "Reference" "#PWR061"
 			(at 267.97 166.37 90)
 			(effects
@@ -9181,11 +9181,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "5d804a77-3f10-4e07-9289-09c2b27caedd")
+			(uuid "94500ac2-a0a5-4d62-9962-31a94f399a97")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR061")
 					(unit 1)
 				)
@@ -9201,7 +9201,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "82803e2d-0dd7-4ec5-add6-671bdcaf6576")
+		(uuid "3aa06358-f9e8-4b95-95b9-ed31f2482ffb")
 		(property "Reference" "#PWR062"
 			(at 280.67 166.37 90)
 			(effects
@@ -9247,11 +9247,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "05d07f46-f291-4331-ae52-9570beb70843")
+			(uuid "61d37ef6-2569-4a55-86e2-76d5ecbeccaa")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR062")
 					(unit 1)
 				)
@@ -9267,7 +9267,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "6c75f31f-ad16-4058-a46d-5a85dbb89846")
+		(uuid "f6c286a9-bbb4-40d3-88e4-f426cbb79b55")
 		(property "Reference" "#PWR063"
 			(at 323.85 166.37 90)
 			(effects
@@ -9313,11 +9313,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b2bf4395-6644-456d-9b88-769e3b4bb464")
+			(uuid "e7ce85f8-2f3c-436b-b462-12a0e3df9ab0")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR063")
 					(unit 1)
 				)
@@ -9333,7 +9333,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "743417c8-cb2f-44ef-84ca-e37e2e90671e")
+		(uuid "6d933db9-373d-4199-a7fa-d7359f4e133a")
 		(property "Reference" "#PWR064"
 			(at 336.55 166.37 90)
 			(effects
@@ -9379,11 +9379,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b3886e1-2fc6-47ed-9dce-9d20b53e0d8f")
+			(uuid "83a993ed-42e4-4be9-a3ee-6172e0578732")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR064")
 					(unit 1)
 				)
@@ -9399,7 +9399,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "242da9b2-7202-4c5e-8b1c-a4c284bb2cbf")
+		(uuid "7d8756cc-98dc-45a7-a015-9f9d59a965f4")
 		(property "Reference" "#PWR065"
 			(at 379.73 166.37 90)
 			(effects
@@ -9445,11 +9445,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "79deecf8-1e58-48e3-9a3c-536cb8255b5f")
+			(uuid "bea1d3b7-7014-496b-bec1-638c3ba49f69")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR065")
 					(unit 1)
 				)
@@ -9465,7 +9465,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a3cd5bae-8e35-4403-8859-7dfacd9897f1")
+		(uuid "a458a8ea-b4f5-4444-bf50-6743ef54ea51")
 		(property "Reference" "#PWR066"
 			(at 392.43 166.37 90)
 			(effects
@@ -9511,11 +9511,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "1573512e-54c5-4b8d-aef7-d6db662b81de")
+			(uuid "7d8b6a35-bed5-4699-94fb-0e8083b31cc8")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR066")
 					(unit 1)
 				)
@@ -9531,7 +9531,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "665b3d74-cc79-414a-9f44-8cea2867710e")
+		(uuid "4e3e86f2-2ceb-442a-a4f0-e9c52adb22d8")
 		(property "Reference" "#PWR067"
 			(at 44.45 184.15 90)
 			(effects
@@ -9577,11 +9577,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c7c3e5d-abe7-4e37-8dbe-c0466f9062a5")
+			(uuid "dbea9b14-7b26-4e76-9c98-d24b03421f6c")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR067")
 					(unit 1)
 				)
@@ -9597,7 +9597,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "ab629c01-08f4-4d60-ba12-fe30a577b6a1")
+		(uuid "5a1b2cf0-4cb4-451a-b793-33e2f27b88ca")
 		(property "Reference" "#PWR068"
 			(at 57.15 184.15 90)
 			(effects
@@ -9643,11 +9643,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "efa6a6d7-3554-45a6-a1c4-9dd4160eafc9")
+			(uuid "24e500f6-3b05-47e4-9d83-a6d72a7c53f8")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR068")
 					(unit 1)
 				)
@@ -9663,7 +9663,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "97e28356-7e0c-44c7-b7fb-e095548e76c8")
+		(uuid "29c86326-258d-48d9-b34a-f15598cfef67")
 		(property "Reference" "#PWR069"
 			(at 323.85 219.71 90)
 			(effects
@@ -9709,11 +9709,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "f8703585-7d78-43f9-8cc4-e23dcb09a71c")
+			(uuid "ca5d969d-5d39-4482-b75e-4477abcfe47d")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR069")
 					(unit 1)
 				)
@@ -9729,7 +9729,7 @@
 		(on_board no)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "014959b5-bc73-4254-8664-02f521fb49bf")
+		(uuid "93fc905a-b402-4b9f-a02a-95e0f5f1d46e")
 		(property "Reference" "#PWR070"
 			(at 392.43 219.71 90)
 			(effects
@@ -9775,11 +9775,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "feda7e57-d43e-476c-bac4-bbab6482c2e3")
+			(uuid "4a87d9b7-cc99-453c-b868-7c2b21ef4016")
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0/5e743a35-e131-4efc-83d1-492d345d9987"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5/f31df2c0-4d74-4f86-87a2-13d63e084a77"
 					(reference "#PWR070")
 					(unit 1)
 				)
@@ -9795,7 +9795,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "da3cae3e-08e6-4db9-8090-74c2b82045c5")
+		(uuid "b5ea8004-8405-430d-a9f0-a2a01aa7f90a")
 	)
 	(embedded_fonts no)
 )

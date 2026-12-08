@@ -299,7 +299,7 @@ NETS = {n: i + 1 for i, n in enumerate([
     'I_CWN', 'I_FMA', 'I_FMB', 'I_SIN', 'I_S1N', 'I_S1O', 'I_X', 'I_S2N', 'I_OUT',
     'Q_CWN', 'Q_FMA', 'Q_FMB', 'Q_SIN', 'Q_S1N', 'Q_S1O', 'Q_X', 'Q_S2N', 'Q_OUT',
     'USB_DP', 'USB_DM', 'CC1', 'CC2', 'SWDIO', 'SWCLK', 'SWO', 'NRST', 'BOOT0',
-    'HSE_IN', 'HSE_OUT', 'VCAP1', 'VCAP2', 'V12PHY', 'REXT'])}
+    'HSE_IN', 'HSE_OUT', 'VCAP1', 'VCAP2', 'V12PHY', 'REXT', 'VBUS_D'])}
 USB_NETS = {'A1': 'GND', 'B12': 'GND', 'A12': 'GND', 'B1': 'GND', 'SH': 'GND',
             'A4': 'VBUS', 'B9': 'VBUS', 'B4': 'VBUS', 'A9': 'VBUS',
             'A6': 'USB_DP', 'B6': 'USB_DP', 'A7': 'USB_DM', 'B7': 'USB_DM',
@@ -388,7 +388,10 @@ DIG_PARTS = [
     ('C404', C04, '100nF', 14.6, 17.4, 'B'),
     ('R402', R04, '10k', 28.2, 22.2, 'B'), ('C405', C04, '100nF', 31.2, 22.2, 'B'),
     ('C406', C06, '4.7uF', 23.0, 22.2, 'B'),
-    ('R403', R04, '5k1', 10.3, 12.4, 'B'), ('R404', R04, '5k1', 8.3, 11.2, 'B'),
+    # USB-C entry corner (EMC): ESD array on D+/D-, the VBUS ferrite and the CC pull-downs
+    # sit between J1 and the MCU, so nothing unfiltered or unprotected leaves the corner
+    ('R403', R04, '5k1', 8.0, 9.4, 'B'), ('R404', R04, '5k1', 8.0, 10.8, 'B'),
+    ('U11', 'SOT-23-6', 'USBLC6-2SC6 (USB ESD)', 11.3, 10.3, 'B'),
 ]
 _D = '3V3_D'
 DIG_NETS = {
@@ -411,6 +414,9 @@ DIG_NETS = {
     'R402': {'1': 'BOOT0', '2': 'GND'}, 'C405': {'1': _D, '2': 'GND'},
     'C406': {'1': _D, '2': 'GND'},
     'R403': {'1': 'CC1', '2': 'GND'}, 'R404': {'2': 'CC2', '1': 'GND'},
+    # USBLC6-2SC6 (SOT-23-6): 1/6 I/O1, 3/4 I/O2 (pass-through pairs), 2 GND, 5 VBUS
+    'U11': {'1': 'USB_DP', '6': 'USB_DP', '3': 'USB_DM', '4': 'USB_DM', '2': 'GND',
+            '5': 'VBUS'},
 }
 NEW_REFS = {r[0] for r in BB_PARTS + DIG_PARTS} | {'U7', 'Y2', 'J2', 'U9', 'C32', 'C33', 'Y1', 'C8', 'C9'}
 
@@ -467,8 +473,9 @@ PART_NETS = {
            '22': '3V3_RF', '23': 'RSET', '24': 'CP', '25': 'GND'},
     'Y1': {'2': 'GND', '3': 'REF', '4': '3V3_RF'},      # 1 = E/D, not connected
     'FB1': {'2': 'VBUS', '1': 'VBUS_F'},
+    'FB3': {'2': 'VBUS', '1': 'VBUS_D'},
     'U8': {'1': 'VBUS_F', '2': 'GND', '3': 'VBUS_F', '5': '3V3_RF'},
-    'U9': {'1': 'VBUS', '2': 'GND', '3': 'VBUS', '5': '3V3_D'},
+    'U9': {'1': 'VBUS_D', '2': 'GND', '3': 'VBUS_D', '5': '3V3_D'},   # own ferrite FB3
     'C1': {'1': '3V3_RF', '2': 'GND'}, 'R3': {'1': 'VCC_PTAT', '2': 'GND'},
     'R1': {'1': 'R_TUNE', '2': 'GND'}, 'C2': {'2': '3V3_RF', '1': 'GND'},
     'C6': {'1': 'DIV_OUT', '2': 'DIV_AC'}, 'C7': {'1': 'GND', '2': 'RFINB'},
@@ -478,7 +485,7 @@ PART_NETS = {
     'C21': {'1': 'CP', '2': 'GND'}, 'R21': {'1': 'CP', '2': 'LF_Z'}, 'C22': {'1': 'LF_Z', '2': 'GND'},
     'R22': {'2': 'CP', '1': 'V_TUNE'}, 'C23': {'1': 'V_TUNE', '2': 'GND'},
     'TP1': {'1': 'IFI'}, 'TP3': {'1': 'TX_ON'}, 'TP2': {'1': 'IFQ'}, 'C20': {'2': 'VBUS_F', '1': 'GND'}, 'C30': {'2': 'VBUS_F', '1': 'GND'},
-    'C31': {'1': '3V3_RF', '2': 'GND'}, 'C32': {'2': 'VBUS', '1': 'GND'},
+    'C31': {'1': '3V3_RF', '2': 'GND'}, 'C32': {'2': 'VBUS_D', '1': 'GND'},
     'C33': {'1': '3V3_D', '2': 'GND'},
     **BB_NETS, **DIG_NETS,
     'ANT1': {'1': 'RF_RX'},
@@ -502,7 +509,8 @@ PARTS = [   # ref, footprint, value, x, y, side
     ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 8.0, 19.5, 'B'),
     ('J1', 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'USB-C', J1X, 3.675, 'B'),
     *DIG_PARTS,
-    ('FB1', 'L_0603_1608Metric', 'Ferrite VBUS', 49.0 + DX, 6.0, 'B'),
+    ('FB1', 'L_0603_1608Metric', 'BLM18PG221SN1D (VBUS_F, RF)', 10.4, 14.2, 'B'),   # USB-C entry
+    ('FB3', 'L_0603_1608Metric', 'BLM18PG221SN1D (VBUS_D, digital)', 10.4, 16.2, 'B'),
     ('U8', 'SOT-23-5', 'TLV75733P 3V3_RF', 65.6, 9.0, 'B'),
     ('U9', 'SOT-23-5', 'TLV75733P 3V3_D', 39.0, 3.8, 'B'),
     # --- electrical parts around U1 / PLL / power (positions: see electrical())

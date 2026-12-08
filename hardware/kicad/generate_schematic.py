@@ -35,7 +35,7 @@ G = 2.54                      # schematic grid
 VERSION = '20250114'          # KiCad 9 file format (opens in 9 and later)
 
 POWER_NETS = {'GND': 'GND', '3V3_RF': '+3V3', '3V3_A': '+3V3', '3V3_D': '+3V3',
-              'VBUS': '+5V', 'VBUS_F': '+5V'}
+              'VBUS': '+5V', 'VBUS_F': '+5V', 'VBUS_D': '+5V'}
 
 SHEETS = [   # file stem, title, references (regex), description on the root sheet
     ('sch_rf', 'RF: BGT24LTR11 transceiver',
@@ -54,8 +54,8 @@ SHEETS = [   # file stem, title, references (regex), description on the root she
      'STM32F723VE: SPI to the PLL, ADC on I/Q, USB HS (internal PHY), SWD (Tag-Connect), '
      '25 MHz HSE'),
     ('sch_power', 'Power and USB-C',
-     r'^(J1|U8|U9|FB1|C20|C3[0-3]|R40[34]|H\d)$',
-     'USB-C (sink, 5k1 on CC), two TLV75733P LDOs: 3V3_RF (RF, PLL, analog) and 3V3_D '
+     r'^(J1|U8|U9|U11|FB1|FB3|C20|C3[0-3]|R40[34]|H\d)$',
+     'USB-C (sink, 5k1 on CC), USBLC6 ESD, entry ferrites FB1 (RF) and FB3 (digital), two TLV75733P LDOs: 3V3_RF (RF, PLL, analog) and 3V3_D '
      '(digital), VBUS ferrite, mounting holes'),
 ]
 
@@ -80,6 +80,7 @@ PIN_NAMES = {
     'SWD': {'1': 'VCC', '2': 'SWDIO', '3': '~{RESET}', '4': 'SWCLK', '5': 'GND',
             '6': 'SWO'},
     'ANT': {'1': 'RF'},
+    'USBLC6': {'1': 'I/O1', '2': 'GND', '3': 'I/O2', '4': 'I/O2', '5': 'VBUS', '6': 'I/O1'},
 }
 # Library symbol for passives and simple parts: (lib, name)
 LIB_PART = {
@@ -251,6 +252,8 @@ def choose(part, mcu_names):
         key, sname, d = 'TS5A3157', 'TS5A3157', 'TI SPDT analog switch, SOT-23-6'
     elif ref in ('U8', 'U9'):
         key, sname, d = 'TLV75733P', 'TLV75733P', 'TI 1 A LDO 3.3 V, SOT-23-5'
+    elif ref == 'U11':
+        key, sname, d = 'USBLC6', 'USBLC6-2SC6', 'ST USB ESD protection, SOT-23-6'
     elif ref == 'Y1':
         key, sname, d = 'TCXO', 'TCXO_50MHz', '50 MHz TCXO, 3.2x2.5 mm 4-pad'
     elif ref == 'J2':

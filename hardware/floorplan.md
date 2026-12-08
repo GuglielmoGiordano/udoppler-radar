@@ -154,6 +154,13 @@ ferrite FB2 makes `3V3_A` for the I/Q baseband. FB1/FB2: Murata BLM18PG221SN1D (
 220 Ω at 100 MHz, 1.4 A, 0.1 Ω DC). USB CC resistors, D± and the MCU supply come with the
 MCU / schematic step.
 
+**USB-C entry corner (EMC, 2026-12-08).** Everything that touches the cable sits in the
+south-west corner between J1 and the MCU: the ESD array U11 (USBLC6-2SC6) on D+/D- and VBUS,
+the CC pull-downs R403/R404 and two ferrites, FB1 (`VBUS_F` → U8, RF) and FB3 (`VBUS_D` → U9,
+digital). Raw VBUS never leaves the corner, so the USB cable noise is not carried along the
+board and an ESD strike is clamped before the MCU; the two branches still have separate
+ferrites, so the MCU load current does not modulate the RF regulator's input.
+
 **Ground.** GND pour on L1 over the whole low-frequency strip and the corridor, 78 stitching
 vias on a 4 mm grid where there is room.
 

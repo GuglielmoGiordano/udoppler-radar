@@ -2,7 +2,7 @@
 	(version 20250114)
 	(generator "udoppler_generate_schematic")
 	(generator_version "1.0")
-	(uuid "9d9b6673-5305-4dbe-a043-07bb972fbbc0")
+	(uuid "060168c6-e9a2-4a7c-b999-945a3ab2d4f5")
 	(paper "A3")
 	(title_block
 		(title "uDoppler radar - 24 GHz FMCW board")
@@ -27,7 +27,7 @@
 		(fill
 			(color 0 0 0 0.0)
 		)
-		(uuid "b93e1656-b55b-4694-b4c4-50d5c42f7382")
+		(uuid "1a4b5202-c1ca-4374-b64c-da42f2093a1f")
 		(property "Sheetname" "RF: BGT24LTR11 transceiver"
 			(at 30.48 59.69 0)
 			(effects
@@ -48,7 +48,7 @@
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
 					(page "2")
 				)
 			)
@@ -63,7 +63,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "77ccf717-3971-4468-9baa-553039731f37")
+		(uuid "8d277089-bd3d-447b-a272-a48fb38950ab")
 	)
 	(sheet
 		(at 137.16 60.96)
@@ -80,7 +80,7 @@
 		(fill
 			(color 0 0 0 0.0)
 		)
-		(uuid "30434823-f7eb-45f3-a5db-49f44e97dff3")
+		(uuid "101561c1-3185-4cc2-94c3-3299dd3ee242")
 		(property "Sheetname" "PLL: ADF4159 + 50 MHz TCXO"
 			(at 137.16 59.69 0)
 			(effects
@@ -101,7 +101,7 @@
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
 					(page "3")
 				)
 			)
@@ -116,7 +116,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "0d082115-5ab2-4e60-953b-e4c0b4cf39f5")
+		(uuid "ac74ab2a-6046-4249-9ae4-8c163ad38de8")
 	)
 	(sheet
 		(at 243.84 60.96)
@@ -133,7 +133,7 @@
 		(fill
 			(color 0 0 0 0.0)
 		)
-		(uuid "5e743a35-e131-4efc-83d1-492d345d9987")
+		(uuid "f31df2c0-4d74-4f86-87a2-13d63e084a77")
 		(property "Sheetname" "Baseband: I-Q IF chain"
 			(at 243.84 59.69 0)
 			(effects
@@ -154,7 +154,7 @@
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
 					(page "4")
 				)
 			)
@@ -169,7 +169,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "251ab800-eb08-4610-a78a-d800653830ca")
+		(uuid "4757cc31-ff59-419f-b74b-bce99fe0c424")
 	)
 	(sheet
 		(at 30.48 127.0)
@@ -186,7 +186,7 @@
 		(fill
 			(color 0 0 0 0.0)
 		)
-		(uuid "fc4669b0-34b8-4206-bcba-b792268f8269")
+		(uuid "26b15807-95bb-47f8-ae12-6c2588e1cc61")
 		(property "Sheetname" "MCU: STM32F723"
 			(at 30.48 125.73 0)
 			(effects
@@ -207,7 +207,7 @@
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
 					(page "5")
 				)
 			)
@@ -222,7 +222,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "41c9114b-681b-4910-a9ef-f170735f41e1")
+		(uuid "9edee08d-7f5a-4a6d-83ed-93311e2e55c0")
 	)
 	(sheet
 		(at 137.16 127.0)
@@ -239,7 +239,7 @@
 		(fill
 			(color 0 0 0 0.0)
 		)
-		(uuid "32b82d99-c743-443c-a752-4f17c7c3e8ca")
+		(uuid "cfa6718d-a5b7-4ceb-8b95-403a784f9ed4")
 		(property "Sheetname" "Power and USB-C"
 			(at 137.16 125.73 0)
 			(effects
@@ -260,13 +260,13 @@
 		)
 		(instances
 			(project "udoppler-radar"
-				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
 					(page "6")
 				)
 			)
 		)
 	)
-	(text "USB-C (sink, 5k1 on CC), two TLV75733P LDOs: 3V3_RF (RF, PLL, analog) and 3V3_D (digital), VBUS ferrite, mounting holes"
+	(text "USB-C (sink, 5k1 on CC), USBLC6 ESD, entry ferrites FB1 (RF) and FB3 (digital), two TLV75733P LDOs: 3V3_RF (RF, PLL, analog) and 3V3_D (digital), VBUS ferrite, mounting holes"
 		(exclude_from_sim no)
 		(at 137.16 157.48 0)
 		(effects
@@ -275,7 +275,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "ec93de0d-014c-4e26-83ba-1cde640f7487")
+		(uuid "49fdee6f-ca26-4183-8a73-af797bf9c070")
 	)
 	(text "uDoppler 24 GHz FMCW radar: BGT24LTR11 transceiver, ADF4159 PLL, I/Q baseband, STM32F723 + USB-C.\nGenerated from the board (generate_schematic.py): all nets are global labels with the board net names."
 		(exclude_from_sim no)
@@ -286,7 +286,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fcab5b59-74f8-4c86-8cf0-7d4926cc8af3")
+		(uuid "9d1dfa7f-f165-41ff-a5a8-84c09985bb12")
 	)
 	(sheet_instances
 		(path "/"
