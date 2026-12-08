@@ -161,6 +161,11 @@ the CC pull-downs R403/R404 and two ferrites, FB1 (`VBUS_F` → U8, RF) and FB3 
 digital). Raw VBUS never leaves the corner, so the USB cable noise is not carried along the
 board and an ESD strike is clamped before the MCU; the two branches still have separate
 ferrites, so the MCU load current does not modulate the RF regulator's input.
+The power entry is routed by the generator (`power_entry()`, kept in every routing mode):
+VBUS from both J1 VBUS pad pairs through vias to a 0.4 mm trunk on L1 (so the D±/CC area
+of L4 stays free) and back down next to U11 pin 5, FB1 and FB3; VBUS_D from FB3 along one L4
+trunk to U9 IN/EN and C32; 3V3_D from U9 OUT to C33, to J2 pin 1 and into the In2.Cu island
+at its north-west corner; one GND via per GND pad.
 
 **Ground.** GND pour on L1 over the whole low-frequency strip and the corridor, 78 stitching
 vias on a 4 mm grid where there is room.

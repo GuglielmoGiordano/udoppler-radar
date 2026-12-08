@@ -394,7 +394,8 @@ DIG_PARTS = [
     ('C406', C06, '4.7uF', 23.0, 22.2, 'B'),
     # USB-C entry corner (EMC): ESD array on D+/D-, the VBUS ferrite and the CC pull-downs
     # sit between J1 and the MCU, so nothing unfiltered or unprotected leaves the corner
-    ('R403', R04, '5k1', 8.0, 9.4, 'B'), ('R404', R04, '5k1', 8.0, 10.8, 'B'),
+    # CC pull-downs off the D+/D- path between J1 and U11 (CC2 west, CC1 east of U11)
+    ('R403', R04, '5k1', 13.6, 12.9, 'B'), ('R404', R04, '5k1', 5.9, 9.4, 'B'),
     ('U11', 'SOT-23-6', 'USBLC6-2SC6 (USB ESD)', 11.3, 10.3, 'B'),
 ]
 _D = '3V3_D'
@@ -670,8 +671,11 @@ ROUTING = __import__('os').environ.get('UDR_ROUTING', 'u1')
 
 
 
+FORCE_KEEP = [False]          # set while emitting hand-laid copper that is always kept
+
+
 def _keep(net, pts):
-    if ROUTING == 'all':
+    if ROUTING == 'all' or FORCE_KEEP[0]:
         return True
     name = NET_BY_ID.get(net, net)
     if name not in U1_NETS:
@@ -877,6 +881,43 @@ def electrical():
                            c(-3.7, 2.42)], 0.4)               # trunk: U8 -> west lane -> U1
     return o
 
+
+
+def power_entry():
+    """USB-C power entry and the 3V3_D regulator, hand-laid (2026-12-08), kept in every
+    routing mode. VBUS: both J1 VBUS pad pairs -> vias -> one 0.4 mm trunk on L1 (keeps the
+    D+/D- and CC area of L4 free) -> vias next to U11 pin 5, FB1 and FB3. VBUS_D: FB3 -> U9
+    IN and EN along one L4 trunk that also takes C32. 3V3_D: U9 OUT -> C33 -> J2 pin 1 and
+    -> the In2.Cu island at its north-west corner. Every GND pad gets its own via."""
+    F, B = 'F.Cu', 'B.Cu'
+    P = lambda ref, n: pad(ref, str(n))
+    W = 0.4
+    FORCE_KEEP[0] = True
+    o = ''
+    # VBUS: J1 pads -> vias -> L1 trunk -> U11 / FB1 / FB3
+    o += trk('VBUS', B, [P('J1', 'A4'), (9.9, 8.5)], W) + vi((9.9, 8.5), 'VBUS')
+    o += trk('VBUS', B, [P('J1', 'A9'), (5.1, 8.5)], W) + vi((5.1, 8.5), 'VBUS')
+    o += trk('VBUS', F, [(5.1, 8.5), (7.9, 8.5), (8.75, 9.35), (8.75, 16.2)], W)
+    o += trk('VBUS', F, [(9.9, 8.5), (8.75, 9.65)], W)
+    for y_, ref, pn in ((10.3, 'U11', 5), (14.2, 'FB1', 2), (16.2, 'FB3', 2)):
+        o += vi((8.75, y_), 'VBUS') + trk('VBUS', B, [(8.75, y_), P(ref, pn)], W)
+    # VBUS_D: FB3 -> trunk x 13.3 -> U9 EN (pin 3), C32, U9 IN (pin 1)
+    o += trk('VBUS_D', B, [P('FB3', 1), (13.3, 16.2), (13.3, 24.55), P('U9', 1)], W)
+    o += trk('VBUS_D', B, [(13.3, 22.65), P('U9', 3)], W)
+    o += trk('VBUS_D', B, [(13.3, 23.9), P('C32', 2)], W)
+    # 3V3_D: U9 OUT -> C33; -> island (via at its NW corner); -> J2 pin 1 (0.3 mm, past the
+    # Tag-Connect alignment hole)
+    o += trk('3V3_D', B, [P('U9', 5), (8.48, 24.55), P('C33', 1)], W)
+    o += trk('3V3_D', B, [P('U9', 5), (9.86, 25.5), (15.6, 25.5), (15.6, 22.4)], W)
+    o += vi((15.6, 22.4), '3V3_D')
+    o += trk('3V3_D', B, [P('C33', 1), (8.48, 21.8), (11.5, 21.8), (11.5, 18.6), (9.27, 18.6),
+                          P('J2', 1)], 0.3)
+    # GND vias at U9, C32, C33
+    o += trk('GND', B, [P('U9', 2), (11.0, 23.6)], 0.3) + vi((11.0, 23.6), 'GND')
+    o += trk('GND', B, [P('C32', 1), (14.48, 24.7)], 0.3) + vi((14.48, 24.7), 'GND')
+    o += trk('GND', B, [P('C33', 2), (6.8, 24.0)], 0.3) + vi((6.8, 24.0), 'GND')
+    FORCE_KEEP[0] = False
+    return o
 
 
 def rf_pour():
@@ -1113,6 +1154,7 @@ def board():
     s += gr_rect(0, 0, W, H, 'Edge.Cuts', 0.1)
     s += rf_routing()
     s += electrical()
+    s += power_entry()
     s += autoroute() if ROUTING == 'all' else ''
     s += rf_pour()
     s += lf_pour()
