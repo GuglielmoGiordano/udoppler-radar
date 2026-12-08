@@ -20,6 +20,7 @@ The antennas are BLACK BOXES here: a 28 x 28 mm courtyard and one port pad at th
 the 50 ohm input line, at the position the real RingArray4x4 geometry has it.
 """
 from pathlib import Path
+import math
 import json
 import re
 import uuid
@@ -741,6 +742,106 @@ def vi(p, net):
     return via(p, NETS[net])
 
 
+def _diag_clear(a, b, w, lay, net, segs, cl=0.15, cl_hole=0.25):
+    """True if segment a-b (width w) clears the copper of other nets on its layer."""
+    def pt_seg(p, s0, s1):
+        dx, dy = s1[0] - s0[0], s1[1] - s0[1]; L2 = dx * dx + dy * dy
+        t = 0 if L2 == 0 else max(0, min(1, ((p[0] - s0[0]) * dx + (p[1] - s0[1]) * dy) / L2))
+        return math.hypot(p[0] - s0[0] - t * dx, p[1] - s0[1] - t * dy)
+    samples = [(a[0] + (b[0] - a[0]) * t / 20, a[1] + (b[1] - a[1]) * t / 20) for t in range(21)]
+    name = NET_BY_ID.get(net, net)
+    for q in PADLIST:
+        hole = q['kind'] == 'np_thru_hole'
+        if q['net'] == name or (lay[0] not in q['layers'] and not hole):
+            continue
+        r = cl_hole if hole else cl
+        for p in samples:
+            d = math.hypot(max(abs(p[0] - q['x']) - q['w'] / 2, 0),
+                           max(abs(p[1] - q['y']) - q['h'] / 2, 0))
+            if d - w / 2 < r:
+                return False
+    for vx, vy, vn in VIAS:
+        if vn != net and pt_seg((vx, vy), a, b) - w / 2 - VIA[0] / 2 < cl:
+            return False
+    for s0, s1, w2, lay2, n2 in segs:
+        if n2 != net and lay2 == lay:
+            d = min(pt_seg(s0, a, b), pt_seg(s1, a, b), pt_seg(a, s0, s1), pt_seg(b, s0, s1))
+            if d - w / 2 - w2 / 2 < cl:
+                return False
+    return True
+
+
+CHAMFER = 0.5          # 45-degree cut on every right-angle bend of the generated tracks
+
+
+def chamfer_tracks():
+    """Cut every ~90-degree bend of the copper in TRACKS into two 45-degree bends (no
+    right angles on the board). A bend is cut only where exactly two segments of the
+    same net, layer and width meet and no via, pad or other track end sits on it or on
+    the part of the legs that the cut removes. Rewrites TRACKS in place and returns the
+    segment s-expressions of the whole list."""
+    key = lambda p: (round(p[0], 4), round(p[1], 4))
+    ends = {}
+    for i, (a, b, w, lay, net) in enumerate(TRACKS):
+        ends.setdefault((lay, net, key(a)), []).append((i, 0))
+        ends.setdefault((lay, net, key(b)), []).append((i, 1))
+    blocked = {key(v[:2]) for v in VIAS}
+    def on_pad(p):
+        return any(abs(p[0] - q['x']) <= q['w'] / 2 and abs(p[1] - q['y']) <= q['h'] / 2
+                   for q in PADLIST)
+    def touches(p, lay, net, skip):     # other copper of the net ending on point p
+        return [e for e in ends.get((lay, net, key(p)), []) if e[0] not in skip]
+    segs = [list(t) for t in TRACKS]
+    extra = []
+    for (lay, net, pk), es in ends.items():
+        if len(es) != 2 or pk in blocked or on_pad(pk):
+            continue
+        (i, ei), (j, ej) = es
+        if i == j or segs[i][2] != segs[j][2]:
+            continue
+        v = segs[i][ei]
+        pi, pj = segs[i][1 - ei], segs[j][1 - ej]
+        ui = (pi[0] - v[0], pi[1] - v[1]); uj = (pj[0] - v[0], pj[1] - v[1])
+        li, lj = math.hypot(*ui), math.hypot(*uj)
+        if li < 1e-6 or lj < 1e-6:
+            continue
+        cosang = (ui[0] * uj[0] + ui[1] * uj[1]) / (li * lj)
+        if abs(cosang) > 0.5:           # straight-ish or already 45/135: leave it
+            continue
+        c = min(CHAMFER, 0.45 * li, 0.45 * lj)
+        # keep clear of T-joints / vias of the same net along the two legs
+        for u, l in ((ui, li), (uj, lj)):
+            for (lay2, net2, q), _ in ends.items():
+                if lay2 != lay or net2 != net or q == pk:
+                    continue
+                t = ((q[0] - v[0]) * u[0] + (q[1] - v[1]) * u[1]) / l
+                d = abs((q[0] - v[0]) * u[1] - (q[1] - v[1]) * u[0]) / l
+                if d < 1e-3 and 0 < t <= c + 0.05:
+                    c = min(c, 0.8 * t)
+            for q in blocked:
+                t = ((q[0] - v[0]) * u[0] + (q[1] - v[1]) * u[1]) / l
+                d = abs((q[0] - v[0]) * u[1] - (q[1] - v[1]) * u[0]) / l
+                if d < 1e-3 and 0 < t <= c + 0.05:
+                    c = min(c, 0.8 * t)
+        # the cut moves copper towards the inside of the bend: shrink it until the
+        # diagonal keeps its clearance to pads, holes, vias and tracks of other nets
+        w = segs[i][2]
+        while c >= 0.1:
+            ci = (round(v[0] + ui[0] / li * c, 4), round(v[1] + ui[1] / li * c, 4))
+            cj = (round(v[0] + uj[0] / lj * c, 4), round(v[1] + uj[1] / lj * c, 4))
+            if _diag_clear(ci, cj, w, lay, net, segs):
+                break
+            c -= 0.05
+        if c < 0.1:
+            continue
+        segs[i][ei], segs[j][ej] = ci, cj
+        extra.append([ci, cj, segs[i][2], lay, net])
+    TRACKS[:] = [tuple(t) for t in segs + extra]
+    return ''.join('\t(segment (start %g %g) (end %g %g) (width %g) (layer "%s") (net %d) '
+                   '(uuid "%s"))\n' % (*k(*a), *k(*b), w, lay, net, uid())
+                   for a, b, w, lay, net in TRACKS)
+
+
 def electrical():
     """Everything that connects U1: bypass, R_TUNE, VCC_PTAT strap, GND stubs beside the RF
     pins (compensation stubs, UG133248 sec. 3.4), IF / DIV_OUT / TX_ON, V_TUNE through the
@@ -1152,10 +1253,10 @@ def board():
         s += place(fp, ref, val, x, y, nets, side, rot[0] if rot else 0)
     # outline, zones, keep-outs
     s += gr_rect(0, 0, W, H, 'Edge.Cuts', 0.1)
-    s += rf_routing()
-    s += electrical()
-    s += power_entry()
-    s += autoroute() if ROUTING == 'all' else ''
+    r = rf_routing() + electrical() + power_entry()
+    r += autoroute() if ROUTING == 'all' else ''
+    s += ''.join(l for l in r.splitlines(True) if not l.startswith('\t(segment '))
+    s += chamfer_tracks()
     s += rf_pour()
     s += lf_pour()
     s += stitching()
