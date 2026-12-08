@@ -1,0 +1,297 @@
+(kicad_sch
+	(version 20250114)
+	(generator "udoppler_generate_schematic")
+	(generator_version "1.0")
+	(uuid "9d9b6673-5305-4dbe-a043-07bb972fbbc0")
+	(paper "A3")
+	(title_block
+		(title "uDoppler radar - 24 GHz FMCW board")
+		(date "2026-12-08")
+		(rev "v0")
+		(company "uDoppler radar")
+		(comment 1 "Stackup Multi-CB 4L-H01: RO4350B 168um / FR4 / RO4350B 168um")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30.48 60.96)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "b93e1656-b55b-4694-b4c4-50d5c42f7382")
+		(property "Sheetname" "RF: BGT24LTR11 transceiver"
+			(at 30.48 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_rf.kicad_sch"
+			(at 30.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "BGT24LTR11N16 24 GHz transceiver (U1), Rx/Tx 4x4 arrays (black boxes), IF test points"
+		(exclude_from_sim no)
+		(at 30.48 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "77ccf717-3971-4468-9baa-553039731f37")
+	)
+	(sheet
+		(at 137.16 60.96)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "30434823-f7eb-45f3-a5db-49f44e97dff3")
+		(property "Sheetname" "PLL: ADF4159 + 50 MHz TCXO"
+			(at 137.16 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_pll.kicad_sch"
+			(at 137.16 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "ADF4159 fractional-N PLL closing the loop on the BGT24 divider output (DIV_OUT), 50 MHz TCXO reference, loop filter (values TBD)"
+		(exclude_from_sim no)
+		(at 137.16 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "0d082115-5ab2-4e60-953b-e4c0b4cf39f5")
+	)
+	(sheet
+		(at 243.84 60.96)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "5e743a35-e131-4efc-83d1-492d345d9987")
+		(property "Sheetname" "Baseband: I-Q IF chain"
+			(at 243.84 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_baseband.kicad_sch"
+			(at 243.84 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "I and Q IF chains: CW/FMCW mode switch, high-pass filters, ADA4807 gain and anti-alias stages, ADC drivers, VREF buffer, 3V3_A ferrite filter"
+		(exclude_from_sim no)
+		(at 243.84 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "251ab800-eb08-4610-a78a-d800653830ca")
+	)
+	(sheet
+		(at 30.48 127.0)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "fc4669b0-34b8-4206-bcba-b792268f8269")
+		(property "Sheetname" "MCU: STM32F723"
+			(at 30.48 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_mcu.kicad_sch"
+			(at 30.48 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "STM32F723VE: SPI to the PLL, ADC on I/Q, USB HS (internal PHY), SWD (Tag-Connect), 25 MHz HSE"
+		(exclude_from_sim no)
+		(at 30.48 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "41c9114b-681b-4910-a9ef-f170735f41e1")
+	)
+	(sheet
+		(at 137.16 127.0)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "32b82d99-c743-443c-a752-4f17c7c3e8ca")
+		(property "Sheetname" "Power and USB-C"
+			(at 137.16 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_power.kicad_sch"
+			(at 137.16 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/9d9b6673-5305-4dbe-a043-07bb972fbbc0"
+					(page "6")
+				)
+			)
+		)
+	)
+	(text "USB-C (sink, 5k1 on CC), two TLV75733P LDOs: 3V3_RF (RF, PLL, analog) and 3V3_D (digital), VBUS ferrite, mounting holes"
+		(exclude_from_sim no)
+		(at 137.16 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ec93de0d-014c-4e26-83ba-1cde640f7487")
+	)
+	(text "uDoppler 24 GHz FMCW radar: BGT24LTR11 transceiver, ADF4159 PLL, I/Q baseband, STM32F723 + USB-C.\nGenerated from the board (generate_schematic.py): all nets are global labels with the board net names."
+		(exclude_from_sim no)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "fcab5b59-74f8-4c86-8cf0-7d4926cc8af3")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
