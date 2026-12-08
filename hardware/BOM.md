@@ -46,7 +46,8 @@ etched on the PCB and are the antenna I design in CST.
 | U6 | LDO 3.3 V | TI **TLV73333** / AP2112 | 1 | 1 | from USB 5 V |
 | J1 | USB-C connector | — | 1 | 1 | power + data to host |
 | — | Decoupling capacitors | 0402/0603 | ~20 | 2 | per rail |
-| FB1, FB2 | Ferrite beads (VBUS→3V3_RF LDO, 3V3_RF→3V3_A) | Murata **BLM18PG221SN1D** (0603, 220 Ω @ 100 MHz, 1.4 A) | 2 | 0.2 | LCSC C80165 |
+| FB1, FB2, FB3 | Ferrite beads (VBUS→VBUS_F RF LDO, 3V3_RF→3V3_A, VBUS→VBUS_D digital LDO) | Murata **BLM18PG221SN1D** (0603, 220 Ω @ 100 MHz, 1.4 A) | 3 | 0.3 | LCSC C80165 |
+| U11 | USB ESD protection (D+, D−, VBUS) at J1 | ST **USBLC6-2SC6** (SOT23-6L) | 1 | 0.3 | flow-through, next to the connector |
 
 ## 7 · PCB / fabrication
 | Item | Spec | Vendor | ~€ | Notes |

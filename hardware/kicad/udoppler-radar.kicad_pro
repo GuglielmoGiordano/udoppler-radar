@@ -84,7 +84,7 @@
       {
         "name": "USB_HS",
         "clearance": 0.13,
-        "track_width": 0.25,
+        "track_width": 0.315,
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "diff_pair_width": 0.315,

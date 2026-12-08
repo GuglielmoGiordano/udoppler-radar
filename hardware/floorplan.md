@@ -147,9 +147,10 @@ R22+C23, values **TBD, ADIsimPLL**) → V_TUNE, RSET 5.1 kΩ, REFIN from the TCX
 100 pF, supplies AVDD/VP/DVDD/SDVDD on `3V3_RF` (digital pins on the RF rail for now).
 SPI, CE, MUXOUT, TXDATA have nets but no tracks until the MCU is connected.
 
-**Power.** Two LDOs on L4, both TLV75733P: U9 `3V3_D` takes USB-C VBUS directly; U8
-`3V3_RF` takes VBUS through ferrite FB1 (`VBUS_F`, 10 µF + 1 µF), so the MCU/USB noise on
-VBUS is filtered before the RF regulator. `3V3_RF` feeds U1, U2, Y1 over a 0.4 mm L4 trunk;
+**Power.** Two LDOs on L4, both TLV75733P, each behind its own entry ferrite at the USB-C
+corner: U9 `3V3_D` through FB3 (`VBUS_D`), U8 `3V3_RF` through FB1 (`VBUS_F`, 10 µF + 1 µF),
+so the cable noise is filtered before either regulator and the MCU load current does not
+modulate the RF regulator's input. `3V3_RF` feeds U1, U2, Y1 over a 0.4 mm L4 trunk;
 ferrite FB2 makes `3V3_A` for the I/Q baseband. FB1/FB2: Murata BLM18PG221SN1D (0603,
 220 Ω at 100 MHz, 1.4 A, 0.1 Ω DC). USB CC resistors, D± and the MCU supply come with the
 MCU / schematic step.
@@ -242,10 +243,18 @@ mode switches (U5, U10) sit on the outer side, next to the CW node.
 | SWD (Tag-Connect TC2030) | PA13 (72) SWDIO, PA14 (76) SWCLK, PB3 (89) SWO, NRST |
 | Supplies | VDD on 3V3_D, VDDA / VREF+ on 3V3_A, VCAP1/2 2.2 µF each |
 
-* **3V3_D on an L3 island.** Under the MCU and USB corner, IN3 is a 3V3_D copper island
-  instead of GND (IN2 stays a solid ground under everything). Each MCU supply pad drops
-  into it with its own via; this removes the supply ring that would otherwise box in the
-  MCU pins on a two-layer route. U9 (TLV75733P, 3V3_D) sits next to the MCU, fed from VBUS.
+* **3V3_D on an L3 island.** Under the MCU only, IN3 is a 3V3_D copper island instead of
+  GND (IN2 stays a solid ground under everything). Each MCU supply pad drops into it with
+  its own via; this removes the supply ring that would otherwise box in the MCU pins.
+  Since IN3 is the reference plane of every L4 track, the island is kept away from fast
+  signals (2026-12-08, EMC): IN3 stays GND under the USB-HS pair (notch over MCU pins 55–62
+  and the ESD array U11), under the 25 MHz crystal Y2 and its traces (indent at x 34), under
+  the USB-C corner and under J2. No fast L4 track crosses a plane edge. U9 (TLV75733P,
+  3V3_D) sits east of the MCU and enters the island through C33.
+* **USB-HS pair.** Netclass `USB_HS` = 0.315 mm / 0.265 mm gap, 90 Ω differential on
+  0.168 mm RO4350B over IN3 (Multi-CB table); J1 → U11 → pins 56/57, about 12 mm, over GND.
+  REXT (R401), V12PHY (C411) and the pin-54 decoupling (C412) sit south of the pair, within
+  2 mm of their pins, so nothing crosses it.
 * **PLL bus.** The six ADF4159 control lines are hand-laid on L1 as one bus along the
   south edge (y 3.1–5.35 mm). The MCU pins were chosen so that the bus order matches the
   pin order; one L4 hop swaps CLK and DATA at the ADF4159 end. The MCU ends are dog-bone

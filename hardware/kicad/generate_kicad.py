@@ -376,15 +376,19 @@ BB_NETS.update({
 })
 
 # ---- digital (bottom side): STM32F723VET6 (LQFP-100 with the USB-HS PHY) and its parts
-J1X = 9.5                         # USB-C moved next to the MCU's USB-HS pins (PB14/PB15)
+J1X = 7.5                         # USB-C at the south-west corner, west of the USB-HS pins
+# (PB14/PB15); 2 mm further west (2026-12-08) so REXT / V12PHY / pin-54 parts fit in the
+# corner between J1 and the MCU, south of the USB pair
 DIG_PARTS = [
     ('C401', C04, '100nF', 34.9, 14.7, 'B'), ('C413', C04, '100nF', 34.9, 9.95, 'B'),
     ('C410', C04, '100nF', 34.9, 8.75, 'B'), ('C409', C04, '1uF', 37.0, 7.6, 'B'),
-    ('C414', C04, '12pF', 39.9, 13.05, 'B'), ('C415', C04, '12pF', 39.9, 11.45, 'B'),
+    ('C414', C04, '12pF', 40.7, 13.05, 'B'), ('C415', C04, '12pF', 40.7, 11.45, 'B'),
     ('C402', C04, '100nF', 32.6, 2.2, 'B'), ('C407', C04, '2.2uF', 20.6, 2.0, 'B'),
     ('C403', C04, '100nF', 17.6, 2.0, 'B'),
-    ('C411', C04, '2.2uF', 14.6, 10.4, 'B'), ('C412', C04, '100nF', 14.6, 11.6, 'B'),
-    ('R401', R04, '3k0 1%', 14.6, 12.8, 'B'), ('C408', C04, '2.2uF', 14.6, 16.2, 'B'),
+    # pins 55 V12PHY / 54 VDD / 53 REXT (y 8.0 / 7.5 / 7.0): parts within ~2 mm of their pins,
+    # south of the USB pair (pins 56/57), so neither has to cross the other
+    ('C411', C04, '2.2uF', 15.4, 7.3, 'B'), ('C412', C04, '100nF', 15.4, 6.1, 'B'),
+    ('R401', R04, '3k0 1%', 15.4, 4.9, 'B'), ('C408', C04, '2.2uF', 14.6, 16.2, 'B'),
     ('C404', C04, '100nF', 14.6, 17.4, 'B'),
     ('R402', R04, '10k', 28.2, 22.2, 'B'), ('C405', C04, '100nF', 31.2, 22.2, 'B'),
     ('C406', C06, '4.7uF', 23.0, 22.2, 'B'),
@@ -505,7 +509,7 @@ PARTS = [   # ref, footprint, value, x, y, side
     *BB_PARTS,
     # --- bottom face (L4), everything digital: MCU, USB, power (nothing under the arrays)
     ('U7', 'LQFP-100_14x14mm_P0.5mm', 'STM32F723VET6', 18.0 + DX, 12.0, 'B'),
-    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', '25MHz (HSE)', 36.6, 12.25, 'B'),
+    ('Y2', 'Crystal_SMD_3225-4Pin_3.2x2.5mm', '25MHz (HSE)', 37.4, 12.25, 'B'),  # over GND
     ('J2', 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical', 'SWD', 8.0, 19.5, 'B'),
     ('J1', 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'USB-C', J1X, 3.675, 'B'),
     *DIG_PARTS,
@@ -601,8 +605,12 @@ def poly(pts):
 
 # L3 (In2.Cu) under the MCU / USB corner is a 3V3_D power island instead of GND: the MCU
 # supply pins drop straight into it with one via each (L2 stays a solid GND reference)
-ZONE_3V3D = [(12.6, 0.6), (39.2, 0.6), (39.2, 7.0), (36.6, 7.0), (36.6, 23.4), (6.0, 23.4),
-             (6.0, 15.4), (12.6, 15.4)]
+# 3V3_D island on In2.Cu (the reference plane of every L4 track), only under the MCU and its
+# decoupling (2026-12-08, EMC). In2.Cu stays GND under the USB-HS pair (notch over pins 55-62
+# and U11), under the HSE crystal and its traces (indent x 34.0, y 10.4-14.6), under the USB-C
+# corner and everywhere else, so no fast signal crosses a plane split.
+ZONE_3V3D = [(13.6, 1.2), (35.6, 1.2), (35.6, 10.4), (34.0, 10.4), (34.0, 14.6), (35.6, 14.6),
+             (35.6, 23.0), (13.6, 23.0), (13.6, 12.2), (18.4, 12.2), (18.4, 7.9), (13.6, 7.9)]
 
 
 def power_island():
@@ -1144,7 +1152,7 @@ def project():
              diff_pair_width=0.315, diff_pair_gap=0.265, priority=2147483647),
         dict(name='RF50', clearance=0.185, track_width=0.315, via_diameter=0.6, via_drill=0.3,
              priority=0),
-        dict(name='USB_HS', clearance=0.13, track_width=0.25, via_diameter=0.6, via_drill=0.3,
+        dict(name='USB_HS', clearance=0.13, track_width=0.315, via_diameter=0.6, via_drill=0.3,
              diff_pair_width=0.315, diff_pair_gap=0.265, priority=1),
         dict(name='Power', clearance=0.13, track_width=0.4, via_diameter=0.8, via_drill=0.4,
              priority=2),
