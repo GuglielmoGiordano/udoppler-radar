@@ -299,11 +299,11 @@ NETS = {n: i + 1 for i, n in enumerate([
     '3V3_A', 'VREF', 'VREF_DIV', 'MODE_SEL', 'ADC_I', 'ADC_Q',
     'I_CWN', 'I_FMA', 'I_FMB', 'I_SIN', 'I_S1N', 'I_S1O', 'I_X', 'I_S2N', 'I_OUT',
     'Q_CWN', 'Q_FMA', 'Q_FMB', 'Q_SIN', 'Q_S1N', 'Q_S1O', 'Q_X', 'Q_S2N', 'Q_OUT',
-    'USB_DP', 'USB_DM', 'CC1', 'CC2', 'SWDIO', 'SWCLK', 'SWO', 'NRST', 'BOOT0',
+    'USB_DP', 'USB_DN', 'CC1', 'CC2', 'SWDIO', 'SWCLK', 'SWO', 'NRST', 'BOOT0',
     'HSE_IN', 'HSE_OUT', 'VCAP1', 'VCAP2', 'V12PHY', 'REXT', 'VBUS_D'])}
 USB_NETS = {'A1': 'GND', 'B12': 'GND', 'A12': 'GND', 'B1': 'GND', 'SH': 'GND',
             'A4': 'VBUS', 'B9': 'VBUS', 'B4': 'VBUS', 'A9': 'VBUS',
-            'A6': 'USB_DP', 'B6': 'USB_DP', 'A7': 'USB_DM', 'B7': 'USB_DM',
+            'A6': 'USB_DP', 'B6': 'USB_DP', 'A7': 'USB_DN', 'B7': 'USB_DN',
             'A5': 'CC1', 'B5': 'CC2'}
 
 C04, R04, C06 = 'C_0402_1005Metric', 'R_0402_1005Metric', 'C_0603_1608Metric'
@@ -406,7 +406,7 @@ DIG_NETS = {
            '20': '3V3_A', '21': '3V3_A', '12': 'HSE_IN', '13': 'HSE_OUT', '14': 'NRST',
            '22': 'ADC_I', '33': 'ADC_Q', '25': 'PLL_MUXOUT', '28': 'PLL_LE', '29': 'PLL_CLK',
            '31': 'PLL_DATA', '32': 'PLL_CE', '34': 'PLL_TXDATA', '35': 'TX_ON', '36': 'MODE_SEL', '48': 'VCAP1', '73': 'VCAP2', '53': 'REXT', '55': 'V12PHY',
-           '56': 'USB_DM', '57': 'USB_DP', '72': 'SWDIO', '76': 'SWCLK', '89': 'SWO',
+           '56': 'USB_DN', '57': 'USB_DP', '72': 'SWDIO', '76': 'SWCLK', '89': 'SWO',
            '94': 'BOOT0'},
     'Y2': {'1': 'HSE_IN', '3': 'HSE_OUT', '2': 'GND', '4': 'GND'},
     'J2': {'1': _D, '2': 'SWDIO', '3': 'NRST', '4': 'SWCLK', '5': 'GND', '6': 'SWO'},
@@ -421,7 +421,7 @@ DIG_NETS = {
     'C406': {'1': _D, '2': 'GND'},
     'R403': {'1': 'CC1', '2': 'GND'}, 'R404': {'2': 'CC2', '1': 'GND'},
     # USBLC6-2SC6 (SOT-23-6): 1/6 I/O1, 3/4 I/O2 (pass-through pairs), 2 GND, 5 VBUS
-    'U11': {'1': 'USB_DP', '6': 'USB_DP', '3': 'USB_DM', '4': 'USB_DM', '2': 'GND',
+    'U11': {'1': 'USB_DP', '6': 'USB_DP', '3': 'USB_DN', '4': 'USB_DN', '2': 'GND',
             '5': 'VBUS'},
 }
 NEW_REFS = {r[0] for r in BB_PARTS + DIG_PARTS} | {'U7', 'Y2', 'J2', 'U9', 'C32', 'C33', 'Y1', 'C8', 'C9'}
@@ -943,8 +943,8 @@ def electrical():
     o += trk('USB_DP', B, [P('J1', 'B6'), (8.65, 8.6)]) + vi((8.65, 8.6), 'USB_DP')
     o += trk('USB_DP', B, [P('J1', 'A6'), (9.8, 8.6)]) + vi((9.8, 8.6), 'USB_DP')
     o += trk('USB_DP', F, [(8.65, 8.6), (9.8, 8.6)])
-    o += trk('USB_DM', B, [P('J1', 'A7'), (9.25, 9.3), (10.33, 9.3), (10.33, 7.9), P('J1', 'B7')])
-    o += trk('USB_DM', B, [(10.33, 9.3), (10.33, 9.6)]) + vi((10.33, 9.6), 'USB_DM')
+    o += trk('USB_DN', B, [P('J1', 'A7'), (9.25, 9.3), (10.33, 9.3), (10.33, 7.9), P('J1', 'B7')])
+    o += trk('USB_DN', B, [(10.33, 9.3), (10.33, 9.6)]) + vi((10.33, 9.6), 'USB_DN')
     # MCU south row (PLL SPI, TX_ON, MODE_SEL): dog-bone vias in two staggered rows, so a
     # route can never box a pin in; the SPI leaves eastwards on L1 towards the ADF4159
     for pn, row in ((28, 0), (29, 1), (31, 1), (32, 0), (34, 1)):

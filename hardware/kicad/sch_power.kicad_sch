@@ -2060,7 +2060,7 @@
 		)
 		(uuid "29affbca-67e4-457d-8287-8c2e47644913")
 	)
-	(global_label "USB_DM"
+	(global_label "USB_DN"
 		(shape passive)
 		(at 63.5 71.12 180)
 		(fields_autoplaced yes)
@@ -2160,7 +2160,7 @@
 		)
 		(uuid "71320ef6-311d-47a0-934d-47a1ee31f946")
 	)
-	(global_label "USB_DM"
+	(global_label "USB_DN"
 		(shape passive)
 		(at 93.98 58.42 0)
 		(fields_autoplaced yes)
@@ -2624,7 +2624,7 @@
 		)
 		(uuid "3aec49d3-c39c-479f-9664-e3ae4dcb9ebf")
 	)
-	(global_label "USB_DM"
+	(global_label "USB_DN"
 		(shape passive)
 		(at 308.61 63.5 180)
 		(fields_autoplaced yes)
@@ -2656,7 +2656,7 @@
 		)
 		(uuid "42125454-b9da-4182-b142-058e1688d10d")
 	)
-	(global_label "USB_DM"
+	(global_label "USB_DN"
 		(shape passive)
 		(at 339.09 58.42 0)
 		(fields_autoplaced yes)

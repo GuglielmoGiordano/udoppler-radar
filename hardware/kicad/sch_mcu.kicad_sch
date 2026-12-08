@@ -4099,7 +4099,7 @@
 		)
 		(uuid "3ad0cc39-02bc-4fc1-b717-4363d4dcada8")
 	)
-	(global_label "USB_DM"
+	(global_label "USB_DN"
 		(shape passive)
 		(at 153.67 160.02 180)
 		(fields_autoplaced yes)
