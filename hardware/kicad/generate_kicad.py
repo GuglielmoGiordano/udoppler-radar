@@ -459,8 +459,8 @@ EXTRA_PARTS = [
     ('C20', C06, '10uF', 59.0, 7.6, 'B', 0),
     ('C30', C04, '1uF', 69.4, 7.6, 'B', 0),
     ('C31', C04, '1uF', 59.6, 10.6, 'B', 0),
-    ('C32', C04, '1uF', 42.6, 3.4, 'B', 90),
-    ('C33', C04, '1uF', 35.6, 5.5, 'B', 0),
+    ('C32', C04, '1uF', 14.0, 23.9, 'B', 0),        # U9 input (VBUS_D), at VIN/EN
+    ('C33', C04, '1uF', 8.0, 24.0, 'B', 0),         # U9 output (3V3_D), at VOUT
 ]
 
 PART_NETS = {
@@ -516,7 +516,7 @@ PARTS = [   # ref, footprint, value, x, y, side
     ('FB1', 'L_0603_1608Metric', 'BLM18PG221SN1D (VBUS_F, RF)', 10.4, 14.2, 'B'),   # USB-C entry
     ('FB3', 'L_0603_1608Metric', 'BLM18PG221SN1D (VBUS_D, digital)', 10.4, 16.2, 'B'),
     ('U8', 'SOT-23-5', 'TLV75733P 3V3_RF', 65.6, 9.0, 'B'),
-    ('U9', 'SOT-23-5', 'TLV75733P 3V3_D', 39.0, 3.8, 'B'),
+    ('U9', 'SOT-23-5', 'TLV75733P 3V3_D', 11.0, 23.6, 'B'),   # next to FB3: short VBUS_D, 3V3_D at the MCU's NW corner
     # --- electrical parts around U1 / PLL / power (positions: see electrical())
     *EXTRA_PARTS,
     # --- mounting (through hole)

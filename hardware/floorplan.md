@@ -250,7 +250,9 @@ mode switches (U5, U10) sit on the outer side, next to the CW node.
   signals (2026-12-08, EMC): IN3 stays GND under the USB-HS pair (notch over MCU pins 55–62
   and the ESD array U11), under the 25 MHz crystal Y2 and its traces (indent at x 34), under
   the USB-C corner and under J2. No fast L4 track crosses a plane edge. U9 (TLV75733P,
-  3V3_D) sits east of the MCU and enters the island through C33.
+  3V3_D) sits right after FB3, north of J2: VBUS_D stays ~8 mm long and the 3V3_D output
+  (C33) reaches the island at its north-west corner and J2 pin 1 within a few mm; the MCU
+  pins are fed by the plane, so the LDO's distance from them does not matter.
 * **USB-HS pair.** Netclass `USB_HS` = 0.315 mm / 0.265 mm gap, 90 Ω differential on
   0.168 mm RO4350B over IN3 (Multi-CB table); J1 → U11 → pins 56/57, about 12 mm, over GND.
   REXT (R401), V12PHY (C411) and the pin-54 decoupling (C412) sit south of the pair, within
