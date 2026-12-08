@@ -147,9 +147,12 @@ R22+C23, values **TBD, ADIsimPLL**) → V_TUNE, RSET 5.1 kΩ, REFIN from the TCX
 100 pF, supplies AVDD/VP/DVDD/SDVDD on `3V3_RF` (digital pins on the RF rail for now).
 SPI, CE, MUXOUT, TXDATA have nets but no tracks until the MCU is connected.
 
-**Power.** USB-C VBUS → ferrite FB1 → two LDOs on L4 (U8 `3V3_RF`, U9 `3V3_D`), each with
-1 µF in and out, 10 µF bulk. `3V3_RF` feeds U1, U2, Y1 over a 0.4 mm L4 trunk. USB CC
-resistors, D± and the MCU supply come with the MCU / schematic step.
+**Power.** Two LDOs on L4, both TLV75733P: U9 `3V3_D` takes USB-C VBUS directly; U8
+`3V3_RF` takes VBUS through ferrite FB1 (`VBUS_F`, 10 µF + 1 µF), so the MCU/USB noise on
+VBUS is filtered before the RF regulator. `3V3_RF` feeds U1, U2, Y1 over a 0.4 mm L4 trunk;
+ferrite FB2 makes `3V3_A` for the I/Q baseband. FB1/FB2: Murata BLM18PG221SN1D (0603,
+220 Ω at 100 MHz, 1.4 A, 0.1 Ω DC). USB CC resistors, D± and the MCU supply come with the
+MCU / schematic step.
 
 **Ground.** GND pour on L1 over the whole low-frequency strip and the corridor, 78 stitching
 vias on a 4 mm grid where there is room.
