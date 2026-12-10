@@ -80,7 +80,7 @@ USB to Python on the host. Details: [`docs/architecture.md`](docs/architecture.m
 | Substrate | Rogers RO4350B 0.168 mm outer layers of a 4-layer RO4350B/FR4 hybrid (FR4 rejected for RF: ~10× the loss tangent at 24 GHz) |
 | Polarization | LHCP, axial ratio 0.12 dB (< 3 dB over 23.43–24.78 GHz), XPD 43.5 dB |
 | Matching | S11 < −17.6 dB over the band (−10 dB: 23.30–25.18 GHz) |
-| Realized gain | 16.0 dBic lossless, ~14.9 dBic with 35 µm copper; HPBW ≈ 21° |
+| Realized gain (co-pol, LHCP) | 16.0 dBic with ideal copper (dielectric loss included), ~14.9 dBic with real 35 µm copper; HPBW ≈ 21° |
 | Fabrication yield | 91 % of boards ≥ 13 dBic over the chirp band (10 000-board Monte Carlo) |
 | Tx–Rx isolation | 33 dB simulated on the board (target 40 dB: via fence / choke still to add) |
 | Chip launch | two-section matching from the BGT24LTR11 pins: \|Γ\| < −19 dB, mismatch loss 0.05 dB |

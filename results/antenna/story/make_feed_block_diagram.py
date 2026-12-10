@@ -30,7 +30,7 @@ for (n,r,p),y in zip(subs,ys):
 ax.add_patch(plt.Rectangle((11.3,0.1),2.15,6.65,fill=False,lw=1,ls='--'))
 ax.text(12.37,6.95,'16 CP patches\n(94 Ω λ/4 each)',ha='center',fontsize=8.5,fontweight='bold')
 arrow(13.45,yc,13.95,yc)
-box(13.95,yc-0.9,0.95,1.8,'LHCP beam\nAR 0.12 dB\n16.0 dBic\n(lossless)',fs=8)
+box(13.95,yc-0.9,0.95,1.8,'LHCP beam\nAR 0.12 dB\n~14.9 dBic\n(35 µm Cu)',fs=8)
 ax.text(0.2,0.55,'Phase of each patch = central-ring phase + sub-array ring phase;\n'
         'its rotation = sub-array rotation + patch rotation (delay = −rotation at both levels).\n'
         'Rx array = mirror image (RHCP). Sequential rotation: Huang [1], Hall [2,3]; series-ring feed: [4,5,7].',
