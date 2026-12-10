@@ -28,3 +28,10 @@
 (rule "no parts in antenna areas"
     (condition "A.Type == 'Footprint' && !(A.Reference == 'ANT*') && A.intersectsArea('KEEPOUT_ANT_*')")
     (constraint disallow footprint))
+
+# RF launch matching (footprints MN1/MN2, openEMS board_tx/board_rx): 0.35 mm to the GND
+# pour and vias, as simulated. The U1 GND pins and their short fan-out keep the RF50 gap.
+(rule "RF match gap to GND"
+    (layer "F.Cu")
+    (condition "A.memberOfFootprint('MN*') && B.NetName == 'GND' && (B.Type == 'Zone' || B.Type == 'Via')")
+    (constraint clearance (min 0.35mm)))

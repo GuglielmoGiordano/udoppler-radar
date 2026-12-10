@@ -27,6 +27,10 @@ import uuid
 
 import numpy as np
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rf_match  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 NAME = 'udoppler-radar'
 
@@ -703,25 +707,26 @@ def rf_routing():
     rx_port = RX_C[0] + PORT[0] - 0.2 - 0.2            # port pad centre = RX_C + 13.604
     rx_port_edge = RX_C[0] + (PORT[0] - 0.2) + 0.2     # pad edge facing the chip
     tx_port_edge = TX_C[0] - (PORT[0] - 0.2) - 0.2
-    # launch segment 0.25 wide (pad width), then 0.315 GCPW to the port pad
-    lau = 0.45
-    out += segment((cx - r_pad, cy), (cx - r_pad - lau, cy), W_LAUNCH, NETS['RF_RX'])
-    out += segment((cx - r_pad - lau, cy), (rx_port_edge, cy), W_GCPW, NETS['RF_RX'])
-    out += segment((cx + t_pad, cy), (cx + t_pad + lau, cy), W_LAUNCH, NETS['RF_TX'])
-    out += segment((cx + t_pad + lau, cy), (tx_port_edge, cy), W_GCPW, NETS['RF_TX'])
-    # via fence: two rows along each line, interrupted where L4 signals cross under the line
-    lanes = (-3.7, +4.2)                            # dx of the L4 crossings (power, V_TUNE)
-    for sgn, x_end in ((-1, rx_port_edge + 0.9), (+1, tx_port_edge - 0.9)):
-        k_ = 0
-        while True:
-            dx = sgn * (2.7 + k_ * FENCE_PITCH)
-            if abs(cx + dx - x_end) < 0.3 or (cx + dx - x_end) * sgn > 0:
-                break
-            k_ += 1
-            if any(abs(dx - l) < 0.8 for l in lanes):
+    # matching sections (custom pad of footprints MN1/MN2, rf_match.py), then 0.315 GCPW
+    # to the port pad: openEMS board_tx / board_rx (antenna/openems/chip_launch_24ghz.py)
+    kc = k(cx, cy)
+    for port, net in (('RX', 'RF_RX'), ('TX', 'RF_TX')):
+        _, (x0, x1) = rf_match.gcpw_segment(port, kc, NETS[net])
+        out += segment((x0 - X0, cy), (x1 - X0, cy), W_GCPW, NETS[net])
+        L = rf_match.match_length(port)
+        sgn = 1 if port == 'TX' else -1
+        PADLIST.append(dict(ref='MN1' if port == 'TX' else 'MN2', name='1',
+                            x=kc[0] + sgn * (r_pad + L / 2), y=kc[1], w=L + 0.7, h=0.483 + 0.7,
+                            shape='rect', layers=['F.Cu'], net=net, kind='smd'))
+    # via fence: pairs at +-0.9 mm, pitch 0.8, to the end of the pour; skipped only where an
+    # L4 signal crosses under the line (dx of the crossings: power, V_TUNE)
+    lanes = (-3.7, +4.2)
+    for port in ('RX', 'TX'):
+        for xk, yk in rf_match.fence_points(port, kc):
+            dx = xk - kc[0]
+            if any(abs(dx - l) < 0.55 for l in lanes):
                 continue
-            for dy in (-FENCE_DY, FENCE_DY):
-                out += via((cx + dx, cy + dy))
+            out += via((xk - X0, cy + (kc[1] - yk)))
     # centre-pad vias (GND) under U1
     for dx in (-0.4, 0.4):
         for dy in (-0.4, 0.4):
@@ -1021,6 +1026,12 @@ def power_entry():
     return o
 
 
+def rf_match_footprints():
+    kc = k(*CHIP_C)
+    return (rf_match.footprint('RX', kc, NETS['RF_RX'], 'RF_RX') +
+            rf_match.footprint('TX', kc, NETS['RF_TX'], 'RF_TX'))
+
+
 def rf_pour():
     """GND pour on L1 between the two antenna keep-outs, with the GCPW gap as clearance."""
     x0, x1 = RX_C[0] + 13.3, TX_C[0] - 13.3
@@ -1252,6 +1263,7 @@ def board():
             nets = USB_NETS
         s += place(fp, ref, val, x, y, nets, side, rot[0] if rot else 0)
     # outline, zones, keep-outs
+    s += rf_match_footprints()
     s += gr_rect(0, 0, W, H, 'Edge.Cuts', 0.1)
     r = rf_routing() + electrical() + power_entry()
     r += autoroute() if ROUTING == 'all' else ''
@@ -1377,9 +1389,12 @@ def main():
     for w in ('TX', 'RX'):
         (HERE / 'udoppler.pretty' / ('ANT_4x4_%s_BLACKBOX.kicad_mod' % w)).write_text(
             antenna_footprint(w))
+    for port in ('TX', 'RX'):
+        (HERE / 'udoppler.pretty' / ('RF_MATCH_%s.kicad_mod' % port)).write_text(
+            rf_match.library_footprint(port))
     (HERE / (NAME + '.kicad_pcb')).write_text(board())
     (HERE / (NAME + '.kicad_pro')).write_text(project())
-    (HERE / (NAME + '.kicad_dru')).write_text(DRU)
+    (HERE / (NAME + '.kicad_dru')).write_text(DRU + rf_match.DRC_RULE)
     (HERE / 'fp-lib-table').write_text(FP_LIB_TABLE)
     print('wrote', NAME, 'board %.0f x %.0f mm, %d footprints' % (W, H, len(PARTS)))
 
