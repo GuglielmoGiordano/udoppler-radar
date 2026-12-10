@@ -93,6 +93,24 @@ Code in [`antenna/`](antenna/), results in [`results/antenna/`](results/antenna/
 
 ---
 
+## The board (in progress)
+
+One 4-layer PCB (Multi-CB 4L-H01: RO4350B 0.168 mm outer layers on an FR4 core, 90.4 × 67.2 mm):
+Rx array | BGT24LTR11 | Tx array along the top edge, PLL and I/Q baseband below, MCU, USB-C and
+the LDOs on the back.
+
+- **Stackup and line widths:** [`hardware/stackup/`](hardware/stackup/)
+- **Floorplan and open decisions:** [`hardware/floorplan.md`](hardware/floorplan.md)
+- **KiCad project** (schematic, layout, generator scripts): [`hardware/kicad/`](hardware/kicad/), schematic as
+  [PDF](hardware/kicad/udoppler-radar-schematic.pdf)
+- **Chip-to-antenna launch:** the BGT24LTR11 RF pins are not 50 Ω; a two-section matching line
+  designed and verified in openEMS brings the chip's mismatch loss from 0.6 dB to 0.05 dB
+  ([`results/hardware/chip_launch/`](results/hardware/chip_launch/))
+
+![Board floorplan](results/hardware/floorplan_v0.png)
+
+---
+
 ## Signal processing
 
 Pipeline (in [`dsp/`](dsp/)):
