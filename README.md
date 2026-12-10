@@ -81,7 +81,7 @@ USB to Python on the host. Details: [`docs/architecture.md`](docs/architecture.m
 | Polarization | LHCP, axial ratio 0.12 dB (< 3 dB over 23.43–24.78 GHz), XPD 43.5 dB |
 | Matching | S11 < −17.6 dB over the band (−10 dB: 23.30–25.18 GHz) |
 | Realized gain (co-pol, LHCP) | 16.0 dBic with ideal copper (dielectric loss included), ~14.9 dBic with real 35 µm copper; HPBW ≈ 21° |
-| Fabrication yield | 91 % of boards ≥ 13 dBic over the chirp band (10 000-board Monte Carlo) |
+| Fabrication yield | 91 % of boards ≥ 13 dBic over the chirp band (10 000-board Monte Carlo, [method](antenna/yield/)) |
 | Tx–Rx isolation | 33 dB simulated on the board (target 40 dB: via fence / choke still to add) |
 | Chip launch | two-section matching from the BGT24LTR11 pins: \|Γ\| < −19 dB, mismatch loss 0.05 dB |
 
@@ -91,12 +91,6 @@ full-wave 4×4 → tolerance sensitivity and Monte Carlo yield → gain/loss bud
 Tx–Rx coupling on the board → chip-to-antenna launch.
 Code in [`antenna/`](antenna/), results in [`results/antenna/`](results/antenna/) and
 [`results/hardware/`](results/hardware/).
-
-<p align="center">
-  <img src="results/antenna/story/feed_block_diagram.png" width="900"><br>
-  <em>How the feed is built: the chip launch drives a central series ring (level 2), which feeds four
-  rotated 2×2 sub-arrays, each with its own series ring (level 1) feeding four rotated CP patches.</em>
-</p>
 
 <p align="center">
   <img src="results/antenna/story/ring_feed_circuit.png" width="900"><br>
