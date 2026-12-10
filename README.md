@@ -18,7 +18,7 @@ an Infineon BGT24LTR11 transceiver mounted directly on the board.
 
 | Area | Shown here |
 |------|-----------|
-| **Antenna design** | 24 GHz microstrip **patch arrays** (Tx and Rx 4×4, one shared design) on RO4350B, corporate feed, CP, full-wave simulation (openEMS) |
+| **Antenna design** | 24 GHz microstrip **patch arrays** (Tx and Rx 4×4, one shared design) on RO4350B, corporate feed with **sequential rotation** for CP ([feed trade study](docs/feed_network_tradestudy.md)), full-wave simulation (openEMS) |
 | **RF system** | **requirements flow-down** from mission to every block; BGT24LTR11 + ADF4159 FMCW front-end with **I/Q**; full **link budget** |
 | **Radar theory** | range/velocity resolution, radar equation, micro-Doppler of rotating scatterers |
 | **DSP** | STFT spectrograms, rotor-blade sideband extraction, **drone-vs-bird** classification (Python) |
