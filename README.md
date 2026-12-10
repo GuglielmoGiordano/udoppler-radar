@@ -93,6 +93,12 @@ Code in [`antenna/`](antenna/), results in [`results/antenna/`](results/antenna/
 [`results/hardware/`](results/hardware/).
 
 <p align="center">
+  <img src="results/antenna/story/feed_block_diagram.png" width="900"><br>
+  <em>How the feed is built: the chip launch drives a central series ring (level 2), which feeds four
+  rotated 2×2 sub-arrays, each with its own series ring (level 1) feeding four rotated CP patches.</em>
+</p>
+
+<p align="center">
   <img src="results/antenna/story/ring_feed_circuit.png" width="900"><br>
   <em>Equivalent circuit of the series-ring feed of one 2×2 sub-array (design v2b, 24.125 GHz):
   lines labelled with characteristic impedance and electrical length; port 1 = input,
