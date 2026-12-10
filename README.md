@@ -92,6 +92,13 @@ Tx–Rx coupling on the board → chip-to-antenna launch.
 Code in [`antenna/`](antenna/), results in [`results/antenna/`](results/antenna/) and
 [`results/hardware/`](results/hardware/).
 
+<p align="center">
+  <img src="results/antenna/story/ring_feed_circuit.png" width="900"><br>
+  <em>Equivalent circuit of the series-ring feed of one 2×2 sub-array (design v2b, 24.125 GHz):
+  lines labelled with characteristic impedance and electrical length; port 1 = input,
+  ports 2–5 = patches in ring order.</em>
+</p>
+
 **Why this feed.** Sequential rotation (each element rotated and fed 90° later than its
 neighbour) cancels the residual axial ratio of the single CP patch and widens the CP and
 matching bandwidth [1]–[3], [6], [8]. The series-ring version of the sequential-phase feed [5], [7]
