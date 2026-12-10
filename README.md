@@ -76,6 +76,7 @@ USB to Python on the host. Details: [`docs/architecture.md`](docs/architecture.m
 |-----------|--------------------------------------|
 | Band | 24.05–24.25 GHz (EU SRD; = BGT24LTR11 VCO range) |
 | Element / array | corner-truncated edge-fed CP patch, 4×4, pitch 7.5 mm (0.60 λ0); Tx and Rx same design, opposite hand (Rx mirrored) |
+| Feed | two-level **sequential rotation** [1]–[3], [6]: four 2×2 sub-arrays, each fed by a **series ring** with taps a quarter guided wavelength apart [4], [5], [7], driven by a central ring |
 | Substrate | Rogers RO4350B 0.168 mm outer layers of a 4-layer RO4350B/FR4 hybrid (FR4 rejected for RF: ~10× the loss tangent at 24 GHz) |
 | Polarization | LHCP, axial ratio 0.12 dB (< 3 dB over 23.43–24.78 GHz), XPD 43.5 dB |
 | Matching | S11 < −17.6 dB over the band (−10 dB: 23.30–25.18 GHz) |
@@ -90,6 +91,25 @@ full-wave 4×4 → tolerance sensitivity and Monte Carlo yield → gain/loss bud
 Tx–Rx coupling on the board → chip-to-antenna launch.
 Code in [`antenna/`](antenna/), results in [`results/antenna/`](results/antenna/) and
 [`results/hardware/`](results/hardware/).
+
+**Why this feed.** Sequential rotation (each element rotated and fed 90° later than its
+neighbour) cancels the residual axial ratio of the single CP patch and widens the CP and
+matching bandwidth [1]–[3], [6], [8]. The series-ring version of the sequential-phase feed [5], [7]
+was chosen over a corporate network with delay lines: in full wave it gave AR 1.24 dB vs 2.06 dB
+on the 2×2, in a smaller footprint, in line with the series-vs-corporate comparison of [4].
+Trade-offs and full comparison: [`docs/antenna_design.md`](docs/antenna_design.md) and
+[`docs/feed_network_tradestudy.md`](docs/feed_network_tradestudy.md).
+
+**Feed references**
+
+1. J. Huang, "A technique for an array to generate circular polarization with linearly polarized elements," *IEEE Trans. Antennas Propag.*, vol. AP-34, no. 9, pp. 1113–1124, 1986, [doi:10.1109/TAP.1986.1143953](https://doi.org/10.1109/TAP.1986.1143953).
+2. P. S. Hall, J. S. Dahele, J. R. James, "Design principles of sequentially fed, wide bandwidth, circularly polarised microstrip antennas," *IEE Proc. H*, vol. 136, no. 5, pp. 381–389, 1989.
+3. P. S. Hall, "Application of sequential feeding to wide bandwidth, circularly polarised microstrip patch arrays," *IEE Proc. H*, vol. 136, no. 5, pp. 390–398, 1989.
+4. H. Evans, P. Gale, A. Sambell, "Performance of 4 x 4 sequentially rotated patch antenna array using series feed," *Electron. Lett.*, vol. 39, no. 6, pp. 493–494, 2003, [doi:10.1049/el:20030296](https://doi.org/10.1049/el:20030296).
+5. S.-K. Lin, Y.-C. Lin, "A compact sequential-phase feed using uniform transmission lines for circularly polarized sequential-rotation arrays," *IEEE Trans. Antennas Propag.*, vol. 59, no. 7, pp. 2721–2724, 2011, [doi:10.1109/TAP.2011.2152346](https://doi.org/10.1109/TAP.2011.2152346).
+6. U. R. Kraft, "An experimental study on 2x2 sequential-rotation arrays with circularly polarized microstrip radiators," *IEEE Trans. Antennas Propag.*, vol. 45, no. 10, pp. 1459–1466, 1997.
+7. Y. Li, Z. Zhang, Z. Feng, "A sequential-phase feed using a circularly polarized shorted loop structure," *IEEE Trans. Antennas Propag.*, vol. 61, no. 3, pp. 1443–1447, 2013, [doi:10.1109/TAP.2012.2227103](https://doi.org/10.1109/TAP.2012.2227103).
+8. A. B. Smolders, U. Johannsen, "Axial ratio enhancement for circularly-polarized millimeter-wave phased-arrays using a sequential rotation technique," *IEEE Trans. Antennas Propag.*, vol. 59, no. 9, pp. 3465–3469, 2011.
 
 ---
 
