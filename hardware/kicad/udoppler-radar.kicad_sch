@@ -1,0 +1,297 @@
+(kicad_sch
+	(version 20250114)
+	(generator "udoppler_generate_schematic")
+	(generator_version "1.0")
+	(uuid "060168c6-e9a2-4a7c-b999-945a3ab2d4f5")
+	(paper "A3")
+	(title_block
+		(title "uDoppler radar - 24 GHz FMCW board")
+		(date "2026-12-08")
+		(rev "v0")
+		(company "uDoppler radar")
+		(comment 1 "Stackup Multi-CB 4L-H01: RO4350B 168um / FR4 / RO4350B 168um")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30.48 60.96)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "1a4b5202-c1ca-4374-b64c-da42f2093a1f")
+		(property "Sheetname" "RF: BGT24LTR11 transceiver"
+			(at 30.48 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_rf.kicad_sch"
+			(at 30.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "BGT24LTR11N16 24 GHz transceiver (U1), Rx/Tx 4x4 arrays (black boxes), IF test points"
+		(exclude_from_sim no)
+		(at 30.48 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8d277089-bd3d-447b-a272-a48fb38950ab")
+	)
+	(sheet
+		(at 137.16 60.96)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "101561c1-3185-4cc2-94c3-3299dd3ee242")
+		(property "Sheetname" "PLL: ADF4159 + 50 MHz TCXO"
+			(at 137.16 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_pll.kicad_sch"
+			(at 137.16 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "ADF4159 fractional-N PLL closing the loop on the BGT24 divider output (DIV_OUT), 50 MHz TCXO reference, loop filter (values TBD)"
+		(exclude_from_sim no)
+		(at 137.16 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ac74ab2a-6046-4249-9ae4-8c163ad38de8")
+	)
+	(sheet
+		(at 243.84 60.96)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "f31df2c0-4d74-4f86-87a2-13d63e084a77")
+		(property "Sheetname" "Baseband: I-Q IF chain"
+			(at 243.84 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_baseband.kicad_sch"
+			(at 243.84 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "I and Q IF chains: CW/FMCW mode switch, high-pass filters, ADA4807 gain and anti-alias stages, ADC drivers, VREF buffer, 3V3_A ferrite filter"
+		(exclude_from_sim no)
+		(at 243.84 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "4757cc31-ff59-419f-b74b-bce99fe0c424")
+	)
+	(sheet
+		(at 30.48 127.0)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "26b15807-95bb-47f8-ae12-6c2588e1cc61")
+		(property "Sheetname" "MCU: STM32F723"
+			(at 30.48 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_mcu.kicad_sch"
+			(at 30.48 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "STM32F723VE: SPI to the PLL, ADC on I/Q, USB HS (internal PHY), SWD (Tag-Connect), 25 MHz HSE"
+		(exclude_from_sim no)
+		(at 30.48 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "9edee08d-7f5a-4a6d-83ed-93311e2e55c0")
+	)
+	(sheet
+		(at 137.16 127.0)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "cfa6718d-a5b7-4ceb-8b95-403a784f9ed4")
+		(property "Sheetname" "Power and USB-C"
+			(at 137.16 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sch_power.kicad_sch"
+			(at 137.16 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "udoppler-radar"
+				(path "/060168c6-e9a2-4a7c-b999-945a3ab2d4f5"
+					(page "6")
+				)
+			)
+		)
+	)
+	(text "USB-C (sink, 5k1 on CC), USBLC6 ESD, entry ferrites FB1 (RF) and FB3 (digital), two TLV75733P LDOs: 3V3_RF (RF, PLL, analog) and 3V3_D (digital), VBUS ferrite, mounting holes"
+		(exclude_from_sim no)
+		(at 137.16 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "49fdee6f-ca26-4183-8a73-af797bf9c070")
+	)
+	(text "uDoppler 24 GHz FMCW radar: BGT24LTR11 transceiver, ADF4159 PLL, I/Q baseband, STM32F723 + USB-C.\nGenerated from the board (generate_schematic.py): all nets are global labels with the board net names."
+		(exclude_from_sim no)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d1dfa7f-f165-41ff-a5a8-84c09985bb12")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

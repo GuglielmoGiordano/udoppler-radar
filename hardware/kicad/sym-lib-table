@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "udoppler")(type "KiCad")(uri "${KIPRJMOD}/udoppler.kicad_sym")(options "")(descr "uDoppler radar generated symbols"))
+)

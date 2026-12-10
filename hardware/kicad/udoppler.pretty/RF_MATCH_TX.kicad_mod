@@ -1,0 +1,9 @@
+(footprint "RF_MATCH_TX"
+	(layer "F.Cu")
+	(descr "BGT24LTR11 TX launch on 0.168 mm RO4350B: taper + two sections, 3.643 mm, openEMS board_tx (antenna/openems/chip_launch_24ghz.py). Keep 0.35 mm to GND.")
+	(property "Reference" "MN1" (at 1.821 -0.6 0) (layer "F.Fab") (effects (font (size 0.4 0.4) (thickness 0.06))))
+	(property "Value" "RF match TX" (at 1.821 0.6 0) (layer "F.Fab") (effects (font (size 0.4 0.4) (thickness 0.06))))
+	(attr smd board_only exclude_from_pos_files exclude_from_bom)
+	(pad "1" smd custom (at 0 0) (size 0.2 0.2) (layers "F.Cu") (options (clearance outline) (anchor rect)) (primitives (gr_poly (pts (xy -0.0600 0.1250) (xy 0.0000 0.1250) (xy 0.1820 0.1110) (xy 1.7830 0.1110) (xy 1.7830 0.2310) (xy 3.6430 0.2310) (xy 3.6430 -0.2310) (xy 1.7830 -0.2310) (xy 1.7830 -0.1110) (xy 0.1820 -0.1110) (xy 0.0000 -0.1250) (xy -0.0600 -0.1250)) (width 0) (fill yes))))
+	(embedded_fonts no)
+)
