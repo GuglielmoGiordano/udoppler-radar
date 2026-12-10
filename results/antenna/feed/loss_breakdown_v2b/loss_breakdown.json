@@ -1,0 +1,182 @@
+{
+  "freqs_GHz": [
+    24.05,
+    24.15,
+    24.25
+  ],
+  "tan_d": 0.0037,
+  "per_group": [
+    {
+      "section group": "main input line 50 ohm (11.6 mm)",
+      "total_%_24.05": 7.999,
+      "conductor_%_24.05": 4.951,
+      "dielectric_%_24.05": 3.206,
+      "dB_24.05": 0.362,
+      "total_%_24.15": 8.022,
+      "conductor_%_24.15": 4.962,
+      "dielectric_%_24.15": 3.22,
+      "dB_24.15": 0.363,
+      "total_%_24.25": 8.045,
+      "conductor_%_24.25": 4.972,
+      "dielectric_%_24.25": 3.233,
+      "dB_24.25": 0.364
+    },
+    {
+      "section group": "central ring taps + 50 ohm lines",
+      "total_%_24.05": 5.712,
+      "conductor_%_24.05": 3.783,
+      "dielectric_%_24.05": 2.352,
+      "dB_24.05": 0.255,
+      "total_%_24.15": 5.72,
+      "conductor_%_24.15": 3.785,
+      "dielectric_%_24.15": 2.357,
+      "dB_24.15": 0.256,
+      "total_%_24.25": 5.74,
+      "conductor_%_24.25": 3.797,
+      "dielectric_%_24.25": 2.369,
+      "dB_24.25": 0.257
+    },
+    {
+      "section group": "2x2 input lines 50 ohm (x4)",
+      "total_%_24.05": 2.719,
+      "conductor_%_24.05": 1.789,
+      "dielectric_%_24.05": 1.2,
+      "dB_24.05": 0.12,
+      "total_%_24.15": 2.724,
+      "conductor_%_24.15": 1.791,
+      "dielectric_%_24.15": 1.203,
+      "dB_24.15": 0.12,
+      "total_%_24.25": 2.733,
+      "conductor_%_24.25": 1.796,
+      "dielectric_%_24.25": 1.209,
+      "dB_24.25": 0.12
+    },
+    {
+      "section group": "transformers 94 ohm (x16)",
+      "total_%_24.05": 2.609,
+      "conductor_%_24.05": 2.212,
+      "dielectric_%_24.05": 0.766,
+      "dB_24.05": 0.115,
+      "total_%_24.15": 2.643,
+      "conductor_%_24.15": 2.24,
+      "dielectric_%_24.15": 0.777,
+      "dB_24.15": 0.116,
+      "total_%_24.25": 2.755,
+      "conductor_%_24.25": 2.336,
+      "dielectric_%_24.25": 0.813,
+      "dB_24.25": 0.121
+    },
+    {
+      "section group": "2x2 ring taps + 50 ohm stubs (x4)",
+      "total_%_24.05": 2.209,
+      "conductor_%_24.05": 1.634,
+      "dielectric_%_24.05": 0.863,
+      "dB_24.05": 0.097,
+      "total_%_24.15": 2.229,
+      "conductor_%_24.15": 1.651,
+      "dielectric_%_24.15": 0.868,
+      "dB_24.15": 0.098,
+      "total_%_24.25": 2.32,
+      "conductor_%_24.25": 1.723,
+      "dielectric_%_24.25": 0.904,
+      "dB_24.25": 0.102
+    },
+    {
+      "section group": "central ring",
+      "total_%_24.05": 1.73,
+      "conductor_%_24.05": 1.089,
+      "dielectric_%_24.05": 0.748,
+      "dB_24.05": 0.076,
+      "total_%_24.15": 1.723,
+      "conductor_%_24.15": 1.083,
+      "dielectric_%_24.15": 0.745,
+      "dB_24.15": 0.075,
+      "total_%_24.25": 1.732,
+      "conductor_%_24.25": 1.089,
+      "dielectric_%_24.25": 0.75,
+      "dB_24.25": 0.076
+    },
+    {
+      "section group": "2x2 rings (x4)",
+      "total_%_24.05": 1.537,
+      "conductor_%_24.05": 0.958,
+      "dielectric_%_24.05": 0.764,
+      "dB_24.05": 0.067,
+      "total_%_24.15": 1.481,
+      "conductor_%_24.15": 0.921,
+      "dielectric_%_24.15": 0.735,
+      "dB_24.15": 0.065,
+      "total_%_24.25": 1.393,
+      "conductor_%_24.25": 0.864,
+      "dielectric_%_24.25": 0.69,
+      "dB_24.25": 0.061
+    },
+    {
+      "section group": "central ring input quarter-wave",
+      "total_%_24.05": 1.155,
+      "conductor_%_24.05": 0.681,
+      "dielectric_%_24.05": 0.526,
+      "dB_24.05": 0.05,
+      "total_%_24.15": 1.157,
+      "conductor_%_24.15": 0.681,
+      "dielectric_%_24.15": 0.527,
+      "dB_24.15": 0.051,
+      "total_%_24.25": 1.159,
+      "conductor_%_24.25": 0.682,
+      "dielectric_%_24.25": 0.529,
+      "dB_24.25": 0.051
+    },
+    {
+      "section group": "2x2 ring input quarter-wave (x4)",
+      "total_%_24.05": 0.972,
+      "conductor_%_24.05": 0.588,
+      "dielectric_%_24.05": 0.494,
+      "dB_24.05": 0.042,
+      "total_%_24.15": 0.975,
+      "conductor_%_24.15": 0.59,
+      "dielectric_%_24.15": 0.497,
+      "dB_24.15": 0.043,
+      "total_%_24.25": 0.977,
+      "conductor_%_24.25": 0.59,
+      "dielectric_%_24.25": 0.498,
+      "dB_24.25": 0.043
+    }
+  ],
+  "totals": {
+    "24.05": {
+      "feed_loss_pct": 26.643376099122364,
+      "feed_loss_dB": 1.3456066445579302,
+      "conductor_dB": 0.8452528376932477,
+      "dielectric_dB": 0.5021834326646489
+    },
+    "24.15": {
+      "feed_loss_pct": 26.672642415552406,
+      "feed_loss_dB": 1.3473396490443306,
+      "conductor_dB": 0.8462022022750355,
+      "dielectric_dB": 0.5026711813905681
+    },
+    "24.25": {
+      "feed_loss_pct": 26.853322938782547,
+      "feed_loss_dB": 1.358053984075169,
+      "conductor_dB": 0.8538635546782852,
+      "dielectric_dB": 0.5059242935928203
+    }
+  },
+  "gain_budget_f0": {
+    "aperture limit 4piA/lambda^2": 18.64745611637226,
+    "directivity shortfall (coupling, finite ground, feed radiation, taper)": -1.052548283554426,
+    "feed lines: dielectric": -0.5026711813905681,
+    "patches: dielectric (full-wave PEC eff minus feed dielectric)": -1.0150686214213391,
+    "mismatch + cross-pol": -0.062106032597167626,
+    "feed lines: copper 35 um": -0.8462022022750355,
+    "patches: copper": -0.29616299798785484
+  },
+  "realized_gain_with_copper_estimate_dBic": 14.87269679714587,
+  "anchors": {
+    "fullwave_PEC_eff": 0.7050599075725558,
+    "fullwave_D_dBi": 17.594907832817835,
+    "fullwave_G_dBic": 16.01506199740876,
+    "fullwave_S11_dB": -19.13047188587847,
+    "aperture_D_dBi": 18.64745611637226
+  }
+}

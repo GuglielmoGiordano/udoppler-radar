@@ -1,0 +1,97 @@
+{
+  "row": {
+    "run": "dk-",
+    "description": "Dk 3.61",
+    "f_S11_min_GHz": 24.36,
+    "S11_min_dB": -16.55572789369485,
+    "S11_24.000_dB": -7.0089637307263155,
+    "S11_24.125_dB": -10.472967388336734,
+    "S11_24.250_dB": -14.655658872505402,
+    "S11_-10dB_lo_GHz": 24.1125,
+    "S11_-10dB_hi_GHz": 24.605,
+    "f_AR_min_GHz": 24.35,
+    "AR_min_dB": 0.34414039674725017,
+    "AR_24.000_dB": 11.299324029229393,
+    "AR_24.125_dB": 7.33301383950087,
+    "AR_24.250_dB": 3.1462800020728974,
+    "AR_3dB_lo_GHz": NaN,
+    "AR_3dB_hi_GHz": NaN,
+    "gain_coPol_dBic": 5.187771849290231,
+    "directivity_dBi": 3.7173938997361367,
+    "rad_eff": 1.7330064993973187,
+    "sense": "LHCP"
+  },
+  "S11": {
+    "f_min_S11_GHz": 24.36,
+    "S11_min_dB": -16.55572789369485,
+    "BW_S11_-10dB_GHz": [
+      24.1125,
+      24.605
+    ],
+    "Zin_at_F0_ohm": [
+      27.56641124282714,
+      -6.315422658550859
+    ],
+    "S11_dB_at_24.000GHz": -7.0089637307263155,
+    "S11_dB_at_24.125GHz": -10.472967388336734,
+    "S11_dB_at_24.250GHz": -14.655658872505402
+  },
+  "axial_ratio": {
+    "polarization_sense": "LHCP",
+    "AR_min_dB": 0.34414039674725017,
+    "f_AR_min_GHz": 24.35,
+    "AR_at_F0_dB": 7.33301383950087,
+    "BW_AR_3dB_GHz": [
+      24.275,
+      24.425
+    ],
+    "radiation_efficiency_at_F0": 1.7330064993973187
+  },
+  "pattern": {
+    "directivity_dBi": 3.7173938997361367,
+    "gain_dBi": 6.105395814510034,
+    "co_pol_gain_broadside_dBic": 5.187771849290231,
+    "XPD_broadside_dB": 7.986709920517009,
+    "HPBW_phi0_deg": 94.0,
+    "HPBW_phi90_deg": 77.0
+  },
+  "parameters": {
+    "patch": {
+      "L": 3.108,
+      "cut": 0.27,
+      "diagonal": 1,
+      "feed_offset": 0.4,
+      "feed_R": 50.0
+    },
+    "substrate": {
+      "eps_r": 3.6100000000000003,
+      "tan_d": 0.0037,
+      "h": 0.168,
+      "size": 14.0,
+      "name": "RO4350B"
+    },
+    "settings": {
+      "f0": 24125000000.0,
+      "fc": 4000000000.0,
+      "end_criteria": 0.0001,
+      "max_timesteps": 300000,
+      "patch_res": 0.05,
+      "sub_cells_z": 4,
+      "pml_cells": 8,
+      "growth": 1.4,
+      "copper_loss": false,
+      "cu_sigma": 58000000.0,
+      "cu_t": 3.5e-05,
+      "unit": 0.001
+    },
+    "feed": {
+      "z_line": 50.0,
+      "z_t": 94.0,
+      "len_t": 2.24,
+      "widths_mm": {
+        "line": 0.3682,
+        "transformer": 0.107
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "d_mm": 7.5,
+  "x1_mm": 0.5886,
+  "meander_m_mm": 1.2802,
+  "drc_violations": [],
+  "band": [
+    {
+      "f_GHz": 24.0,
+      "delays_deg": {
+        "BL": -89.5,
+        "BR": 179.1,
+        "TR": 89.5,
+        "TL": 0.0
+      },
+      "array_AR_dB_with_3dB_elements": 0.012
+    },
+    {
+      "f_GHz": 24.125,
+      "delays_deg": {
+        "BL": -90.0,
+        "BR": 180.0,
+        "TR": 90.0,
+        "TL": 0.0
+      },
+      "array_AR_dB_with_3dB_elements": 0.0
+    },
+    {
+      "f_GHz": 24.25,
+      "delays_deg": {
+        "BL": -90.5,
+        "BR": 180.9,
+        "TR": 90.5,
+        "TL": 0.0
+      },
+      "array_AR_dB_with_3dB_elements": 0.012
+    }
+  ],
+  "sections": [
+    {
+      "name": "TL_q70",
+      "Z_ohm": 70.71,
+      "w_mm": 0.1996,
+      "len_mm": 1.8803
+    },
+    {
+      "name": "TL_50",
+      "Z_ohm": 50,
+      "w_mm": 0.3682,
+      "len_mm": 3.3285
+    },
+    {
+      "name": "BL_q70",
+      "Z_ohm": 70.71,
+      "w_mm": 0.1996,
+      "len_mm": 1.8803
+    },
+    {
+      "name": "BL_50",
+      "Z_ohm": 50,
+      "w_mm": 0.3682,
+      "len_mm": 1.491
+    },
+    {
+      "name": "TR_q70",
+      "Z_ohm": 70.71,
+      "w_mm": 0.1996,
+      "len_mm": 1.8803
+    },
+    {
+      "name": "TR_50",
+      "Z_ohm": 50,
+      "w_mm": 0.3682,
+      "len_mm": 1.491
+    },
+    {
+      "name": "BR_q70",
+      "Z_ohm": 70.71,
+      "w_mm": 0.1996,
+      "len_mm": 1.8803
+    },
+    {
+      "name": "BR_50",
+      "Z_ohm": 50,
+      "w_mm": 0.3682,
+      "len_mm": 3.3285
+    },
+    {
+      "name": "stemA",
+      "Z_ohm": 50,
+      "w_mm": 0.3682,
+      "len_mm": 4.6252
+    },
+    {
+      "name": "stemB",
+      "Z_ohm": 50,
+      "w_mm": 0.3682,
+      "len_mm": 0.95
+    },
+    {
+      "name": "input_50",
+      "Z_ohm": 50,
+      "w_mm": 0.3682,
+      "len_mm": 5.2597
+    },
+    {
+      "name": "input_q35",
+      "Z_ohm": 33.0,
+      "w_mm": 0.6806,
+      "len_mm": 1.95
+    },
+    {
+      "name": "BL_xfmr",
+      "Z_ohm": 94.0,
+      "w_mm": 0.107,
+      "len_mm": 2.24
+    },
+    {
+      "name": "BR_xfmr",
+      "Z_ohm": 94.0,
+      "w_mm": 0.107,
+      "len_mm": 2.24
+    },
+    {
+      "name": "TR_xfmr",
+      "Z_ohm": 94.0,
+      "w_mm": 0.107,
+      "len_mm": 2.24
+    },
+    {
+      "name": "TL_xfmr",
+      "Z_ohm": 94.0,
+      "w_mm": 0.107,
+      "len_mm": 2.24
+    }
+  ]
+}

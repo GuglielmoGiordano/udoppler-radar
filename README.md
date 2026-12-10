@@ -1,16 +1,23 @@
-# µDoppler-Radar — 24 GHz FMCW Drone Detection with a Self-Designed Patch-Array Front-End
+# µDoppler-Radar — 24 GHz FMCW Drone Detection with a Self-Designed CP Patch-Array Front-End
 
 A low-cost, end-to-end 24 GHz FMCW radar that detects small drones, measures their range
 and speed, and recognises them by the **micro-Doppler signature of their rotor blades** —
-built around **patch-array antennas I designed myself** on a Rogers RO4350B RF layer, with
-an Infineon BGT24LTR11 transceiver mounted directly on the board.
+built around **circularly polarized patch-array antennas I designed myself** on a Rogers
+RO4350B RF layer, with an Infineon BGT24LTR11 transceiver mounted directly on the board.
+
+> **Status:** work in progress. Antenna design and simulation are complete; the board
+> (KiCad) is being routed; DSP runs on synthetic data. No hardware has been built yet.
 
 > **Why this project:** small quad/FPV drones are the defining low-cost air threat, and the
 > standard way to tell a drone apart from a bird or clutter is the micro-Doppler of its spinning
 > rotors. This project reproduces that discriminator on a hobby budget — and, crucially, with an
 > RF front-end whose antenna is a from-scratch design rather than an off-the-shelf module.
 
-<!-- TODO: add a hero image — the measured micro-Doppler spectrogram or the antenna layout -->
+<p align="center">
+  <img src="results/antenna/feed/layout_ring_4x4_d7.50.png" width="380">
+  <img src="results/antenna/array_4x4_ring_v2b/ff_E_plane.png" width="420"><br>
+  <em>The 4x4 LHCP array I designed (two-level sequential-rotation ring feed) and its simulated E-plane gain.</em>
+</p>
 
 ---
 
@@ -18,7 +25,7 @@ an Infineon BGT24LTR11 transceiver mounted directly on the board.
 
 | Area | Shown here |
 |------|-----------|
-| **Antenna design** | 24 GHz microstrip **patch arrays** (Tx and Rx 4×4, one shared design) on RO4350B, corporate feed with **sequential rotation** for CP ([feed trade study](docs/feed_network_tradestudy.md)), full-wave simulation (openEMS) |
+| **Antenna design** | 24 GHz **LHCP 4×4 patch arrays** (Tx and Rx, one shared design) on RO4350B, two-level sequential-rotation ring feed, full-wave openEMS (FDTD) + calibrated circuit models, **Monte Carlo fabrication-yield analysis**, Tx–Rx coupling and chip-launch matching ([feed trade study](docs/feed_network_tradestudy.md)) |
 | **RF system** | **requirements flow-down** from mission to every block; BGT24LTR11 + ADF4159 FMCW front-end with **I/Q**; full **link budget** |
 | **Radar theory** | range/velocity resolution, radar equation, micro-Doppler of rotating scatterers |
 | **DSP** | STFT spectrograms, rotor-blade sideband extraction, **drone-vs-bird** classification (Python) |
@@ -35,7 +42,7 @@ number follows from it, with the equation and the value. The full chain is in
 
 | Mission need | Forces | Result |
 |---|---|---|
-| detect a DJI-class drone (σ = 0.01 m²) at **100 m** (200 m objective) | radar equation, EU limit **EIRP ≤ 20 dBm** | **Tx and Rx 4×4 (17 dBi)**, Tx behind a 3.5 dB pad to stay at EIRP 19.6 dBm → **116 m** (8×8 Rx upgrade: 155 m) ([link budget](docs/link_budget.md)) |
+| detect a DJI-class drone (σ = 0.01 m²) at **100 m** (200 m objective) | radar equation, EU limit **EIRP ≤ 20 dBm** | **Tx and Rx 4×4**, 13 dBic each after simulation and yield, no Tx pad, EIRP ≈ 19 dBm → **70–94 m** ([antenna design §7](docs/antenna_design.md#7-link-budget-consequence)); the pre-simulation budget assumed 17 dBi → 116 m ([link budget](docs/link_budget.md)). Larger Rx array for more range |
 | range bin ≤ 1 m | ΔR = c/2B, EU band 24.05–24.25 GHz | **B = 200 MHz → 0.75 m** |
 | see blade tips up to 155 m/s | ±25 kHz Doppler → 50 kHz chirp rate is impossible on an MCU | **two modes: FMCW for range + CW for micro-Doppler** |
 | ADC and host link | 400 µs ramps, 2 MS/s I/Q → 51 Mbit/s | **USB 2.0 high-speed → STM32F723** |
@@ -63,23 +70,26 @@ USB to Python on the host. Details: [`docs/architecture.md`](docs/architecture.m
 
 ## The antenna (core of the project)
 
-| Parameter | Target |
-|-----------|--------|
+**Full design story — choices, trade-offs, pictures and results: [`docs/antenna_design.md`](docs/antenna_design.md).**
+
+| Parameter | Simulated result (openEMS full wave) |
+|-----------|--------------------------------------|
 | Band | 24.05–24.25 GHz (EU SRD; = BGT24LTR11 VCO range) |
-| Substrate | Rogers RO4350B 0.168 mm RF zone on an FR4 hybrid board |
-| Apertures | separate Tx and Rx, both **4×4** (same design); Rx 8×8 as range upgrade |
-| Gain | ≈ 17 dBi realized each; Tx behind a 3.5 dB pad (EU EIRP ≤ 20 dBm) ([why](docs/requirements_flowdown.md#3--link-budget--antennas-tx-power-noise-figure-integration-time)) |
-| Tx–Rx isolation | **≥ 40 dB** (keeps the receiver 10 dB below compression) |
-| Polarisation | circular, Tx and Rx of opposite hand (receives the body's odd-bounce echo) |
+| Element / array | corner-truncated edge-fed CP patch, 4×4, pitch 7.5 mm (0.60 λ0); Tx and Rx same design, opposite hand (Rx mirrored) |
+| Substrate | Rogers RO4350B 0.168 mm outer layers of a 4-layer RO4350B/FR4 hybrid (FR4 rejected for RF: ~10× the loss tangent at 24 GHz) |
+| Polarization | LHCP, axial ratio 0.12 dB (< 3 dB over 23.43–24.78 GHz), XPD 43.5 dB |
+| Matching | S11 < −17.6 dB over the band (−10 dB: 23.30–25.18 GHz) |
+| Realized gain | 16.0 dBic lossless, ~14.9 dBic with 35 µm copper; HPBW ≈ 21° |
+| Fabrication yield | 91 % of boards ≥ 13 dBic over the chirp band (10 000-board Monte Carlo) |
+| Tx–Rx isolation | 33 dB simulated on the board (target 40 dB: via fence / choke still to add) |
+| Chip launch | two-section matching from the BGT24LTR11 pins: \|Γ\| < −19 dB, mismatch loss 0.05 dB |
 
-Design flow: single patch → array factor → feed network → full-wave simulation
-(openEMS, FDTD) → Tx/Rx isolation → tolerance and FR4-vs-Rogers loss study. Models and
-results live in [`antenna/`](antenna/).
-
-**Why not FR4 for the antenna:** at 24 GHz FR4 (tanδ ≈ 0.02) would cost several dB of feed
-loss in a corporate network, a large part of the array gain; the RF zone is
-RO4350B (tanδ ≈ 0.0037) and the rest of the board is FR4. The quantified study is a
-planned deliverable.
+Design flow: single patch → 2×2 sequential-rotation sub-array (corporate vs ring feed) →
+feed and coupled patches as multi-port full-wave models → calibrated circuit model →
+full-wave 4×4 → tolerance sensitivity and Monte Carlo yield → gain/loss budget →
+Tx–Rx coupling on the board → chip-to-antenna launch.
+Code in [`antenna/`](antenna/), results in [`results/antenna/`](results/antenna/) and
+[`results/hardware/`](results/hardware/).
 
 ---
 
@@ -107,8 +117,10 @@ Phase 1, on **measured** captures.
 <!-- TODO as each phase completes -->
 - [x] Requirements flow-down, link budget and waveform sizing ([`results/system/`](results/system/))
 - [x] Synthetic micro-Doppler spectrogram (model)
-- [ ] Single CP patch, full-wave (openEMS)
-- [ ] Simulated patch-array pattern, gain and Tx–Rx isolation
+- [x] Single CP patch, full-wave (openEMS)
+- [x] Simulated 4×4 CP array: S11, AR, pattern, gain, fabrication yield ([antenna design](docs/antenna_design.md))
+- [x] Simulated Tx–Rx coupling on the board and chip-launch matching
+- [ ] PCB layout complete (KiCad, in progress)
 - [ ] Measured spectrogram of a real drone
 - [ ] Drone-vs-bird classification accuracy
 
@@ -118,10 +130,9 @@ Phase 1, on **measured** captures.
 
 - **Phase 0 — Design & simulation (no hardware):** requirements flow-down, link budget,
   patch arrays in openEMS, Python micro-Doppler DSP on synthetic data. *Fully reproducible today.*
-- **Phase 1 — Custom board:** RO4350B/FR4 hybrid PCB with BGT24LTR11 + ADF4159 + STM32F723,
-  Tx 4×4 / Rx 4×4; bring-up; set the Tx pad from measured power; measured captures
-  (calibrate rotor RCS).
-- **Phase 1b (optional) — Rx 8×8:** +5 dB, range 116 → 155 m, if the margin is needed.
+- **Phase 1 — Custom board:** 4-layer RO4350B/FR4 hybrid PCB with BGT24LTR11 + ADF4159 + STM32F723,
+  Tx 4×4 / Rx 4×4; bring-up; measured captures (calibrate rotor RCS).
+- **Phase 1b (optional) — Rx 8×8:** +5 dB receive gain if the range margin is needed.
 - **Phase 2 — Classification & packaging:** drone/bird classifier, modular enclosure, write-up.
 
 ---
@@ -136,10 +147,12 @@ Phase 1, on **measured** captures.
 │   ├── link_budget.md             # radar equation, SNR vs range, antenna sizing
 │   ├── architecture.md            # block diagram, signal levels, modes, power budget
 │   ├── block_diagram.svg
+│   ├── antenna_design.md          # antenna design story, trade-offs, results
+│   ├── feed_network_tradestudy.md # corporate vs sequential-rotation feeds
 │   └── design_rationale.md        # positioning and trade-offs
 ├── system/                        # Python: params.py (all numbers, tagged), link_budget.py, waveform_design.py
-├── antenna/                       # patch-array design, openEMS models
-├── hardware/                      # BOM (KiCad schematic/layout in Phase 1)
+├── antenna/                       # openEMS models (patch, feeds, 2×2, 4×4, Tx–Rx coupling), yield and loss analysis
+├── hardware/                      # stackup, floorplan, KiCad schematic + layout generator and board
 ├── dsp/                           # micro-Doppler simulator + STFT
 │   ├── microdoppler_sim.py
 │   └── spectrogram.py
@@ -153,7 +166,7 @@ Reproduce the system plots: `pip install -r requirements.txt`, then
 
 ## Skills demonstrated
 
-`Antenna design (openEMS / CST)` · `Microstrip arrays` · `24 GHz / K-band RF` · `Radar link budget` · `Requirements flow-down` ·
+`Antenna design (openEMS / FDTD)` · `CP microstrip arrays` · `Tolerance & yield analysis` · `24 GHz / K-band RF` · `Radar link budget` · `Requirements flow-down` ·
 `FMCW / CW Doppler` · `Micro-Doppler DSP` · `Python (NumPy/SciPy)` · `PCB design (KiCad)` ·
 `Measurement-light validation methodology`
 

@@ -1,0 +1,16 @@
+{
+  "sub": "4x4",
+  "rx": "mirror",
+  "pitch_mm": 40.008,
+  "patch_edge_gap_mm": 14.399999999999999,
+  "board_mm": [
+    90.41600000000001,
+    50.4
+  ],
+  "mirror_symmetric": true,
+  "cells": 66251350,
+  "S21_dB_f0": -32.89470963195502,
+  "S21_dB_max_chirp_band": -32.816181237077366,
+  "isolation_dB_min_chirp_band": 32.816181237077366,
+  "S11_dB_max_chirp_band": -18.574257503523683
+}
