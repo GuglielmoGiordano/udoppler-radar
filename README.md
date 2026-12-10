@@ -16,7 +16,7 @@ RO4350B RF layer, with an Infineon BGT24LTR11 transceiver mounted directly on th
 <p align="center">
   <img src="results/antenna/feed/layout_ring_4x4_d7.50.png" width="380">
   <img src="results/antenna/array_4x4_ring_v2b/ff_E_plane.png" width="420"><br>
-  <em>The 4x4 LHCP array I designed (two-level sequential-rotation ring feed) and its simulated E-plane gain.</em>
+  <em>Figure 1. The 4x4 LHCP array I designed (two-level sequential-rotation ring feed) and its simulated E-plane gain.</em>
 </p>
 
 ---
@@ -49,13 +49,19 @@ number follows from it, with the equation and the value. The full chain is in
 | keep the receiver linear | IP1dB −28 dBm | **Tx–Rx isolation ≥ 40 dB** (antenna requirement) |
 | near clutter vs micro-Doppler | different baseband bands per mode | **switched HPF**: 33 kHz (FMCW, R² compensation) / 20 Hz (CW) |
 
-![Link margin vs range](results/system/link_budget_margin.png)
+<p align="center">
+  <img src="results/system/link_budget_margin.png" width="700"><br>
+  <em>Figure 2. Link margin vs range.</em>
+</p>
 
 ---
 
 ## System overview
 
-![System block diagram](docs/block_diagram.svg)
+<p align="center">
+  <img src="docs/block_diagram.svg"><br>
+  <em>Figure 3. System block diagram.</em>
+</p>
 
 The RF carrier never leaves the RF zone of the board. An ADF4159 PLL sweeps the
 BGT24LTR11's VCO over 200 MHz (FMCW, range) or parks it (CW, rotor micro-Doppler); the
@@ -64,7 +70,10 @@ USB to Python on the host. Details: [`docs/architecture.md`](docs/architecture.m
 
 **System-level schematic** (reference designators, pins, nets):
 
-![System-level schematic](docs/system_schematic.svg)
+<p align="center">
+  <img src="docs/system_schematic.svg"><br>
+  <em>Figure 4. System-level schematic (reference designators, pins, nets).</em>
+</p>
 
 ---
 
@@ -94,7 +103,7 @@ Code in [`antenna/`](antenna/), results in [`results/antenna/`](results/antenna/
 
 <p align="center">
   <img src="results/antenna/story/ring_feed_circuit.png" width="900"><br>
-  <em>Equivalent circuit of the series-ring feed of one 2×2 sub-array (design v2b, 24.125 GHz):
+  <em>Figure 5. Equivalent circuit of the series-ring feed of one 2×2 sub-array (design v2b, 24.125 GHz):
   lines labelled with characteristic impedance and electrical length; port 1 = input,
   ports 2–5 = patches in ring order.</em>
 </p>
@@ -134,7 +143,10 @@ the LDOs on the back.
   designed and verified in openEMS brings the chip's mismatch loss from 0.6 dB to 0.05 dB
   ([`results/hardware/chip_launch/`](results/hardware/chip_launch/))
 
-![Board floorplan](results/hardware/floorplan_v0.png)
+<p align="center">
+  <img src="results/hardware/floorplan_v0.png" width="800"><br>
+  <em>Figure 6. Board floorplan: Rx array | BGT24LTR11 | Tx array on top, low-frequency electronics below.</em>
+</p>
 
 ---
 
